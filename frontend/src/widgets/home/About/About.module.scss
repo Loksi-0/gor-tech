@@ -1,0 +1,36 @@
+@use '@/app/styles/helpers' as *;
+
+.about {
+  position: relative;
+  background-color: var(--color-blue);
+  color: var(--color-white);
+  padding-block: var(--section-padding);
+
+  &__container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 rem(40);
+  }
+
+  &__advantage {
+    caret-color: transparent;
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(30, 20);
+    align-items: start;
+    // border: rem(1) solid var(--color-blue-10);
+    padding: rem(10);
+
+    &:nth-child(2n) {
+      align-items: end;
+      text-align: end;
+    }
+  }
+
+  &__title {
+    caret-color: auto;
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(10, 5);
+  }
+}

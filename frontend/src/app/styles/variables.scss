@@ -1,0 +1,45 @@
+@use '@/app/styles/helpers' as *;
+
+:root {
+  --color-white: #FFFFFF;
+  --color-light: #F9F9F9;
+  --color-light-10: #879AA9;
+
+  --color-dark: #333333;
+  --color-dark-10: #7A7A7A;
+
+  --color-gray: #A5A5A5;
+  --color-gray-10: #E1E1E1;
+
+  --color-accent: #F5A623;
+
+  --color-blue: #1A3E5C;
+  --color-blue-10: #264864;
+  --color-light-blue: #88CFE7;
+  --color-indigo: #739BD4;
+  --color-red: #DE6656;
+  --color-green: #7FCD79;
+  --color-link: #3B47E9;
+
+  --color-select: var(--color-dark);
+
+  --border: #{rem(1)} solid var(--color-gray-10);
+
+  --border-radius-large: #{rem(30)};
+  --border-radius: #{rem(20)};
+  --border-radius-small: #{rem(10)};
+
+  --section-padding: #{rem(80)};
+
+  --container-width: #{rem(1200)};
+  --container-padding-x: #{fluid(96, 16)};
+
+  --transition-duration: 0.2s;
+
+  --scrollbar-width: 14px;
+  --100vw: calc(100vw - var(--scrollbar-width));
+
+  @include tablet {
+    --container-padding-x: #{rem(24)};
+  }
+}

@@ -1,0 +1,51 @@
+import './helpers/env.js'
+import { serve } from '@hono/node-server'
+import mongoose from 'mongoose'
+import getEnv from './helpers/getEnv.js'
+import router from './router.js'
+import { timeout } from 'hono/timeout'
+import { HTTPException } from 'hono/http-exception'
+import { cors } from 'hono/cors'
+import { createApp } from './lib/hono.js'
+
+const app = createApp()
+
+app.use(
+  '/api/*',
+  cors({
+    origin: ['http://127.0.0.1:3000', 'http://127.0.0.1:5000'],
+    credentials: true
+  })
+)
+app.use(
+  '/api/*',
+  timeout(10000, () => {
+    return new HTTPException(408, {
+      message: `Не удалось дождаться ответа от сервера`
+    })
+  })
+)
+
+app.route('/api', router)
+
+const connectToDB = async () => {
+  try {
+    await mongoose.connect(getEnv('DB_URL'))
+
+    console.log('Successfully connected to DB')
+  } catch (e) {
+    console.log(e)
+  }
+}
+
+await connectToDB()
+
+serve(
+  {
+    fetch: app.fetch,
+    port: Number(getEnv('PORT'))
+  },
+  (info) => {
+    console.log(`Server is running on port ${String(info.port)}`)
+  }
+)

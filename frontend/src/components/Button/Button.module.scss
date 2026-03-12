@@ -1,0 +1,50 @@
+@use '@/app/styles/helpers' as *;
+
+.button {
+  display: flex;
+  flex-direction: row;
+  column-gap: rem(10);
+  font-family: var(--font-family-accent);
+  font-weight: 500;
+  caret-color: transparent;
+  padding: rem(20) rem(30);
+
+  @include hover {
+    opacity: 0.8;
+  }
+
+  &:active {
+    scale: 0.95;
+  }
+}
+
+.disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+
+  @include hover {
+    opacity: 0.7;
+  }
+
+  &:active {
+    scale: 1;
+  }
+}
+
+.small {
+  padding: rem(15) rem(25);
+}
+
+.filled {
+  background-color: var(--color-accent);
+  color: var(--color-dark);
+}
+
+.outlined {
+  color: var(--color-dark);
+  border: rem(1) solid #CCCCCC;
+}
+
+.none {
+  padding: 0;
+}

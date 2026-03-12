@@ -1,0 +1,51 @@
+@use '@/app/styles/helpers' as *;
+
+.footer {
+  background-color: var(--color-blue);
+  padding-block: fluid(80, 40);
+  color: var(--color-white);
+
+  &__container {
+    display: flex;
+    flex-direction: row;
+    gap: rem(40);
+    justify-content: space-between;
+
+    @include mobile {
+      flex-direction: column-reverse;
+    }
+  }
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+    justify-content: space-between;
+
+    @include mobile {
+      flex-direction: row;
+    }
+  }
+  
+  &__pale {
+    color: var(--color-light-10);
+  }
+
+  &__columns {
+    display: flex;
+    flex-direction: row;
+    gap: fluid(40, 30);
+  }
+
+  &__navigation {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(20, 10);
+
+    &List {
+      display: flex;
+      flex-direction: column;
+      row-gap: fluid(10, 5);
+    }
+  }
+}
