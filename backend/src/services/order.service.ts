@@ -1,5 +1,5 @@
 import { HTTPException } from 'hono/http-exception'
-import Order from '../models/Order.js'
+import Order, { type OrderDocument } from '../models/Order.js'
 import District from '../models/District.js'
 import Tariff from '../models/Tariff.js'
 import Product from '../models/Product.js'
@@ -9,10 +9,10 @@ import { writeFile } from 'fs/promises'
 import type { OrderSchema } from '../validation/index.js'
 import OrderDto from '../dtos/orderDto.js'
 import getEnv from '../helpers/getEnv.js'
-import { Types } from 'mongoose'
+import { startSession, Types } from 'mongoose'
 
 class OrderService {
-  STATUS_FLOW = {
+  STATUS_FLOW: Record<OrderDocument['status'], string[]> = {
     new: ['confirmed', 'canceled'],
     confirmed: ['waiting-for-payment', 'canceled'],
     'waiting-for-payment': ['paid', 'canceled'],
@@ -22,13 +22,10 @@ class OrderService {
     canceled: []
   }
 
-  canChangeStatus = (
-    currentStatus: keyof typeof this.STATUS_FLOW,
-    nextStatus: keyof typeof this.STATUS_FLOW
-  ) => {
-    const allowedNext = this.STATUS_FLOW[currentStatus] as string[] | undefined
-    const canChange = allowedNext ? allowedNext.includes(nextStatus) : false
-    return canChange
+  private getStatusBefore = (nextStatus: keyof typeof this.STATUS_FLOW) => {
+    return Object.entries(this.STATUS_FLOW)
+      .filter((array) => array[1].includes(nextStatus))
+      .map(([currentStatus]) => currentStatus)
   }
 
   getAllByUser = async (userId: string) => {
@@ -118,96 +115,120 @@ class OrderService {
       })
     }
 
-    const productIds = products.map((p) => p.id)
-    const productsFromDB = await Product.find({
-      _id: { $in: productIds }
-    }).lean()
-    const productsDto = productsFromDB.map((p, index) => ({
-      name: p.name,
-      amount: products[index].amount,
-      specs: p.specs,
-      valueAtCheckout: p.value
-    }))
+    const session = await startSession()
 
-    productsFromDB.forEach((productFromDB) => {
-      const productFromDBAmount = productFromDB.amount
-      const requestedProduct = products.find(
-        (p) => p.id === productFromDB._id.toString()
-      )
+    try {
+      const result = await session.withTransaction(async () => {
+        const productsFromDB = []
 
-      if (!requestedProduct) {
-        throw new HTTPException(404, { message: 'Товар не найден' })
-      }
+        for (const item of products) {
+          const product = await Product.findOneAndUpdate(
+            {
+              _id: new Types.ObjectId(item.id),
+              amount: { $gte: item.amount }
+            },
+            {
+              $inc: { amount: -item.amount }
+            },
+            { session, new: true }
+          ).lean()
 
-      const requestedProductAmount = requestedProduct.amount
+          if (!product) {
+            throw new HTTPException(409, {
+              message: 'Некоторой техники сейчас недостаточно'
+            })
+          }
 
-      if (productFromDBAmount - requestedProductAmount < 0) {
-        throw new HTTPException(409, {
-          message: `Данное количество техники сейчас недоступно. Доступное количество у ${productFromDB.name}: ${String(productFromDBAmount)}`
+          productsFromDB.push(product)
+        }
+
+        const productsValue = productsFromDB.reduce((acc, item) => {
+          const userProduct = products.find((p) => p.id === item._id.toString())
+
+          if (!userProduct) {
+            throw new HTTPException(404, { message: 'Товар не найден' })
+          }
+
+          return acc + item.value * workingTime * userProduct.amount
+        }, 0)
+        const urgentValue = urgently ? tariff.urgentValue : 0
+        const totalValue = Math.round(
+          productsValue * tariff.coefficient +
+            urgentValue +
+            tariff.deliveryValue
+        )
+
+        const productsDto = productsFromDB.map((pDB) => {
+          const userProduct = products.find((p) => p.id === pDB._id.toString())
+
+          if (!userProduct) {
+            throw new HTTPException(404, { message: 'Техника не найдена' })
+          }
+
+          return {
+            productId: pDB._id,
+            name: pDB.name,
+            amount: userProduct.amount,
+            specs: pDB.specs,
+            valueAtCheckout: pDB.value
+          }
         })
+
+        const [order] = await Order.create(
+          [
+            {
+              userId,
+              address,
+              workDate: new Date(workDate),
+              workingTime,
+              urgently,
+              comment: comment ? comment : null,
+              location,
+              products: productsDto,
+              tariff: {
+                tariffId: tariff._id,
+                coefficientAtCheckout: tariff.coefficient,
+                deliveryValueAtCheckout: tariff.deliveryValue,
+                urgentValueAtCheckout: tariff.urgentValue
+              },
+              value: totalValue
+            }
+          ],
+          { session }
+        )
+
+        const orderDto = OrderDto.plain(order)
+
+        return orderDto
+      })
+
+      return result
+    } catch (e) {
+      if (e instanceof HTTPException) {
+        throw e
       }
-    })
 
-    const productsValue = productsFromDB.reduce((acc, product) => {
-      const userProduct = products.find((p) => p.id === product._id.toString())
-
-      if (!userProduct) {
-        throw new HTTPException(404, { message: 'Товар не найден' })
-      }
-
-      return acc + product.value * workingTime * userProduct.amount
-    }, 0)
-    const urgentCost = urgently ? tariff.urgentValue : 0
-    const totalValue = Math.round(
-      productsValue * tariff.coefficient + tariff.deliveryValue + urgentCost
-    )
-
-    const order = await Order.create({
-      userId,
-      address,
-      workDate: new Date(workDate),
-      workingTime,
-      urgently,
-      comment: comment ? comment : null,
-      location,
-      products: productsDto,
-      tariff: {
-        tariffId: tariff._id,
-        coefficientAtCheckout: tariff.coefficient,
-        deliveryValueAtCheckout: tariff.deliveryValue,
-        urgentValueAtCheckout: tariff.urgentValue
-      },
-      value: totalValue
-    })
-
-    const orderDto = OrderDto.populate(order)
-
-    return orderDto
+      throw new HTTPException(500, { message: 'Не удалось создать заказ' })
+    } finally {
+      await session.endSession()
+    }
   }
 
   confirm = async (managerId: string, data: OrderSchema.Confirm) => {
     const { orderId } = data
 
-    const order = await Order.findById(orderId)
-
-    if (!order) {
-      throw new HTTPException(404, { message: 'Заказ не найден' })
-    }
-
     const nextStatus = 'confirmed'
-    if (!this.canChangeStatus(order.status, nextStatus)) {
-      throw new HTTPException(409, {
-        message: 'Можно подтвердить только новый заказ'
-      })
-    }
-
     const statusObject = {
       issuerId: new Types.ObjectId(managerId),
       status: nextStatus,
       setAt: new Date()
     }
-    const updatedOrder = await Order.findByIdAndUpdate(
-      { _id: orderId, status: order.status },
+
+    const order = await Order.findOneAndUpdate(
+      {
+        _id: new Types.ObjectId(orderId),
+        status: { $in: this.getStatusBefore(nextStatus) }
+      },
       {
         $set: { status: nextStatus },
         $push: { statusHistory: statusObject }
@@ -215,11 +236,14 @@ class OrderService {
       { new: true, runValidators: true }
     )
 
-    if (!updatedOrder) {
-      throw new HTTPException(500, { message: 'Не удалось обновить статус' })
+    if (!order) {
+      throw new HTTPException(409, {
+        message:
+          'Заказ не найден или статус заказа не позволяет подтвердить его'
+      })
     }
 
-    const orderDto = OrderDto.plain(updatedOrder)
+    const orderDto = OrderDto.plain(order)
 
     return orderDto
   }
@@ -227,45 +251,34 @@ class OrderService {
   cancel = async (userId: string, data: OrderSchema.Cancel) => {
     const { orderId } = data
 
-    const order = await Order.findById(orderId)
-
-    if (!order) {
-      throw new HTTPException(404, { message: 'Заявка не найдена' })
-    }
-
-    const nextStatus = 'canceled'
-    if (!this.canChangeStatus(order.status, nextStatus)) {
-      throw new HTTPException(409, {
-        message: 'Эту заявку уже нельзя отменить'
-      })
-    }
-
-    const user = await User.findById(userId)
+    const user = await User.findById(userId).lean()
 
     if (!user) {
       throw new HTTPException(404, { message: 'Пользователь не найден' })
     }
 
-    if (user.role === 'user' && user._id !== order.userId) {
-      throw new HTTPException(403, {
-        message: 'Пользователь может отменить только свою заявку'
-      })
-    }
-
-    if (user.role === 'manager' && user._id !== order.managerId) {
-      throw new HTTPException(403, {
-        message: 'Менеджер может управлять только своими заявками'
-      })
-    }
-
+    const nextStatus = 'canceled'
     const statusObject = {
       issuerId: new Types.ObjectId(userId),
       status: nextStatus,
       setAt: new Date()
     }
 
-    const updatedOrder = await Order.findByIdAndUpdate(
-      { _id: orderId, status: order.status },
+    const accessFilter: Record<string, string | Types.ObjectId> = {
+      _id: new Types.ObjectId(orderId)
+    }
+
+    if (user.role === 'user') {
+      accessFilter.userId = user._id
+    } else if (user.role === 'manager') {
+      accessFilter.managerId = user._id
+    }
+
+    const order = await Order.findOneAndUpdate(
+      {
+        ...accessFilter,
+        status: { $in: this.getStatusBefore(nextStatus) }
+      },
       {
         $set: { status: nextStatus },
         $push: { statusHistory: statusObject }
@@ -273,11 +286,13 @@ class OrderService {
       { new: true, runValidators: true }
     )
 
-    if (!updatedOrder) {
-      throw new HTTPException(500, { message: 'Не удалось обновить статус' })
+    if (!order) {
+      throw new HTTPException(409, {
+        message: 'Заказ не найден или статус заказа не позволяет отменить его'
+      })
     }
 
-    const orderDto = OrderDto.plain(updatedOrder)
+    const orderDto = OrderDto.plain(order)
 
     return orderDto
   }
@@ -303,22 +318,12 @@ class OrderService {
       throw new HTTPException(404, { message: 'Аккаунт менеджера не найден' })
     }
 
-    const order = await Order.findById(orderId)
-
-    if (!order) {
-      throw new HTTPException(404, { message: 'Заявка не найдена' })
-    }
-    if (!this.canChangeStatus(order.status, status)) {
-      throw new HTTPException(409, {
-        message:
-          'Данной заявке нельзя поставить этот статус, т.к. он не соответствует последовательности изменения статусов'
-      })
+    const accessFilter: Record<string, string | Types.ObjectId> = {
+      _id: new Types.ObjectId(orderId)
     }
 
-    if (user.role === 'manager' && user._id !== order.managerId) {
-      throw new HTTPException(403, {
-        message: 'Менеджер может управлять только своими заказами'
-      })
+    if (user.role === 'manager') {
+      accessFilter.managerId = user._id
     }
 
     const statusObject = {
@@ -326,12 +331,8 @@ class OrderService {
       setAt: new Date(),
       status
     }
-    const updates = {
+    const updates: Record<string, string | Date> = {
       status
-    } as {
-      status: string
-      workStartedAt: Date | null
-      workEndedAt: Date | null
     }
 
     if (status === 'working') {
@@ -340,23 +341,25 @@ class OrderService {
       updates.workEndedAt = new Date()
     }
 
-    const updatedOrder = await Order.findByIdAndUpdate(
-      { _id: orderId, status: order.status },
+    const order = await Order.findOneAndUpdate(
+      {
+        ...accessFilter,
+        status: { $in: this.getStatusBefore(status) }
+      },
       {
         $set: updates,
         $push: { statusHistory: statusObject }
       },
-      {
-        new: true,
-        runValidators: true
-      }
+      { new: true, runValidators: true }
     )
 
-    if (!updatedOrder) {
-      throw new HTTPException(500, { message: 'Не удалось обновить статус' })
+    if (!order) {
+      throw new HTTPException(409, {
+        message: 'Заказ не найден или неверная последовательность статусов'
+      })
     }
 
-    const orderDto = OrderDto.plain(updatedOrder)
+    const orderDto = OrderDto.plain(order)
 
     return orderDto
   }

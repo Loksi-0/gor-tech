@@ -25,6 +25,7 @@ const Spec = new Schema(
 
 const Product = new Schema(
   {
+    productId: { type: Schema.Types.ObjectId, ref: 'Product', required: true },
     name: { type: String, required: true },
     amount: { type: Number, required: true },
     specs: [Spec],
