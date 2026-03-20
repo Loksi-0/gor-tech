@@ -1,8 +1,9 @@
 import { HTTPException } from 'hono/http-exception'
 import Testimonial from '../models/Testimonial.js'
 import TestimonialDto from '../dtos/testimonialDto.js'
+import type { TestimonialSchema } from '../validation/index.js'
 
-class TestimonialsService {
+class TestimonialService {
   getAll = async () => {
     const testimonials = await Testimonial.find()
     const testimonialsDto = testimonials.map(
@@ -12,11 +13,7 @@ class TestimonialsService {
     return testimonialsDto
   }
 
-  getOne = async (id?: string) => {
-    if (!id) {
-      throw new HTTPException(400, { message: 'id не указан' })
-    }
-
+  getOne = async (id: string) => {
     const testimonial = await Testimonial.findById(id)
 
     if (!testimonial) {
@@ -28,18 +25,12 @@ class TestimonialsService {
     return testimonialDto
   }
 
-  create = async (name?: string, content?: string) => {
-    if (!name || !content) {
-      throw new HTTPException(400, {
-        message: 'Имя или содержание отзыва не указано'
-      })
-    }
-
-    const testimonial = await Testimonial.create({ name, content })
+  create = async (data: TestimonialSchema.Create) => {
+    const testimonial = await Testimonial.create(data)
     const testimonialDto = new TestimonialDto(testimonial)
 
     return testimonialDto
   }
 }
 
-export default new TestimonialsService()
+export default new TestimonialService()

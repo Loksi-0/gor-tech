@@ -1,4 +1,9 @@
-import { Schema, model, type HydratedDocument } from 'mongoose'
+import {
+  Schema,
+  model,
+  type HydratedDocument,
+  type InferSchemaType
+} from 'mongoose'
 
 const User = new Schema(
   {
@@ -19,18 +24,7 @@ const User = new Schema(
   }
 )
 
-type IUser = {
-  type: 'individual' | 'legal'
-  name: string
-  email: string
-  phone: string
-  password: string
-  inn?: string | null
-  createdAt: Date
-  updatedAt: Date
-  role: 'user' | 'manager' | 'admin'
-}
-
+type IUser = InferSchemaType<typeof User>
 export type UserDocument = HydratedDocument<IUser>
 
 export default model('User', User)

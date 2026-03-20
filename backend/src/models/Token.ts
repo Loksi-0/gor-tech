@@ -1,5 +1,9 @@
-import { Schema, model, type HydratedDocument } from 'mongoose'
-import type { UserDocument } from './User.js'
+import {
+  Schema,
+  model,
+  type HydratedDocument,
+  type InferSchemaType
+} from 'mongoose'
 
 const Token = new Schema(
   {
@@ -11,13 +15,7 @@ const Token = new Schema(
   }
 )
 
-type IToken = {
-  user: UserDocument['_id']
-  refreshToken: string
-  createdAt: Date
-  updatedAt: Date
-}
-
+type IToken = InferSchemaType<typeof Token>
 export type TokenDocument = HydratedDocument<IToken>
 
 export default model('Token', Token)

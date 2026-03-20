@@ -1,18 +1,15 @@
 import { HTTPException } from 'hono/http-exception'
 import Category from '../models/Category.js'
+import type { CategorySchema } from '../validation/index.js'
 
-class CategoriesService {
+class CategoryService {
   getAll = async () => {
     const categories = await Category.find()
 
     return categories
   }
 
-  getOne = async (id?: string) => {
-    if (!id) {
-      throw new HTTPException(400, { message: 'id категории не указан' })
-    }
-
+  getOne = async (id: string) => {
     const category = await Category.findById(id)
 
     if (!category) {
@@ -22,10 +19,8 @@ class CategoriesService {
     return category
   }
 
-  create = async (name?: string) => {
-    if (!name) {
-      throw new HTTPException(400, { message: 'Имя категории не указано' })
-    }
+  create = async (data: CategorySchema.Create) => {
+    const { name } = data
 
     const candidate = await Category.findOne({ name })
 
@@ -40,14 +35,10 @@ class CategoriesService {
     return category
   }
 
-  update = async (id?: string, newName?: string) => {
-    if (!id || !newName) {
-      throw new HTTPException(400, {
-        message: 'id или новое имя категории не указано'
-      })
-    }
+  update = async (data: CategorySchema.Update) => {
+    const { categoryId, newName } = data
 
-    const category = await Category.findById(id)
+    const category = await Category.findById(categoryId)
 
     if (!category) {
       throw new HTTPException(404, { message: 'Категория не найдена' })
@@ -59,12 +50,10 @@ class CategoriesService {
     return category
   }
 
-  delete = async (id?: string) => {
-    if (!id) {
-      throw new HTTPException(400, { message: 'id категории не указан' })
-    }
+  delete = async (data: CategorySchema.Delete) => {
+    const { categoryId } = data
 
-    const category = await Category.findByIdAndDelete(id)
+    const category = await Category.findByIdAndDelete(categoryId)
 
     if (!category) {
       throw new HTTPException(404, { message: 'Категория не найдена' })
@@ -74,4 +63,4 @@ class CategoriesService {
   }
 }
 
-export default new CategoriesService()
+export default new CategoryService()
