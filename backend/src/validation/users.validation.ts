@@ -11,7 +11,7 @@ export type Update = z.infer<typeof UpdateSchema>
 
 export const UpdateRoleSchema = z.object({
   userId: objectIdSchema,
-  newRole: z.literal(['user', 'manager'])
+  newRole: z.literal(['user', 'manager'], 'Доступные роли: user и manager')
 })
 export type UpdateRole = z.infer<typeof UpdateRoleSchema>
 

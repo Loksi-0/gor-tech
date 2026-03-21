@@ -48,12 +48,6 @@ class UserService {
   updateRole = async (data: UserSchema.UpdateRole) => {
     const { newRole, userId } = data
 
-    if (newRole !== 'user' && newRole !== 'manager') {
-      throw new HTTPException(400, {
-        message: 'Доступные роли: user или manager'
-      })
-    }
-
     const user = await User.findById(userId)
 
     if (!user) {

@@ -90,10 +90,26 @@ orders.put(
   validate('json', OrderSchema.CancelSchema),
   validatePayload,
   async (c) => {
-    const { userId } = c.get('jwtPayload')
+    const payload = c.get('jwtPayload')
     const data = c.req.valid('json')
 
-    const response = await OrderService.cancel(userId, data)
+    const response = await OrderService.cancel(payload, data)
+
+    return c.json(response)
+  }
+)
+
+orders.put(
+  '/finish',
+  protectMiddleware,
+  passManagerAndAbove,
+  validate('json', OrderSchema.CancelSchema),
+  validatePayload,
+  async (c) => {
+    const payload = c.get('jwtPayload')
+    const data = c.req.valid('json')
+
+    const response = await OrderService.finish(payload, data)
 
     return c.json(response)
   }
@@ -120,10 +136,10 @@ orders.put(
   validate('json', OrderSchema.ChangeStatusSchema),
   validatePayload,
   async (c) => {
-    const { userId } = c.get('jwtPayload')
+    const payload = c.get('jwtPayload')
     const data = c.req.valid('json')
 
-    const response = await OrderService.changeStatus(userId, data)
+    const response = await OrderService.changeStatus(payload, data)
 
     return c.json(response)
   }

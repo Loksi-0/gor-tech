@@ -2,19 +2,22 @@ import getEnv from '../helpers/getEnv.js'
 import { sign } from 'hono/jwt'
 import { HTTPException } from 'hono/http-exception'
 import Token from '../models/Token.js'
+import type { UserDocument } from '../models/User.js'
 
 class TokenService {
-  generateTokens = async (userId?: string) => {
-    if (!userId) {
-      throw new HTTPException(400, { message: 'Параметр userId не указан' })
+  generateTokens = async (userId?: string, role?: UserDocument['role']) => {
+    if (!userId || !role) {
+      throw new HTTPException(400, {
+        message: 'Параметр userId или role не указан'
+      })
     }
 
     const accessToken = await sign(
-      { userId, exp: Math.floor(Date.now() / 1000) + 60 * 15 },
+      { userId, role, exp: Math.floor(Date.now() / 1000) + 60 * 15 },
       getEnv('ACCESS_SECRET')
     )
     const refreshToken = await sign(
-      { userId, exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 30 },
+      { userId, role, exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 30 },
       getEnv('REFRESH_SECRET')
     )
 

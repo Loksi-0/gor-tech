@@ -10,6 +10,8 @@ import type { OrderSchema } from '../validation/index.js'
 import OrderDto from '../dtos/orderDto.js'
 import getEnv from '../helpers/getEnv.js'
 import { startSession, Types } from 'mongoose'
+import type { Variables } from '../lib/hono.js'
+import { slugify } from 'transliteration'
 
 class OrderService {
   STATUS_FLOW: Record<OrderDocument['status'], string[]> = {
@@ -31,10 +33,7 @@ class OrderService {
   getAllByUser = async (userId: string) => {
     const orders = await Order.find({ userId })
 
-    const ordersDto = orders.map(async (o) => {
-      const dto = await OrderDto.populate(o)
-      return dto
-    })
+    const ordersDto = await Promise.all(orders.map((o) => OrderDto.populate(o)))
 
     return ordersDto
   }
@@ -54,10 +53,7 @@ class OrderService {
   getAll = async () => {
     const orders = await Order.find()
 
-    const ordersDto = orders.map(async (o) => {
-      const dto = await OrderDto.populate(o)
-      return dto
-    })
+    const ordersDto = await Promise.all(orders.map((o) => OrderDto.populate(o)))
 
     return ordersDto
   }
@@ -124,7 +120,7 @@ class OrderService {
         for (const item of products) {
           const product = await Product.findOneAndUpdate(
             {
-              _id: new Types.ObjectId(item.id),
+              _id: item.id,
               amount: { $gte: item.amount }
             },
             {
@@ -226,11 +222,11 @@ class OrderService {
 
     const order = await Order.findOneAndUpdate(
       {
-        _id: new Types.ObjectId(orderId),
+        _id: orderId,
         status: { $in: this.getStatusBefore(nextStatus) }
       },
       {
-        $set: { status: nextStatus },
+        $set: { status: nextStatus, managerId },
         $push: { statusHistory: statusObject }
       },
       { new: true, runValidators: true }
@@ -248,53 +244,164 @@ class OrderService {
     return orderDto
   }
 
-  cancel = async (userId: string, data: OrderSchema.Cancel) => {
+  cancel = async (
+    payload: Variables['jwtPayload'],
+    data: OrderSchema.Cancel
+  ) => {
+    const { userId, role } = payload
     const { orderId } = data
 
-    const user = await User.findById(userId).lean()
+    const session = await startSession()
 
-    if (!user) {
-      throw new HTTPException(404, { message: 'Пользователь не найден' })
-    }
+    try {
+      const result = await session.withTransaction(async () => {
+        const nextStatus = 'canceled'
 
-    const nextStatus = 'canceled'
-    const statusObject = {
-      issuerId: new Types.ObjectId(userId),
-      status: nextStatus,
-      setAt: new Date()
-    }
+        const accessFilter: Record<string, string> = {
+          _id: orderId
+        }
 
-    const accessFilter: Record<string, string | Types.ObjectId> = {
-      _id: new Types.ObjectId(orderId)
-    }
+        if (role === 'user') {
+          accessFilter.userId = userId
+        } else if (role === 'manager') {
+          accessFilter.managerId = userId
+        }
 
-    if (user.role === 'user') {
-      accessFilter.userId = user._id
-    } else if (user.role === 'manager') {
-      accessFilter.managerId = user._id
-    }
+        const statusObject = {
+          issuerId: new Types.ObjectId(userId),
+          status: nextStatus,
+          setAt: new Date()
+        }
 
-    const order = await Order.findOneAndUpdate(
-      {
-        ...accessFilter,
-        status: { $in: this.getStatusBefore(nextStatus) }
-      },
-      {
-        $set: { status: nextStatus },
-        $push: { statusHistory: statusObject }
-      },
-      { new: true, runValidators: true }
-    )
+        const order = await Order.findOneAndUpdate(
+          {
+            ...accessFilter,
+            status: { $in: this.getStatusBefore(nextStatus) }
+          },
+          {
+            $set: { status: nextStatus },
+            $push: { statusHistory: statusObject }
+          },
+          { session, new: true, runValidators: true }
+        )
 
-    if (!order) {
-      throw new HTTPException(409, {
-        message: 'Заказ не найден или статус заказа не позволяет отменить его'
+        if (!order) {
+          throw new HTTPException(409, {
+            message: 'Заявка не найдена или ее нельзя отменить'
+          })
+        }
+
+        for (const item of order.products) {
+          const product = await Product.findByIdAndUpdate(
+            item.productId,
+            {
+              $inc: {
+                amount: item.amount
+              }
+            },
+            { session, new: true, runValidators: true }
+          ).lean()
+
+          if (!product) {
+            throw new HTTPException(404, {
+              message: `Техники ${item.name} не существует в базе данных, невозможно выполнить возврат товаров`
+            })
+          }
+        }
+        return order
       })
+
+      const resultDto = OrderDto.plain(result)
+
+      return resultDto
+    } catch (e) {
+      if (e instanceof HTTPException) {
+        throw e
+      }
+
+      throw new HTTPException(500, { message: 'Не удалось отменить заявку' })
+    } finally {
+      await session.endSession()
     }
+  }
 
-    const orderDto = OrderDto.plain(order)
+  finish = async (
+    payload: Variables['jwtPayload'],
+    data: OrderSchema.Cancel
+  ) => {
+    const { userId, role } = payload
+    const { orderId } = data
 
-    return orderDto
+    const session = await startSession()
+
+    try {
+      const result = await session.withTransaction(async () => {
+        const nextStatus = 'finished'
+
+        const accessFilter: Record<string, string> = {
+          _id: orderId
+        }
+
+        if (role === 'manager') {
+          accessFilter.managerId = userId
+        }
+
+        const statusObject = {
+          issuerId: new Types.ObjectId(userId),
+          status: nextStatus,
+          setAt: new Date()
+        }
+
+        const order = await Order.findOneAndUpdate(
+          {
+            ...accessFilter,
+            status: { $in: this.getStatusBefore(nextStatus) }
+          },
+          {
+            $set: { status: nextStatus, workEndedAt: new Date() },
+            $push: { statusHistory: statusObject }
+          },
+          { session, new: true, runValidators: true }
+        )
+
+        if (!order) {
+          throw new HTTPException(409, {
+            message: 'Заявка не найдена или ее нельзя завершить'
+          })
+        }
+
+        for (const item of order.products) {
+          const product = await Product.findByIdAndUpdate(
+            item.productId,
+            {
+              $inc: {
+                amount: item.amount
+              }
+            },
+            { session, new: true, runValidators: true }
+          ).lean()
+
+          if (!product) {
+            throw new HTTPException(404, {
+              message: `Техники ${item.name} не существует в базе данных, невозможно выполнить возврат товаров`
+            })
+          }
+        }
+        return order
+      })
+
+      const resultDto = OrderDto.plain(result)
+
+      return resultDto
+    } catch (e) {
+      if (e instanceof HTTPException) {
+        throw e
+      }
+
+      throw new HTTPException(500, { message: 'Не удалось завершить заявку' })
+    } finally {
+      await session.endSession()
+    }
   }
 
   change = async (data: OrderSchema.Change) => {
@@ -309,25 +416,33 @@ class OrderService {
     return order
   }
 
-  changeStatus = async (userId: string, data: OrderSchema.ChangeStatus) => {
+  changeStatus = async (
+    payload: Variables['jwtPayload'],
+    data: OrderSchema.ChangeStatus
+  ) => {
+    const { userId, role } = payload
     const { orderId, status } = data
 
-    const user = await User.findById(userId)
-
-    if (!user) {
-      throw new HTTPException(404, { message: 'Аккаунт менеджера не найден' })
+    if (
+      status === 'canceled' ||
+      status === 'confirmed' ||
+      status === 'finished'
+    ) {
+      throw new HTTPException(400, {
+        message: 'Данные статусы обновляются через другие методы'
+      })
     }
 
     const accessFilter: Record<string, string | Types.ObjectId> = {
-      _id: new Types.ObjectId(orderId)
+      _id: orderId
     }
 
-    if (user.role === 'manager') {
-      accessFilter.managerId = user._id
+    if (role === 'manager') {
+      accessFilter.managerId = userId
     }
 
     const statusObject = {
-      issuerId: user._id,
+      issuerId: userId,
       setAt: new Date(),
       status
     }
@@ -337,8 +452,6 @@ class OrderService {
 
     if (status === 'working') {
       updates.workStartedAt = new Date()
-    } else if (status === 'finished') {
-      updates.workEndedAt = new Date()
     }
 
     const order = await Order.findOneAndUpdate(
@@ -397,8 +510,14 @@ class OrderService {
     const bytes = await file.arrayBuffer()
     const buffer = Buffer.from(bytes)
 
-    const filePath = path.join(process.cwd(), 'uploads', 'documents', file.name)
-    const fileLink = `${getEnv('API_URL')}/uploads/documents/${file.name}`
+    const uniqueName = `${slugify(file.name, { lowercase: true, separator: '-' })}_${String(Date.now())}`
+    const filePath = path.join(
+      process.cwd(),
+      'uploads',
+      'documents',
+      uniqueName
+    )
+    const fileLink = `${getEnv('API_URL')}/uploads/documents/${uniqueName}`
     await writeFile(filePath, buffer)
 
     order.documentLink = fileLink

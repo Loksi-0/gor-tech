@@ -34,7 +34,10 @@ class AuthService {
     })
 
     const userDto = new UserDto(user)
-    const tokens = await TokenService.generateTokens(user._id.toString())
+    const tokens = await TokenService.generateTokens(
+      user._id.toString(),
+      user.role
+    )
     await TokenService.saveToken(user._id.toString(), tokens.refreshToken)
 
     return { user: userDto, ...tokens }
@@ -58,7 +61,10 @@ class AuthService {
     }
 
     const userDto = new UserDto(user)
-    const tokens = await TokenService.generateTokens(user._id.toString())
+    const tokens = await TokenService.generateTokens(
+      user._id.toString(),
+      user.role
+    )
     await TokenService.saveToken(user._id.toString(), tokens.refreshToken)
 
     return { user: userDto, ...tokens }
@@ -87,7 +93,13 @@ class AuthService {
       'HS256'
     )) as Variables['jwtPayload']
 
-    const tokens = await TokenService.generateTokens(payload.userId)
+    const user = await User.findById(payload.userId)
+
+    if (!user) {
+      throw new HTTPException(404, { message: 'Пользователь не найден' })
+    }
+
+    const tokens = await TokenService.generateTokens(payload.userId, user.role)
     await TokenService.saveToken(payload.userId, tokens.refreshToken)
 
     return {
@@ -99,66 +111,6 @@ class AuthService {
   logout = async (userId: string) => {
     await Token.deleteMany({ user: userId })
   }
-
-  // update = async (userId: string, updates: AuthSchema.Update) => {
-  //   const user = await User.findByIdAndUpdate(userId, updates, {
-  //     returnDocument: 'after',
-  //     runValidators: true
-  //   })
-
-  //   if (!user) {
-  //     throw new HTTPException(404, { message: 'Пользователь не найден' })
-  //   }
-
-  //   return user
-  // }
-
-  // updateRole = async (data: AuthSchema.UpdateRole) => {
-  //   const { newRole, userId } = data
-
-  //   if (newRole !== 'user' && newRole !== 'manager') {
-  //     throw new HTTPException(400, {
-  //       message: 'Доступные роли: user или manager'
-  //     })
-  //   }
-
-  //   const user = await User.findById(userId)
-
-  //   if (!user) {
-  //     throw new HTTPException(404, { message: 'Изменяемый аккаунт не найден' })
-  //   }
-
-  //   user.role = newRole
-  //   await user.save()
-
-  //   return user
-  // }
-
-  // delete = async (issuerId: string, data: AuthSchema.Delete) => {
-  //   const { userId } = data
-
-  //   const user = await User.findById(userId)
-
-  //   if (!user) {
-  //     throw new HTTPException(404, { message: 'Удаляемый аккаунт не найден' })
-  //   }
-
-  //   const issuer = await User.findById(issuerId)
-
-  //   if (!issuer) {
-  //     throw new HTTPException(404, { message: 'Аккаунт менеджера не найден' })
-  //   }
-
-  //   if (issuer.role !== 'admin' && user.role === 'manager') {
-  //     throw new HTTPException(403, {
-  //       message: 'Удалять менеджеров может только админ'
-  //     })
-  //   }
-
-  //   const deletedUser = await User.findByIdAndDelete(userId)
-
-  //   return deletedUser
-  // }
 }
 
 export default new AuthService()
