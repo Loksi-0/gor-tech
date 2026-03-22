@@ -10,6 +10,7 @@ import validatePayload from '../middlewares/payload.middleware.js'
 import { AuthSchema } from '../validation/index.js'
 import parseHeaders from '../lib/parseHeaders.js'
 import validateCookies from '../middlewares/cookie.middleware.js'
+import rateLimit from '../helpers/rateLimit.js'
 
 const auth = createApp()
 
@@ -17,6 +18,7 @@ auth.post(
   '/registration',
   validate('json', AuthSchema.RegistrationSchema),
   parseHeaders,
+  rateLimit(1, 5),
   async (c) => {
     const data = c.req.valid('json')
     const device = c.get('device')
@@ -33,6 +35,7 @@ auth.post(
   '/login',
   validate('json', AuthSchema.LoginSchema),
   parseHeaders,
+  rateLimit(1, 10),
   async (c) => {
     const data = c.req.valid('json')
     const device = c.get('device')
@@ -103,6 +106,7 @@ auth.put(
   validatePayload,
   validate('json', AuthSchema.ResetPasswordSchema),
   validateCookies,
+  rateLimit(30, 1),
   async (c) => {
     const body = c.req.valid('json')
     const { userId } = c.get('jwtPayload')

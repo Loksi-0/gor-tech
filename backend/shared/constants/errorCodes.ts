@@ -3,6 +3,10 @@ const ERROR_CODES = {
     TIMEOUT: {
       code: 'REQUEST_TIMEOUT',
       status: 408
+    },
+    TOO_MANY_REQUESTS: {
+      code: 'REQUEST_TOO_MANY_REQUESTS',
+      status: 429
     }
   },
   SESSION: {

@@ -4,6 +4,7 @@ import { validate } from '../lib/validate.js'
 import protectMiddleware from '../middlewares/jwt.middleware.js'
 import { TestimonialSchema } from '../validation/index.js'
 import idParamSchema from '../lib/zod-types/idParamSchema.js'
+import rateLimit from '../helpers/rateLimit.js'
 
 const testimonials = createApp()
 
@@ -25,6 +26,7 @@ testimonials.post(
   '/',
   protectMiddleware,
   validate('json', TestimonialSchema.CreateSchema),
+  rateLimit(1, 1),
   async (c) => {
     const data = c.req.valid('json')
 

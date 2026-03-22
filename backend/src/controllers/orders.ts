@@ -10,6 +10,7 @@ import idParamSchema from '../lib/zod-types/idParamSchema.js'
 import OrderService from '../services/order.service.js'
 import { OrderSchema } from '../validation/index.js'
 import { SetDocumentSchema } from '../validation/orders.validation.js'
+import rateLimit from '../helpers/rateLimit.js'
 
 const orders = createApp()
 
@@ -61,6 +62,7 @@ orders.post(
   protectMiddleware,
   validate('json', OrderSchema.CreateSchema),
   validatePayload,
+  rateLimit(1, 2),
   async (c) => {
     const { userId } = c.get('jwtPayload')
     const data = c.req.valid('json')

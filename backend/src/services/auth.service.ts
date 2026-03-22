@@ -31,7 +31,7 @@ class AuthService {
       )
     }
 
-    const SALT_ROUNDS = Number(getEnv('BCRYPT_SALT_ROUNDS')) | 12
+    const SALT_ROUNDS = Number(getEnv('BCRYPT_SALT_ROUNDS')) || 12
     const hashPassword = await bcrypt.hash(password, SALT_ROUNDS)
 
     const user = await User.create({
@@ -133,12 +133,11 @@ class AuthService {
   codeLogin = async (data: AuthSchema.CodeLogin, device: Headers) => {
     const { email, code } = data
 
-    const codeFromDB = await VerificationCode.findOne({ email, code })
+    const codeFromDB = await VerificationCode.findOneAndDelete({ email, code })
 
     if (!codeFromDB) {
       return apiError(ERROR_CODES.AUTH.CODE_INVALID, 'Неверный код')
     }
-    await VerificationCode.deleteOne({ email, code })
 
     const user = await User.findOne({ email })
 
@@ -170,7 +169,7 @@ class AuthService {
   ) => {
     const { password } = data
 
-    const SALT_ROUNDS = Number(getEnv('BCRYPT_SALT_ROUNDS')) | 12
+    const SALT_ROUNDS = Number(getEnv('BCRYPT_SALT_ROUNDS')) || 12
     const hashPassword = await bcrypt.hash(password, SALT_ROUNDS)
 
     const user = await User.findByIdAndUpdate(

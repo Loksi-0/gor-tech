@@ -1,3 +1,4 @@
+import rateLimit from '../helpers/rateLimit.js'
 import { createApp } from '../lib/hono.js'
 import { validate } from '../lib/validate.js'
 import MailService from '../services/mail.service.js'
@@ -8,6 +9,7 @@ const mails = createApp()
 mails.post(
   '/verification-code',
   validate('json', MailSchema.VerificationCodeSchema),
+  rateLimit(1, 2),
   async (c) => {
     const body = c.req.valid('json')
 
