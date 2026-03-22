@@ -1,8 +1,11 @@
-import protectMiddleware from '../helpers/protectMiddleware.js'
-import { passAdmin, passManagerAndAbove } from '../helpers/roleProtector.js'
+import protectMiddleware from '../middlewares/jwt.middleware.js'
+import {
+  passAdmin,
+  passManagerAndAbove
+} from '../middlewares/role.middleware.js'
 import { createApp } from '../lib/hono.js'
 import { validate } from '../lib/validate.js'
-import validatePayload from '../lib/validatePayload.js'
+import validatePayload from '../middlewares/payload.middleware.js'
 import idParamSchema from '../lib/zod-types/idParamSchema.js'
 import UserService from '../services/user.service.js'
 import { UserSchema } from '../validation/index.js'

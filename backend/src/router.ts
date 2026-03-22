@@ -6,6 +6,7 @@ import auth from './controllers/auth.js'
 import tariffs from './controllers/tariffs.js'
 import orders from './controllers/orders.js'
 import users from './controllers/users.js'
+import mails from './controllers/mails.js'
 
 const router = createApp()
 
@@ -16,5 +17,6 @@ router.route('/auth', auth)
 router.route('/users', users)
 router.route('/tariffs', tariffs)
 router.route('/orders', orders)
+router.route('/mails', mails)
 
 export default router

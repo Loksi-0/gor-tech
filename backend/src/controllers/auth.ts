@@ -1,24 +1,27 @@
 import AuthService from '../services/auth.service.js'
 import {
-  getRefreshTokenCookie,
   setRefreshTokenCookie,
   deleteRefreshTokenCookie
 } from '../helpers/refreshTokenCookie.js'
-import protectMiddleware from '../helpers/protectMiddleware.js'
+import protectMiddleware from '../middlewares/jwt.middleware.js'
 import { createApp } from '../lib/hono.js'
 import { validate } from '../lib/validate.js'
-import validatePayload from '../lib/validatePayload.js'
+import validatePayload from '../middlewares/payload.middleware.js'
 import { AuthSchema } from '../validation/index.js'
+import parseHeaders from '../lib/parseHeaders.js'
+import validateCookies from '../middlewares/cookie.middleware.js'
 
 const auth = createApp()
 
 auth.post(
   '/registration',
   validate('json', AuthSchema.RegistrationSchema),
+  parseHeaders,
   async (c) => {
     const data = c.req.valid('json')
+    const device = c.get('device')
 
-    const response = await AuthService.registration(data)
+    const response = await AuthService.registration(data, device)
 
     setRefreshTokenCookie(c, response.refreshToken)
 
@@ -26,15 +29,21 @@ auth.post(
   }
 )
 
-auth.post('/login', validate('json', AuthSchema.LoginSchema), async (c) => {
-  const data = c.req.valid('json')
+auth.post(
+  '/login',
+  validate('json', AuthSchema.LoginSchema),
+  parseHeaders,
+  async (c) => {
+    const data = c.req.valid('json')
+    const device = c.get('device')
 
-  const response = await AuthService.login(data)
+    const response = await AuthService.login(data, device)
 
-  setRefreshTokenCookie(c, response.refreshToken)
+    setRefreshTokenCookie(c, response.refreshToken)
 
-  return c.json(response)
-})
+    return c.json(response)
+  }
+)
 
 auth.get('/me', protectMiddleware, validatePayload, async (c) => {
   const payload = c.get('jwtPayload')
@@ -45,22 +54,64 @@ auth.get('/me', protectMiddleware, validatePayload, async (c) => {
   return c.json(response)
 })
 
-auth.post('/refresh', async (c) => {
-  const refreshToken = getRefreshTokenCookie(c)
+auth.post('/refresh', parseHeaders, validateCookies, async (c) => {
+  const refreshToken = c.get('refreshToken')
+  const device = c.get('device')
 
-  const response = await AuthService.refresh(refreshToken)
+  const response = await AuthService.refresh(refreshToken, device)
 
   return c.json(response)
 })
 
-auth.post('/logout', protectMiddleware, validatePayload, async (c) => {
-  const payload = c.get('jwtPayload')
-  const userId = payload.userId
+auth.post('/logout-all', protectMiddleware, validatePayload, async (c) => {
+  const { userId } = c.get('jwtPayload')
 
-  await AuthService.logout(userId)
+  await AuthService.logoutAll(userId)
   deleteRefreshTokenCookie(c)
 
   return c.text('')
 })
+
+auth.post('/logout-one', protectMiddleware, validateCookies, async (c) => {
+  const refreshToken = c.get('refreshToken')
+
+  await AuthService.logoutOne(refreshToken)
+  deleteRefreshTokenCookie(c)
+
+  return c.text('')
+})
+
+auth.post(
+  '/login-with-code',
+  validate('json', AuthSchema.CodeLoginSchema),
+  parseHeaders,
+  async (c) => {
+    const body = c.req.valid('json')
+    const device = c.get('device')
+
+    const response = await AuthService.codeLogin(body, device)
+
+    setRefreshTokenCookie(c, response.refreshToken)
+
+    return c.json(response)
+  }
+)
+
+auth.put(
+  '/change-password',
+  protectMiddleware,
+  validatePayload,
+  validate('json', AuthSchema.ResetPasswordSchema),
+  validateCookies,
+  async (c) => {
+    const body = c.req.valid('json')
+    const { userId } = c.get('jwtPayload')
+    const refreshToken = c.get('refreshToken')
+
+    await AuthService.resetPassword(userId, refreshToken, body)
+
+    return c.text('')
+  }
+)
 
 export default auth

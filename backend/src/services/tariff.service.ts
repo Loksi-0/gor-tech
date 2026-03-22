@@ -1,6 +1,7 @@
-import { HTTPException } from 'hono/http-exception'
 import Tariff from '../models/Tariff.js'
 import type { TariffSchema } from '../validation/index.js'
+import apiError from '../helpers/apiError.js'
+import ERROR_CODES from '../../shared/constants/errorCodes.js'
 
 class TariffService {
   update = async (data: TariffSchema.Update) => {
@@ -12,7 +13,7 @@ class TariffService {
     })
 
     if (!tariff) {
-      throw new HTTPException(404, { message: 'Тариф не найден' })
+      return apiError(ERROR_CODES.TARIFF.NOT_FOUND, 'Тариф не найден')
     }
 
     return tariff

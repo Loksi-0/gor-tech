@@ -7,6 +7,7 @@ import { timeout } from 'hono/timeout'
 import { HTTPException } from 'hono/http-exception'
 import { cors } from 'hono/cors'
 import { createApp } from './lib/hono.js'
+import ERROR_CODES from '../shared/constants/errorCodes.js'
 
 const app = createApp()
 
@@ -20,9 +21,19 @@ app.use(
 app.use(
   '/api/*',
   timeout(10000, () => {
-    return new HTTPException(408, {
-      message: `Не удалось дождаться ответа от сервера`
+    const body = JSON.stringify({
+      code: ERROR_CODES.REQUEST.TIMEOUT,
+      message: 'Не удалось дождаться ответа от сервера'
     })
+
+    const response = new Response(body, {
+      status: 408,
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    })
+
+    return new HTTPException(408, { res: response })
   })
 )
 

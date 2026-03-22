@@ -1,16 +1,18 @@
 import type { Context } from 'hono'
 import type { Variables } from '../lib/hono.js'
-import { HTTPException } from 'hono/http-exception'
 import { createMiddleware } from 'hono/factory'
+import apiError from '../helpers/apiError.js'
+import ERROR_CODES from '../../shared/constants/errorCodes.js'
 
 export const passManagerAndAbove = createMiddleware(
   async (c: Context<{ Variables: Variables }>, next) => {
     const { role } = c.get('jwtPayload')
 
     if (role === 'user') {
-      throw new HTTPException(403, {
-        message: 'Данное действие может совершать только менеджер или админ'
-      })
+      return apiError(
+        ERROR_CODES.ACCESS.USER_DENIED,
+        'Данное действие может совершать только менеджер или админ'
+      )
     }
 
     await next()
@@ -22,9 +24,10 @@ export const passAdmin = createMiddleware(
     const { role } = c.get('jwtPayload')
 
     if (role !== 'admin') {
-      throw new HTTPException(403, {
-        message: 'Данное действие может совершать только админ'
-      })
+      return apiError(
+        ERROR_CODES.ACCESS.ADMIN_ONLY,
+        'Данное действие может совершать только админ'
+      )
     }
 
     await next()

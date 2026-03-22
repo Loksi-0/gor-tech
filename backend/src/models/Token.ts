@@ -5,15 +5,16 @@ import {
   type InferSchemaType
 } from 'mongoose'
 
-const Token = new Schema(
-  {
-    user: { type: Schema.Types.ObjectId, ref: 'User', required: true },
-    refreshToken: { type: String, unique: true, required: true }
-  },
-  {
-    timestamps: true
-  }
-)
+const Token = new Schema({
+  userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+  refreshToken: { type: String, required: true },
+  fingerprint: { type: String, required: true },
+  userAgent: String,
+  ip: String,
+  createdAt: { type: Date, default: Date.now, expires: '30d' }
+})
+
+Token.index({ userId: 1, fingerprint: 1 }, { unique: true })
 
 type IToken = InferSchemaType<typeof Token>
 export type TokenDocument = HydratedDocument<IToken>

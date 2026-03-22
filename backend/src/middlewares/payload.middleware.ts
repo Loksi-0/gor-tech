@@ -1,7 +1,7 @@
 import type { Context } from 'hono'
 import { createMiddleware } from 'hono/factory'
-import type { Variables } from './hono.js'
-import jwtPayloadSchema from './zod-types/jwtPayloadSchema.js'
+import type { Variables } from '../lib/hono.js'
+import jwtPayloadSchema from '../lib/zod-types/jwtPayloadSchema.js'
 import z from 'zod'
 
 const validatePayload = createMiddleware(

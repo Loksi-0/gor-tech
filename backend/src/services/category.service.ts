@@ -1,6 +1,7 @@
-import { HTTPException } from 'hono/http-exception'
 import Category from '../models/Category.js'
 import type { CategorySchema } from '../validation/index.js'
+import apiError from '../helpers/apiError.js'
+import ERROR_CODES from '../../shared/constants/errorCodes.js'
 
 class CategoryService {
   getAll = async () => {
@@ -13,7 +14,7 @@ class CategoryService {
     const category = await Category.findById(id)
 
     if (!category) {
-      throw new HTTPException(404, { message: 'Категория не найдена' })
+      return apiError(ERROR_CODES.CATEGORY.NOT_FOUND, 'Категория не найдена')
     }
 
     return category
@@ -25,9 +26,10 @@ class CategoryService {
     const candidate = await Category.findOne({ name })
 
     if (candidate) {
-      throw new HTTPException(409, {
-        message: 'Данное имя категории уже занято'
-      })
+      return apiError(
+        ERROR_CODES.CATEGORY.ALREADY_EXISTS,
+        'Данное имя категории уже занято'
+      )
     }
 
     const category = await Category.create({ name })
@@ -41,7 +43,7 @@ class CategoryService {
     const category = await Category.findById(categoryId)
 
     if (!category) {
-      throw new HTTPException(404, { message: 'Категория не найдена' })
+      return apiError(ERROR_CODES.CATEGORY.NOT_FOUND, 'Категория не найдена')
     }
 
     category.name = newName
@@ -56,7 +58,7 @@ class CategoryService {
     const category = await Category.findByIdAndDelete(categoryId)
 
     if (!category) {
-      throw new HTTPException(404, { message: 'Категория не найдена' })
+      return apiError(ERROR_CODES.CATEGORY.NOT_FOUND, 'Категория не найдена')
     }
 
     return category

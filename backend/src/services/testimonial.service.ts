@@ -1,7 +1,8 @@
-import { HTTPException } from 'hono/http-exception'
 import Testimonial from '../models/Testimonial.js'
 import TestimonialDto from '../dtos/testimonialDto.js'
 import type { TestimonialSchema } from '../validation/index.js'
+import apiError from '../helpers/apiError.js'
+import ERROR_CODES from '../../shared/constants/errorCodes.js'
 
 class TestimonialService {
   getAll = async () => {
@@ -17,7 +18,7 @@ class TestimonialService {
     const testimonial = await Testimonial.findById(id)
 
     if (!testimonial) {
-      throw new HTTPException(404, { message: 'Отзыв не найден' })
+      return apiError(ERROR_CODES.TESTIMONIAL.NOT_FOUND, 'Отзыв не найден')
     }
 
     const testimonialDto = new TestimonialDto(testimonial)

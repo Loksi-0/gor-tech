@@ -1,7 +1,8 @@
-import { HTTPException } from 'hono/http-exception'
 import UserDto from '../dtos/userDto.js'
 import User from '../models/User.js'
 import type { UserSchema } from '../validation/index.js'
+import apiError from '../helpers/apiError.js'
+import ERROR_CODES from '../../shared/constants/errorCodes.js'
 
 class UserService {
   getAll = async () => {
@@ -16,7 +17,7 @@ class UserService {
     const user = await User.findById(id)
 
     if (!user) {
-      throw new HTTPException(404, { message: 'Пользователь не найден' })
+      return apiError(ERROR_CODES.USER.NOT_FOUND, 'Пользователь не найден')
     }
 
     const userDto = new UserDto(user)
@@ -39,7 +40,7 @@ class UserService {
     })
 
     if (!user) {
-      throw new HTTPException(404, { message: 'Пользователь не найден' })
+      return apiError(ERROR_CODES.USER.NOT_FOUND, 'Пользователь не найден')
     }
 
     return user
@@ -51,7 +52,7 @@ class UserService {
     const user = await User.findById(userId)
 
     if (!user) {
-      throw new HTTPException(404, { message: 'Изменяемый аккаунт не найден' })
+      return apiError(ERROR_CODES.USER.NOT_FOUND, 'Пользователь не найден')
     }
 
     user.role = newRole
@@ -66,19 +67,26 @@ class UserService {
     const user = await User.findById(userId)
 
     if (!user) {
-      throw new HTTPException(404, { message: 'Удаляемый аккаунт не найден' })
+      return apiError(
+        ERROR_CODES.USER.NOT_FOUND,
+        'Удаляемый пользователь не найден'
+      )
     }
 
     const issuer = await User.findById(issuerId)
 
     if (!issuer) {
-      throw new HTTPException(404, { message: 'Аккаунт менеджера не найден' })
+      return apiError(
+        ERROR_CODES.USER.MANAGER_NOT_FOUND,
+        'Аккаунт менеджера не найден'
+      )
     }
 
     if (issuer.role !== 'admin' && user.role === 'manager') {
-      throw new HTTPException(403, {
-        message: 'Удалять менеджеров может только админ'
-      })
+      return apiError(
+        ERROR_CODES.ACCESS.ADMIN_ONLY,
+        'Удалять менеджеров может только админ'
+      )
     }
 
     const deletedUser = await User.findByIdAndDelete(userId)

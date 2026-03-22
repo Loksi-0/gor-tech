@@ -1,8 +1,8 @@
 import CategoryService from '../services/category.service.js'
 import { createApp } from '../lib/hono.js'
 import { validate } from '../lib/validate.js'
-import protectMiddleware from '../helpers/protectMiddleware.js'
-import { passManagerAndAbove } from '../helpers/roleProtector.js'
+import protectMiddleware from '../middlewares/jwt.middleware.js'
+import { passManagerAndAbove } from '../middlewares/role.middleware.js'
 import { CategorySchema } from '../validation/index.js'
 import idParamSchema from '../lib/zod-types/idParamSchema.js'
 

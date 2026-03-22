@@ -1,5 +1,5 @@
 import { jwt } from 'hono/jwt'
-import getEnv from './getEnv.js'
+import getEnv from '../helpers/getEnv.js'
 
 const protectMiddleware = jwt({
   secret: getEnv('ACCESS_SECRET'),

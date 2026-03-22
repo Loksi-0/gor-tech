@@ -1,7 +1,7 @@
 import TestimonialService from '../services/testimonial.service.js'
 import { createApp } from '../lib/hono.js'
 import { validate } from '../lib/validate.js'
-import protectMiddleware from '../helpers/protectMiddleware.js'
+import protectMiddleware from '../middlewares/jwt.middleware.js'
 import { TestimonialSchema } from '../validation/index.js'
 import idParamSchema from '../lib/zod-types/idParamSchema.js'
 

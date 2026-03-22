@@ -1,7 +1,8 @@
-import { HTTPException } from 'hono/http-exception'
 import Product from '../models/Product.js'
 import Category from '../models/Category.js'
 import type { ProductSchema } from '../validation/index.js'
+import apiError from '../helpers/apiError.js'
+import ERROR_CODES from '../../shared/constants/errorCodes.js'
 
 class ProductService {
   getAll = async () => {
@@ -14,7 +15,7 @@ class ProductService {
     const product = await Product.findById(id)
 
     if (!product) {
-      throw new HTTPException(404, { message: 'Товар не найден' })
+      return apiError(ERROR_CODES.PRODUCT.NOT_FOUND, 'Товар не найден')
     }
 
     return product
@@ -41,7 +42,7 @@ class ProductService {
       const categoryFromDB = await Category.findById(updates.category)
 
       if (!categoryFromDB) {
-        throw new HTTPException(404, { message: 'Категория не найдена' })
+        return apiError(ERROR_CODES.CATEGORY.NOT_FOUND, 'Категория не найдена')
       }
 
       updates.category = categoryFromDB._id.toString()
@@ -53,7 +54,7 @@ class ProductService {
     })
 
     if (!product) {
-      throw new HTTPException(404, { message: 'Товар не найден' })
+      return apiError(ERROR_CODES.PRODUCT.NOT_FOUND, 'Товар не найден')
     }
 
     return product
@@ -65,7 +66,7 @@ class ProductService {
     const product = await Product.findByIdAndDelete(productId)
 
     if (!product) {
-      throw new HTTPException(404, { message: 'Товар не найден' })
+      return apiError(ERROR_CODES.PRODUCT.NOT_FOUND, 'Товар не найден')
     }
 
     return product

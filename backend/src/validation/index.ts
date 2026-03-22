@@ -5,6 +5,7 @@ import * as CategorySchema from './categories.validation.js'
 import * as ProductSchema from './products.validation.js'
 import * as TariffSchema from './tariffs.validation.js'
 import * as TestimonialSchema from './testimonials.validation.js'
+import * as MailSchema from './mail.validation.js'
 
 export {
   OrderSchema,
@@ -13,5 +14,6 @@ export {
   CategorySchema,
   ProductSchema,
   TariffSchema,
-  TestimonialSchema
+  TestimonialSchema,
+  MailSchema
 }

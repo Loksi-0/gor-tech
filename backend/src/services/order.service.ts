@@ -1,4 +1,3 @@
-import { HTTPException } from 'hono/http-exception'
 import Order, { type OrderDocument } from '../models/Order.js'
 import District from '../models/District.js'
 import Tariff from '../models/Tariff.js'
@@ -12,6 +11,9 @@ import getEnv from '../helpers/getEnv.js'
 import { startSession, Types } from 'mongoose'
 import type { Variables } from '../lib/hono.js'
 import { slugify } from 'transliteration'
+import apiError from '../helpers/apiError.js'
+import ERROR_CODES from '../../shared/constants/errorCodes.js'
+import { HTTPException } from 'hono/http-exception'
 
 class OrderService {
   STATUS_FLOW: Record<OrderDocument['status'], string[]> = {
@@ -42,7 +44,7 @@ class OrderService {
     const order = await Order.findOne({ _id: orderId, userId })
 
     if (!order) {
-      throw new HTTPException(404, { message: 'Заказ не найден' })
+      return apiError(ERROR_CODES.ORDER.NOT_FOUND, 'Заявка не найдена')
     }
 
     const orderDto = await OrderDto.populate(order)
@@ -62,7 +64,7 @@ class OrderService {
     const order = await Order.findById(id)
 
     if (!order) {
-      throw new HTTPException(404, { message: 'Заказ не найден' })
+      return apiError(ERROR_CODES.ORDER.NOT_FOUND, 'Заявка не найдена')
     }
 
     const orderDto = await OrderDto.populate(order)
@@ -98,17 +100,19 @@ class OrderService {
       .lean()
 
     if (!districtId) {
-      throw new HTTPException(404, {
-        message: 'Мы пока что не работаем в этом районе'
-      })
+      return apiError(
+        ERROR_CODES.ORDER.UNSUPPORTED_AREA,
+        'Мы пока что не работаем в этом регионе'
+      )
     }
 
     const tariff = await Tariff.findOne({ districtId }).lean()
 
     if (!tariff) {
-      throw new HTTPException(404, {
-        message: 'Не удалось найти тариф для этого района'
-      })
+      return apiError(
+        ERROR_CODES.ORDER.TARIFF_NOT_FOUND,
+        'Не удалось найти тариф для этого района'
+      )
     }
 
     const session = await startSession()
@@ -130,9 +134,10 @@ class OrderService {
           ).lean()
 
           if (!product) {
-            throw new HTTPException(409, {
-              message: 'Некоторой техники сейчас недостаточно'
-            })
+            return apiError(
+              ERROR_CODES.PRODUCT.UNAVAILABLE,
+              'Некоторой техники сейчас недостаточно'
+            )
           }
 
           productsFromDB.push(product)
@@ -142,7 +147,7 @@ class OrderService {
           const userProduct = products.find((p) => p.id === item._id.toString())
 
           if (!userProduct) {
-            throw new HTTPException(404, { message: 'Товар не найден' })
+            return apiError(ERROR_CODES.PRODUCT.NOT_FOUND, 'Техника не найдена')
           }
 
           return acc + item.value * workingTime * userProduct.amount
@@ -158,7 +163,7 @@ class OrderService {
           const userProduct = products.find((p) => p.id === pDB._id.toString())
 
           if (!userProduct) {
-            throw new HTTPException(404, { message: 'Техника не найдена' })
+            return apiError(ERROR_CODES.PRODUCT.NOT_FOUND, 'Техника не найдена')
           }
 
           return {
@@ -204,7 +209,10 @@ class OrderService {
         throw e
       }
 
-      throw new HTTPException(500, { message: 'Не удалось создать заказ' })
+      return apiError(
+        ERROR_CODES.ORDER.INTERNAL_ERROR,
+        'Не удалось создать заказ'
+      )
     } finally {
       await session.endSession()
     }
@@ -233,10 +241,10 @@ class OrderService {
     )
 
     if (!order) {
-      throw new HTTPException(409, {
-        message:
-          'Заказ не найден или статус заказа не позволяет подтвердить его'
-      })
+      return apiError(
+        ERROR_CODES.ORDER.WRONG_STATUS_SEQUENCE,
+        'Заказ не найден или статус заказа не позволяет подтвердить его'
+      )
     }
 
     const orderDto = OrderDto.plain(order)
@@ -286,9 +294,10 @@ class OrderService {
         )
 
         if (!order) {
-          throw new HTTPException(409, {
-            message: 'Заявка не найдена или ее нельзя отменить'
-          })
+          return apiError(
+            ERROR_CODES.ORDER.WRONG_STATUS_SEQUENCE,
+            'Заявка не найдена или ее нельзя отменить'
+          )
         }
 
         for (const item of order.products) {
@@ -303,9 +312,10 @@ class OrderService {
           ).lean()
 
           if (!product) {
-            throw new HTTPException(404, {
-              message: `Техники ${item.name} не существует в базе данных, невозможно выполнить возврат товаров`
-            })
+            return apiError(
+              ERROR_CODES.ORDER.RETURNING_PRODUCT_DOES_NOT_EXIST,
+              `Техники ${item.name} не существует в базе данных, невозможно выполнить возврат товаров`
+            )
           }
         }
         return order
@@ -319,7 +329,10 @@ class OrderService {
         throw e
       }
 
-      throw new HTTPException(500, { message: 'Не удалось отменить заявку' })
+      return apiError(
+        ERROR_CODES.ORDER.INTERNAL_ERROR,
+        'Не удалось отменить заявку'
+      )
     } finally {
       await session.endSession()
     }
@@ -365,9 +378,10 @@ class OrderService {
         )
 
         if (!order) {
-          throw new HTTPException(409, {
-            message: 'Заявка не найдена или ее нельзя завершить'
-          })
+          return apiError(
+            ERROR_CODES.ORDER.WRONG_STATUS_SEQUENCE,
+            'Заявка не найдена или ее нельзя отменить'
+          )
         }
 
         for (const item of order.products) {
@@ -382,9 +396,10 @@ class OrderService {
           ).lean()
 
           if (!product) {
-            throw new HTTPException(404, {
-              message: `Техники ${item.name} не существует в базе данных, невозможно выполнить возврат товаров`
-            })
+            return apiError(
+              ERROR_CODES.ORDER.RETURNING_PRODUCT_DOES_NOT_EXIST,
+              `Техники ${item.name} не существует в базе данных, невозможно выполнить возврат товаров`
+            )
           }
         }
         return order
@@ -398,7 +413,10 @@ class OrderService {
         throw e
       }
 
-      throw new HTTPException(500, { message: 'Не удалось завершить заявку' })
+      return apiError(
+        ERROR_CODES.ORDER.INTERNAL_ERROR,
+        'Не удалось завершить заявку'
+      )
     } finally {
       await session.endSession()
     }
@@ -410,7 +428,7 @@ class OrderService {
     const order = await Order.findByIdAndUpdate(orderId, updates)
 
     if (!order) {
-      throw new HTTPException(404, { message: 'Заказ не найден' })
+      return apiError(ERROR_CODES.ORDER.NOT_FOUND, 'Заявка не найдена')
     }
 
     return order
@@ -428,9 +446,10 @@ class OrderService {
       status === 'confirmed' ||
       status === 'finished'
     ) {
-      throw new HTTPException(400, {
-        message: 'Данные статусы обновляются через другие методы'
-      })
+      return apiError(
+        ERROR_CODES.ORDER.STATUS_FORBIDDEN,
+        'Данные статусы обновляются через другие методы'
+      )
     }
 
     const accessFilter: Record<string, string | Types.ObjectId> = {
@@ -467,9 +486,10 @@ class OrderService {
     )
 
     if (!order) {
-      throw new HTTPException(409, {
-        message: 'Заказ не найден или неверная последовательность статусов'
-      })
+      return apiError(
+        ERROR_CODES.ORDER.WRONG_STATUS_SEQUENCE,
+        'Заказ не найден или неверная последовательность статусов'
+      )
     }
 
     const orderDto = OrderDto.plain(order)
@@ -483,13 +503,13 @@ class OrderService {
     const manager = await User.findById(managerId)
 
     if (!manager) {
-      throw new HTTPException(404, { message: 'Менеджер не найден' })
+      return apiError(ERROR_CODES.USER.MANAGER_NOT_FOUND, 'Менеджер не найден')
     }
 
     const order = await Order.findById(orderId)
 
     if (!order) {
-      throw new HTTPException(404, { message: 'Заказ не найден' })
+      return apiError(ERROR_CODES.ORDER.NOT_FOUND, 'Заявка не найдена')
     }
 
     order.managerId = manager._id
@@ -504,7 +524,7 @@ class OrderService {
     const order = await Order.findById(orderId)
 
     if (!order) {
-      throw new HTTPException(404, { message: 'Заявка не найдена' })
+      return apiError(ERROR_CODES.ORDER.NOT_FOUND, 'Заявка не найдена')
     }
 
     const bytes = await file.arrayBuffer()

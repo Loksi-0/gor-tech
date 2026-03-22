@@ -1,4 +1,5 @@
 import * as z from 'zod'
+import { codeSchema } from '../lib/zod-types/codeSchema.js'
 
 export const RegistrationSchema = z
   .object({
@@ -10,7 +11,8 @@ export const RegistrationSchema = z
     email: z.email('Неверный формат почты'),
     phone: z.string('Телефон не указан'),
     password: z.string('Пароль не указан').min(6, 'Длина пароля от 6 символов'),
-    inn: z.string().optional()
+    inn: z.string().optional(),
+    code: codeSchema
   })
   .superRefine((data, ctx) => {
     if (data.type === 'legal' && !data.inn) {
@@ -29,21 +31,13 @@ export const LoginSchema = z.object({
 })
 export type Login = z.infer<typeof LoginSchema>
 
-// export const UpdateSchema = z.object({
-//   type: z.literal(['individual', 'legal']),
-//   name: z.string(),
-//   phone: z.string(),
-//   inn: z.string().optional()
-// })
-// export type Update = z.infer<typeof UpdateSchema>
+export const CodeLoginSchema = z.object({
+  email: z.email('Неверный формат почты'),
+  code: codeSchema
+})
+export type CodeLogin = z.infer<typeof CodeLoginSchema>
 
-// export const UpdateRoleSchema = z.object({
-//   userId: objectIdSchema,
-//   newRole: z.literal(['user', 'manager'])
-// })
-// export type UpdateRole = z.infer<typeof UpdateRoleSchema>
-
-// export const DeleteSchema = z.object({
-//   userId: objectIdSchema
-// })
-// export type Delete = z.infer<typeof DeleteSchema>
+export const ResetPasswordSchema = z.object({
+  password: z.string('Пароль не указан').min(6, 'Длина пароля от 6 символов')
+})
+export type ResetPassword = z.infer<typeof ResetPasswordSchema>
