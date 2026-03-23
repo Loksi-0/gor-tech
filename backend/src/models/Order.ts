@@ -57,6 +57,7 @@ const StatusHistory = new Schema(
 
 const Order = new Schema(
   {
+    number: { type: String, required: true, unique: true, index: true },
     managerId: { type: Schema.Types.ObjectId, ref: 'User', default: null },
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     address: { type: String, required: true },

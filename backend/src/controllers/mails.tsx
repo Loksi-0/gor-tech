@@ -1,4 +1,5 @@
 import rateLimit from '../helpers/rateLimit.js'
+import NewStatusMail from '../jsx-components/NewStatusMail.js'
 import { createApp } from '../lib/hono.js'
 import { validate } from '../lib/validate.js'
 import MailService from '../services/mail.service.js'

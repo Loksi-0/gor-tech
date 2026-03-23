@@ -50,8 +50,8 @@ export default defineConfig([
           classPropertiesAllowed: true,
           disallowPrototype: false,
           returnStyle: 'unchanged',
-          singleReturnOnly: false,
-        },
+          singleReturnOnly: false
+        }
       ],
 
       'no-non-null-assertion': 'off',

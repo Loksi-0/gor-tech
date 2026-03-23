@@ -14,6 +14,8 @@ import { slugify } from 'transliteration'
 import apiError from '../helpers/apiError.js'
 import ERROR_CODES from '../../shared/constants/errorCodes.js'
 import { HTTPException } from 'hono/http-exception'
+import MailService from './mail.service.js'
+import { getNextOrderNumber } from '../helpers/orderCounter.js'
 
 class OrderService {
   STATUS_FLOW: Record<OrderDocument['status'], string[]> = {
@@ -175,9 +177,11 @@ class OrderService {
           }
         })
 
+        const orderNumber = await getNextOrderNumber()
         const [order] = await Order.create(
           [
             {
+              number: orderNumber,
               userId,
               address,
               workDate: new Date(workDate),
@@ -247,6 +251,7 @@ class OrderService {
       )
     }
 
+    await MailService.newStatus(order.userId, nextStatus, order.number)
     const orderDto = OrderDto.plain(order)
 
     return orderDto

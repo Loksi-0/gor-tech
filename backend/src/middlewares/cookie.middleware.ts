@@ -12,7 +12,7 @@ const validateCookies = createMiddleware<Env>(async (c, next) => {
   const refreshToken = getRefreshTokenCookie(c)
 
   if (!refreshToken) {
-    return apiError(401, ERROR_CODES.SESSION.EXPIRED, 'Сессия истекла')
+    return apiError(ERROR_CODES.SESSION.EXPIRED, 'Сессия истекла')
   }
 
   c.set('refreshToken', refreshToken)
