@@ -29,7 +29,7 @@
   --border-radius: #{rem(20)};
   --border-radius-small: #{rem(10)};
 
-  --section-padding: #{rem(80)};
+  --section-padding: #{fluid(80, 60)};
 
   --container-width: #{rem(1200)};
   --container-padding-x: #{fluid(96, 16)};

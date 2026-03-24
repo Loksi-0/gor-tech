@@ -2,6 +2,7 @@ import Tariff from '../models/Tariff.js'
 import type { TariffSchema } from '../validation/index.js'
 import apiError from '../helpers/apiError.js'
 import ERROR_CODES from '../../shared/constants/errorCodes.js'
+import TariffDto from '../dtos/tariffDto.js'
 
 class TariffService {
   update = async (data: TariffSchema.Update) => {
@@ -16,7 +17,9 @@ class TariffService {
       return apiError(ERROR_CODES.TARIFF.NOT_FOUND, 'Тариф не найден')
     }
 
-    return tariff
+    const tariffDto = new TariffDto(tariff)
+
+    return tariffDto
   }
 }
 

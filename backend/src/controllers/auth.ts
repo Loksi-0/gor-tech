@@ -63,6 +63,8 @@ auth.post('/refresh', parseHeaders, validateCookies, async (c) => {
 
   const response = await AuthService.refresh(refreshToken, device)
 
+  setRefreshTokenCookie(c, response.refreshToken)
+
   return c.json(response)
 })
 

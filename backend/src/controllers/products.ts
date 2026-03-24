@@ -51,14 +51,14 @@ products.put(
 )
 
 products.delete(
-  '/',
+  '/:id',
   protectMiddleware,
   passManagerAndAbove,
-  validate('json', ProductSchema.DeleteSchema),
+  validate('param', idParamSchema),
   async (c) => {
-    const data = c.req.valid('json')
+    const { id } = c.req.valid('param')
 
-    const product = await ProductService.delete(data)
+    const product = await ProductService.delete(id)
 
     return c.json(product)
   }

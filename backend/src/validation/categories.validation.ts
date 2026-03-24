@@ -11,8 +11,3 @@ export const UpdateSchema = z.object({
   newName: z.string('Новое название не указано')
 })
 export type Update = z.infer<typeof UpdateSchema>
-
-export const DeleteSchema = z.object({
-  categoryId: objectIdSchema
-})
-export type Delete = z.infer<typeof DeleteSchema>

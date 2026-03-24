@@ -436,7 +436,9 @@ class OrderService {
       return apiError(ERROR_CODES.ORDER.NOT_FOUND, 'Заявка не найдена')
     }
 
-    return order
+    const orderDto = OrderDto.plain(order)
+
+    return orderDto
   }
 
   changeStatus = async (
@@ -520,7 +522,9 @@ class OrderService {
     order.managerId = manager._id
     await order.save()
 
-    return order
+    const orderDto = OrderDto.plain(order)
+
+    return orderDto
   }
 
   setDocument = async (data: OrderSchema.SetDocument) => {

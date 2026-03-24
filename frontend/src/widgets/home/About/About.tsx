@@ -8,7 +8,6 @@ const About = () => {
   return (
     <section className={styles.about}>
       <div className={cx('container', styles.about__container)}>
-        <div className={styles.about__advantage}></div>
         <div className={styles.about__advantage}>
           <div className={styles.about__title}>
             <h2>Быстро и без задержек</h2>
@@ -41,7 +40,6 @@ const About = () => {
             Посмотреть список нас. пунктов
           </Button>
         </div>
-        <div className={styles.about__advantage}></div>
       </div>
     </section>
   )

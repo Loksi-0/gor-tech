@@ -3,12 +3,15 @@ import Category from '../models/Category.js'
 import type { ProductSchema } from '../validation/index.js'
 import apiError from '../helpers/apiError.js'
 import ERROR_CODES from '../../shared/constants/errorCodes.js'
+import ProductDto from '../dtos/productDto.js'
 
 class ProductService {
   getAll = async () => {
     const products = await Product.find()
 
-    return products
+    const productsDto = products.map((p) => new ProductDto(p))
+
+    return productsDto
   }
 
   getOne = async (id: string) => {
@@ -18,7 +21,9 @@ class ProductService {
       return apiError(ERROR_CODES.PRODUCT.NOT_FOUND, 'Товар не найден')
     }
 
-    return product
+    const productDto = new ProductDto(product)
+
+    return productDto
   }
 
   create = async (data: ProductSchema.Create) => {
@@ -32,7 +37,9 @@ class ProductService {
       amount
     })
 
-    return product
+    const productDto = new ProductDto(product)
+
+    return productDto
   }
 
   update = async (data: ProductSchema.Update) => {
@@ -57,19 +64,21 @@ class ProductService {
       return apiError(ERROR_CODES.PRODUCT.NOT_FOUND, 'Товар не найден')
     }
 
-    return product
+    const productDto = new ProductDto(product)
+
+    return productDto
   }
 
-  delete = async (data: ProductSchema.Detele) => {
-    const { productId } = data
-
-    const product = await Product.findByIdAndDelete(productId)
+  delete = async (id: string) => {
+    const product = await Product.findByIdAndDelete(id)
 
     if (!product) {
       return apiError(ERROR_CODES.PRODUCT.NOT_FOUND, 'Товар не найден')
     }
 
-    return product
+    const productDto = new ProductDto(product)
+
+    return productDto
   }
 }
 

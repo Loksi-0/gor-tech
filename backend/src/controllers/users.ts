@@ -69,17 +69,16 @@ users.put(
 )
 
 users.delete(
-  '/delete',
+  '/:id',
   protectMiddleware,
   passManagerAndAbove,
   validatePayload,
-  validate('json', UserSchema.DeleteSchema),
+  validate('param', idParamSchema),
   async (c) => {
-    const data = c.req.valid('json')
-    const payload = c.get('jwtPayload')
-    const issuerId = payload.userId
+    const { id } = c.req.valid('param')
+    const { role } = c.get('jwtPayload')
 
-    const response = await UserService.delete(issuerId, data)
+    const response = await UserService.delete(role, id)
 
     return c.json(response)
   }

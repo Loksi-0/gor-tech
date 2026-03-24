@@ -9,7 +9,6 @@ import validatePayload from '../middlewares/payload.middleware.js'
 import idParamSchema from '../lib/zod-types/idParamSchema.js'
 import OrderService from '../services/order.service.js'
 import { OrderSchema } from '../validation/index.js'
-import { SetDocumentSchema } from '../validation/orders.validation.js'
 import rateLimit from '../helpers/rateLimit.js'
 
 const orders = createApp()
@@ -168,7 +167,7 @@ orders.put(
   '/set-document',
   protectMiddleware,
   passManagerAndAbove,
-  validate('form', SetDocumentSchema),
+  validate('form', OrderSchema.SetDocumentSchema),
   async (c) => {
     const body = c.req.valid('form')
 

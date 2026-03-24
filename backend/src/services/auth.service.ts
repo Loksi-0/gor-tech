@@ -166,7 +166,7 @@ class AuthService {
     userId: string,
     refreshToken: string,
     data: AuthSchema.ResetPassword
-  ) => {
+  ): Promise<void> => {
     const { password } = data
 
     const SALT_ROUNDS = Number(getEnv('BCRYPT_SALT_ROUNDS')) || 12

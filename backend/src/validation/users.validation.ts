@@ -14,8 +14,3 @@ export const UpdateRoleSchema = z.object({
   newRole: z.literal(['user', 'manager'], 'Доступные роли: user и manager')
 })
 export type UpdateRole = z.infer<typeof UpdateRoleSchema>
-
-export const DeleteSchema = z.object({
-  userId: objectIdSchema
-})
-export type Delete = z.infer<typeof DeleteSchema>

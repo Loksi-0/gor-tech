@@ -11,7 +11,7 @@ export default defineConfig([
   },
   js.configs.recommended,
   {
-    files: ['**/*.{js,mjs,cjs,ts}'],
+    files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'],
     plugins: {
       prettier,
       '@typescript-eslint': tsPlugin,

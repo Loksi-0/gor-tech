@@ -7,9 +7,17 @@
   padding-block: var(--section-padding);
 
   &__container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0 rem(40);
+    display: flex;
+    // grid-template-columns: repeat(2, 1fr);
+    // gap: 0 rem(40);
+    row-gap: rem(40);
+    flex-direction: column;
+
+    @include mobile {
+      display: flex;
+      flex-direction: column;
+      row-gap: rem(20);
+    }
   }
 
   &__advantage {
@@ -18,12 +26,27 @@
     flex-direction: column;
     row-gap: fluid(30, 20);
     align-items: start;
-    // border: rem(1) solid var(--color-blue-10);
     padding: rem(10);
+    max-width: calc(50% - rem(40));
 
-    &:nth-child(2n) {
-      align-items: end;
-      text-align: end;
+    @include mobile-above {
+      &:nth-child(2n + 1) {
+        align-items: end;
+        align-self: end;
+        text-align: end;
+      }
+    }
+
+    @include mobile {
+      align-self: start;
+      align-items: start;
+      text-align: start;
+      max-width: none;
+
+      &:not(:last-child) {
+        padding-bottom: rem(30);
+        border-bottom: rem(1) solid var(--color-blue-10);
+      }
     }
   }
 

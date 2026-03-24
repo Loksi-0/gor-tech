@@ -11,7 +11,10 @@ const MailLayout = ({ children }: PropsWithChildren) => {
       style={{ backgroundColor: theme.white, margin: 0, padding: 0 }}
     >
       <tr>
-        <td align="center" style={{ padding: '60px 0' }}>
+        <td
+          align="center"
+          style={{ padding: '60px 0' }}
+        >
           <table
             border={0}
             cellPadding={0}

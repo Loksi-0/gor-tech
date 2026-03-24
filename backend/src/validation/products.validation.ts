@@ -36,8 +36,3 @@ export const UpdateSchema = z.object({
   )
 })
 export type Update = z.infer<typeof UpdateSchema>
-
-export const DeleteSchema = z.object({
-  productId: objectIdSchema
-})
-export type Detele = z.infer<typeof DeleteSchema>

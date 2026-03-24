@@ -34,8 +34,15 @@ const NewStatusMail = (props: NewStatusMailProps) => {
             style={{ padding: '10px' }}
           >
             <tr>
-              <td align="center" valign="middle">
-                <table cellpadding="0" cellspacing="0" border={0}>
+              <td
+                align="center"
+                valign="middle"
+              >
+                <table
+                  cellpadding="0"
+                  cellspacing="0"
+                  border={0}
+                >
                   <tr>
                     <td
                       style={{

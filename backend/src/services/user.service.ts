@@ -43,7 +43,9 @@ class UserService {
       return apiError(ERROR_CODES.USER.NOT_FOUND, 'Пользователь не найден')
     }
 
-    return user
+    const userDto = new UserDto(user)
+
+    return userDto
   }
 
   updateRole = async (data: UserSchema.UpdateRole) => {
@@ -58,13 +60,13 @@ class UserService {
     user.role = newRole
     await user.save()
 
-    return user
+    const userDto = new UserDto(user)
+
+    return userDto
   }
 
-  delete = async (issuerId: string, data: UserSchema.Delete) => {
-    const { userId } = data
-
-    const user = await User.findById(userId)
+  delete = async (issuerRole: string, id: string) => {
+    const user = await User.findById(id)
 
     if (!user) {
       return apiError(
@@ -73,25 +75,25 @@ class UserService {
       )
     }
 
-    const issuer = await User.findById(issuerId)
-
-    if (!issuer) {
-      return apiError(
-        ERROR_CODES.USER.MANAGER_NOT_FOUND,
-        'Аккаунт менеджера не найден'
-      )
-    }
-
-    if (issuer.role !== 'admin' && user.role === 'manager') {
+    if (issuerRole !== 'admin' && user.role === 'manager') {
       return apiError(
         ERROR_CODES.ACCESS.ADMIN_ONLY,
         'Удалять менеджеров может только админ'
       )
     }
 
-    const deletedUser = await User.findByIdAndDelete(userId)
+    const deletedUser = await User.findByIdAndDelete(id)
 
-    return deletedUser
+    if (!deletedUser) {
+      return apiError(
+        ERROR_CODES.USER.NOT_FOUND,
+        'Удаляемый пользователь не найден'
+      )
+    }
+
+    const deletedUserDto = new UserDto(deletedUser)
+
+    return deletedUserDto
   }
 }
 

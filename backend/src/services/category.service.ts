@@ -2,12 +2,15 @@ import Category from '../models/Category.js'
 import type { CategorySchema } from '../validation/index.js'
 import apiError from '../helpers/apiError.js'
 import ERROR_CODES from '../../shared/constants/errorCodes.js'
+import CategoryDto from '../dtos/categoryDto.js'
 
 class CategoryService {
   getAll = async () => {
     const categories = await Category.find()
 
-    return categories
+    const categoriesDto = categories.map((c) => new CategoryDto(c))
+
+    return categoriesDto
   }
 
   getOne = async (id: string) => {
@@ -17,7 +20,9 @@ class CategoryService {
       return apiError(ERROR_CODES.CATEGORY.NOT_FOUND, 'Категория не найдена')
     }
 
-    return category
+    const categoryDto = new CategoryDto(category)
+
+    return categoryDto
   }
 
   create = async (data: CategorySchema.Create) => {
@@ -33,8 +38,9 @@ class CategoryService {
     }
 
     const category = await Category.create({ name })
+    const categoryDto = new CategoryDto(category)
 
-    return category
+    return categoryDto
   }
 
   update = async (data: CategorySchema.Update) => {
@@ -49,19 +55,21 @@ class CategoryService {
     category.name = newName
     await category.save()
 
-    return category
+    const categoryDto = new CategoryDto(category)
+
+    return categoryDto
   }
 
-  delete = async (data: CategorySchema.Delete) => {
-    const { categoryId } = data
-
-    const category = await Category.findByIdAndDelete(categoryId)
+  delete = async (id: string) => {
+    const category = await Category.findByIdAndDelete(id)
 
     if (!category) {
       return apiError(ERROR_CODES.CATEGORY.NOT_FOUND, 'Категория не найдена')
     }
 
-    return category
+    const categoryDto = new CategoryDto(category)
+
+    return categoryDto
   }
 }
 
