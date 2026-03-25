@@ -3,13 +3,17 @@ import * as AuthService from './auth.service'
 import * as OrdersService from './orders.service'
 import * as MailsService from './mails.service'
 import * as ProductsService from './products.service'
+import * as TariffsService from './tariffs.service'
+import * as TestimonialsService from './testimonials.service'
+import * as UsersService from './users.service'
 
-const services = {
+export {
   CategoriesService,
   AuthService,
   OrdersService,
   MailsService,
-  ProductsService
+  ProductsService,
+  TariffsService,
+  TestimonialsService,
+  UsersService
 }
-
-export default services

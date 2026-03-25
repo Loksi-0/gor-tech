@@ -5,6 +5,9 @@ import AuthService from '../../../backend/src/services/auth.service'
 import MailService from '../../../backend/src/services/mail.service'
 import OrderService from '../../../backend/src/services/order.service'
 import ProductService from '../../../backend/src/services/product.service'
+import TariffService from '../../../backend/src/services/tariff.service'
+import TestimonialService from '../../../backend/src/services/testimonial.service'
+import UserService from '../../../backend/src/services/user.service'
 
 type ServiceReturnTypes<T> = {
   [K in keyof T]: T[K] extends (...args: any[]) => any
@@ -16,6 +19,9 @@ export type apiResponse = {
   Mail: ServiceReturnTypes<typeof MailService>
   Order: ServiceReturnTypes<typeof OrderService>
   Product: ServiceReturnTypes<typeof ProductService>
+  Tariff: ServiceReturnTypes<typeof TariffService>
+  Testimonial: ServiceReturnTypes<typeof TestimonialService>
+  User: ServiceReturnTypes<typeof UserService>
 }
 
 export default validation
