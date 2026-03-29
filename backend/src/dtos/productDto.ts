@@ -10,6 +10,7 @@ class ProductDto {
     value?: string | null
   }[]
   amount: number
+  image: string
 
   constructor(model: ProductDocument) {
     this.id = model._id.toString()
@@ -18,6 +19,7 @@ class ProductDto {
     this.value = model.value
     this.specs = model.specs
     this.amount = model.amount
+    this.image = model.image
   }
 }
 

@@ -1,5 +1,6 @@
 import { getAccessToken } from '@/api/accessToken'
 import { refreshToken } from '@/api/refreshToken'
+import isClient from '@/shared/functions/isClient'
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
 
 const api = axios.create({
@@ -21,8 +22,14 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (config) => config,
   async (error: AxiosError) => {
-    const originalRequest = error.config as InternalAxiosRequestConfig & {
-      _isRetry: boolean
+    const originalRequest = error.config as
+      | (InternalAxiosRequestConfig & {
+          _isRetry: boolean
+        })
+      | undefined
+
+    if (!originalRequest) {
+      throw error
     }
 
     if (originalRequest.url && originalRequest.url.includes('/refresh')) {
@@ -41,6 +48,10 @@ api.interceptors.response.use(
       } catch {
         throw error
       }
+    }
+
+    if (isClient) {
+      console.log(originalRequest)
     }
 
     throw error

@@ -26,9 +26,9 @@ categories.post(
   '/',
   protectMiddleware,
   passManagerAndAbove,
-  validate('json', CategorySchema.CreateSchema),
+  validate('form', CategorySchema.CreateFormSchema),
   async (c) => {
-    const data = c.req.valid('json')
+    const data = c.req.valid('form')
 
     const category = await CategoryService.create(data)
 
@@ -40,9 +40,9 @@ categories.put(
   '/',
   protectMiddleware,
   passManagerAndAbove,
-  validate('json', CategorySchema.UpdateSchema),
+  validate('form', CategorySchema.UpdateFormSchema),
   async (c) => {
-    const data = c.req.valid('json')
+    const data = c.req.valid('form')
 
     const category = await CategoryService.update(data)
 

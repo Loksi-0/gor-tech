@@ -3,19 +3,16 @@ import District from '../models/District.js'
 import Tariff from '../models/Tariff.js'
 import Product from '../models/Product.js'
 import User from '../models/User.js'
-import path from 'path'
-import { writeFile } from 'fs/promises'
 import type { OrderSchema } from '../validation/index.js'
 import OrderDto from '../dtos/orderDto.js'
-import getEnv from '../helpers/getEnv.js'
 import { startSession, Types } from 'mongoose'
 import type { Variables } from '../lib/hono.js'
-import { slugify } from 'transliteration'
 import apiError from '../helpers/apiError.js'
 import ERROR_CODES from '../../shared/constants/errorCodes.js'
 import { HTTPException } from 'hono/http-exception'
 import MailService from './mail.service.js'
 import { getNextOrderNumber } from '../helpers/orderCounter.js'
+import { saveFile } from '../helpers/saveFile.js'
 
 class OrderService {
   STATUS_FLOW: Record<OrderDocument['status'], string[]> = {
@@ -528,7 +525,7 @@ class OrderService {
   }
 
   setDocument = async (data: OrderSchema.SetDocument) => {
-    const { orderId, file } = data
+    const { orderId, file, fileName } = data
 
     const order = await Order.findById(orderId)
 
@@ -536,18 +533,7 @@ class OrderService {
       return apiError(ERROR_CODES.ORDER.NOT_FOUND, 'Заявка не найдена')
     }
 
-    const bytes = await file.arrayBuffer()
-    const buffer = Buffer.from(bytes)
-
-    const uniqueName = `${slugify(file.name, { lowercase: true, separator: '-' })}_${String(Date.now())}`
-    const filePath = path.join(
-      process.cwd(),
-      'uploads',
-      'documents',
-      uniqueName
-    )
-    const fileLink = `${getEnv('API_URL')}/uploads/documents/${uniqueName}`
-    await writeFile(filePath, buffer)
+    const fileLink = await saveFile(file, fileName, 'documents')
 
     order.documentLink = fileLink
     await order.save()

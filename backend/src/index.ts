@@ -9,6 +9,7 @@ import { cors } from 'hono/cors'
 import { createApp } from './lib/hono.js'
 import ERROR_CODES from '../shared/constants/errorCodes.js'
 import rateLimit from './helpers/rateLimit.js'
+import { serveStatic } from '@hono/node-server/serve-static'
 
 const app = createApp()
 
@@ -37,6 +38,7 @@ app.use(
     return new HTTPException(408, { res: response })
   })
 )
+app.use('/uploads/*', serveStatic({ root: './' }))
 app.use(rateLimit(1, 30))
 
 app.route('/api', router)

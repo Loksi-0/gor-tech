@@ -8,6 +8,8 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import tsPlugin from '@typescript-eslint/eslint-plugin'
 import tsParser from '@typescript-eslint/parser'
 import prettier from 'eslint-plugin-prettier'
+import boundaries from 'eslint-plugin-boundaries'
+import boundariesConfig from './boundaries.config.ts'
 
 export default defineConfig([
   ...nextVitals,
@@ -20,7 +22,9 @@ export default defineConfig([
     'next-env.d.ts',
     'node_modules/**',
     'dist/**',
-    'eslint.config.js'
+    'types/**',
+    '*.config.js',
+    '*.config.ts'
   ]),
   js.configs.recommended,
   react.configs.flat.recommended,
@@ -30,7 +34,8 @@ export default defineConfig([
       react,
       'react-hooks': reactHooks,
       prettier,
-      '@typescript-eslint': tsPlugin
+      '@typescript-eslint': tsPlugin,
+      boundaries
     },
     languageOptions: {
       parser: tsParser,
@@ -47,11 +52,20 @@ export default defineConfig([
     settings: {
       react: {
         version: 'detect'
-      }
+      },
+      'import/resolver': {
+        typescript: {
+          alwaysTryTypes: true,
+          project: './tsconfig.json'
+        }
+      },
+      'boundaries/elements': boundariesConfig.settings
     },
     rules: {
       ...tsPlugin.configs['recommended-type-checked'].rules,
       ...tsPlugin.configs['strict-type-checked'].rules,
+
+      'boundaries/dependencies': boundariesConfig.dependencies,
 
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'off',

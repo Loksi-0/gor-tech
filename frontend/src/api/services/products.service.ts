@@ -6,19 +6,19 @@ const products = extendApi('/products')
 type ProductResponse = apiResponse['Product']
 
 export const getAll = () => {
-  return products.get<ProductResponse['getAll']>('/')
+  return products.get<ProductResponse['getAll']>('')
 }
 
 export const getOne = (id: string) => {
   return products.get<ProductResponse['getOne']>(`/${id}`)
 }
 
-export const create = (data: validation.ProductSchema.Create) => {
-  return products.post<ProductResponse['getOne']>('/', data)
+export const create = (data: validation.ProductSchema.CreateForm) => {
+  return products.post<ProductResponse['getOne']>('', data)
 }
 
-export const update = (data: validation.ProductSchema.Update) => {
-  return products.put<ProductResponse['update']>('/', data)
+export const update = (data: validation.ProductSchema.UpdateForm) => {
+  return products.put<ProductResponse['update']>('', data)
 }
 
 export const remove = (id: string) => {

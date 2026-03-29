@@ -4,7 +4,7 @@ import axios from 'axios'
 const extendApi = (path: string) => {
   const instance = axios.create({
     ...api.defaults,
-    baseURL: `${String(api.defaults.baseURL)}/${path}`
+    baseURL: `${String(api.defaults.baseURL)}${path}`
   })
 
   instance.interceptors.request = api.interceptors.request

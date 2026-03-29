@@ -7,6 +7,10 @@ const ERROR_CODES = {
     TOO_MANY_REQUESTS: {
       code: 'REQUEST_TOO_MANY_REQUESTS',
       status: 429
+    },
+    BAD_REQUEST: {
+      code: 'REQUEST_BAD_REQUEST',
+      status: 400
     }
   },
   SESSION: {
@@ -66,6 +70,10 @@ const ERROR_CODES = {
     },
     UNAVAILABLE: {
       code: 'PRODUCT_UNAVAILABLE',
+      status: 409
+    },
+    ALREADY_EXISTS: {
+      code: 'PRODUCT_ALREADY_EXISTS',
       status: 409
     }
   },

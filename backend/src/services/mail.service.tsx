@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-base-to-string */
 import nodemailer from 'nodemailer'
 import getEnv from '../helpers/getEnv.js'
 import type SMTPTransport from 'nodemailer/lib/smtp-transport/index.js'
@@ -37,13 +38,13 @@ class MailService {
 
     const html = VerificationMail({ code }).toString()
 
-    const mail = await this.transporter.sendMail({
+    const mail = (await this.transporter.sendMail({
       from: getEnv('SMTP_USER'),
       to: email,
       subject: `Ваш код подтверждения - ${code}`,
       text: '',
       html
-    })
+    })) as SMTPTransport.SentMessageInfo
 
     if (getEnv('SMTP_HOST').includes('ethereal')) {
       console.log('Preview URL: %s', nodemailer.getTestMessageUrl(mail))
@@ -66,13 +67,13 @@ class MailService {
 
     const html = NewStatusMail({ status, number: orderNumber }).toString()
 
-    const mail = await this.transporter.sendMail({
+    const mail = (await this.transporter.sendMail({
       from: getEnv('SMTP_USER'),
       to: user.email,
       subject: `Заказ №${orderNumber} сменил статус на "${statusData[status].title}"`,
       text: '',
       html
-    })
+    })) as SMTPTransport.SentMessageInfo
 
     if (getEnv('SMTP_HOST').includes('ethereal')) {
       console.log('Preview URL: %s', nodemailer.getTestMessageUrl(mail))

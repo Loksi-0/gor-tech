@@ -6,7 +6,8 @@ import {
 } from 'mongoose'
 
 const Category = new Schema({
-  name: { type: String, unique: true, required: true }
+  name: { type: String, unique: true, required: true },
+  image: { type: String, unique: true, required: true }
 })
 
 type ICategory = InferSchemaType<typeof Category>

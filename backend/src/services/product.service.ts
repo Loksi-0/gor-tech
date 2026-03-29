@@ -4,6 +4,7 @@ import type { ProductSchema } from '../validation/index.js'
 import apiError from '../helpers/apiError.js'
 import ERROR_CODES from '../../shared/constants/errorCodes.js'
 import ProductDto from '../dtos/productDto.js'
+import { deleteFile, saveFile } from '../helpers/saveFile.js'
 
 class ProductService {
   getAll = async () => {
@@ -26,15 +27,28 @@ class ProductService {
     return productDto
   }
 
-  create = async (data: ProductSchema.Create) => {
-    const { name, category, value, specs, amount } = data
+  create = async (data: ProductSchema.CreateForm) => {
+    const { image, imageName } = data
+    const { name, category, value, specs, amount } = data.data
+
+    const candidate = await Product.findOne({ name })
+
+    if (candidate) {
+      return apiError(
+        ERROR_CODES.PRODUCT.ALREADY_EXISTS,
+        'Товар с таким названием уже существует'
+      )
+    }
+
+    const imageLink = await saveFile(image, imageName, 'products')
 
     const product = await Product.create({
       name,
       category,
       value,
       specs,
-      amount
+      amount,
+      image: imageLink
     })
 
     const productDto = new ProductDto(product)
@@ -42,10 +56,11 @@ class ProductService {
     return productDto
   }
 
-  update = async (data: ProductSchema.Update) => {
-    const { productId, updates } = data
+  update = async (data: ProductSchema.UpdateForm) => {
+    const { image, imageName } = data
+    const { productId, updates } = data.data
 
-    if (updates.category) {
+    if (updates?.category) {
       const categoryFromDB = await Category.findById(updates.category)
 
       if (!categoryFromDB) {
@@ -64,6 +79,14 @@ class ProductService {
       return apiError(ERROR_CODES.PRODUCT.NOT_FOUND, 'Товар не найден')
     }
 
+    if (image && imageName) {
+      await deleteFile(product.image)
+      const imageLink = await saveFile(image, imageName, 'products')
+
+      product.image = imageLink
+    }
+    await product.save()
+
     const productDto = new ProductDto(product)
 
     return productDto
@@ -76,6 +99,7 @@ class ProductService {
       return apiError(ERROR_CODES.PRODUCT.NOT_FOUND, 'Товар не найден')
     }
 
+    await deleteFile(product.image)
     const productDto = new ProductDto(product)
 
     return productDto

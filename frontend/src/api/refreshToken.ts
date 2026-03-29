@@ -1,4 +1,6 @@
 import { setAccessToken } from '@/api/accessToken'
+import fingerprintOptions from '@/api/fingerprintOptions'
+import generateFingerprint from '@/api/generateFingerprint'
 import axios from 'axios'
 
 type RefreshResponse = {
@@ -13,7 +15,13 @@ const refreshApi = axios.create({
 })
 
 export const refreshToken = async () => {
-  const tokens = await refreshApi.post<RefreshResponse>('/refresh')
+  const fingerprint = await generateFingerprint()
+
+  const tokens = await refreshApi.post<RefreshResponse>(
+    '/refresh',
+    {},
+    fingerprintOptions(fingerprint.thumbmark)
+  )
   const accessToken = tokens.data.accessToken
 
   setAccessToken(accessToken)

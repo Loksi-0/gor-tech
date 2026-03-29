@@ -2,7 +2,7 @@ import styles from './Hero.module.scss'
 
 import Image from 'next/image'
 import image from '@/shared/assets/images/hero-image.jpg'
-import Button from '@/components/Button/Button'
+import Button from '@/components/Button'
 import { PAGES } from '@/constants/pages'
 
 const Hero = () => {

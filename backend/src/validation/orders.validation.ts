@@ -1,6 +1,7 @@
 import z from 'zod'
 import objectIdSchema from '../lib/zod-types/objectIdSchema.js'
 import timestampSchema from '../lib/zod-types/timestampSchema.js'
+import fileSchema from '../lib/zod-types/fileSchema.js'
 
 export const CreateSchema = z.object({
   address: z.string('Адрес не указан'),
@@ -65,9 +66,7 @@ export type ChangeManager = z.infer<typeof ChangeManagerSchema>
 
 export const SetDocumentSchema = z.object({
   orderId: objectIdSchema,
-  file: z
-    .file('Файл отсутствует')
-    .mime('application/pdf', 'Файл может быть только формата pdf')
-    .max(20_000_000, 'Файл слишком большой (требуется не больше 20МБ)')
+  file: fileSchema('pdf', 20_000_000),
+  fileName: z.string('Название файла не указано')
 })
 export type SetDocument = z.infer<typeof SetDocumentSchema>

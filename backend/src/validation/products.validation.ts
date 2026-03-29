@@ -1,7 +1,10 @@
 import z from 'zod'
 import objectIdSchema from '../lib/zod-types/objectIdSchema.js'
+import fileSchema from '../lib/zod-types/fileSchema.js'
+import { jsonParse } from '../lib/zod-types/jsonParse.js'
+import validateImageName from '../lib/zod-types/validateImageName.js'
 
-export const CreateSchema = z.object({
+const CreateJSONSchema = z.object({
   name: z.string('Название товара не указано'),
   category: objectIdSchema,
   value: z.number('Базовая стоимость не указана'),
@@ -13,12 +16,21 @@ export const CreateSchema = z.object({
   ),
   amount: z.number('Количество техники не указано')
 })
-export type Create = z.infer<typeof CreateSchema>
 
-export const UpdateSchema = z.object({
+export const CreateFormSchema = z.object({
+  image: fileSchema('image', 5_000_000),
+  imageName: z.string('Название изображения не указано'),
+  data: z
+    .string('Данные не указаны')
+    .transform(jsonParse)
+    .pipe(CreateJSONSchema)
+})
+export type CreateForm = z.infer<typeof CreateFormSchema>
+
+const UpdateJSONSchema = z.object({
   productId: objectIdSchema,
-  updates: z.object(
-    {
+  updates: z
+    .object({
       name: z.string().optional(),
       category: objectIdSchema.optional(),
       value: z.number().optional(),
@@ -31,8 +43,18 @@ export const UpdateSchema = z.object({
         )
         .optional(),
       amount: z.number().optional()
-    },
-    'Поля для обновления не указаны'
-  )
+    })
+    .optional()
 })
-export type Update = z.infer<typeof UpdateSchema>
+
+export const UpdateFormSchema = z
+  .object({
+    image: fileSchema('image', 5_000_000).optional(),
+    imageName: z.string().optional(),
+    data: z
+      .string('Данные не указаны')
+      .transform(jsonParse)
+      .pipe(UpdateJSONSchema)
+  })
+  .superRefine(validateImageName)
+export type UpdateForm = z.infer<typeof UpdateFormSchema>

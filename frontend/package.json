@@ -2,6 +2,9 @@
   "name": "gor-tech-frontend",
   "version": "0.1.0",
   "private": true,
+  "overrides": {
+    "handlebars": "^4.7.8"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,6 +13,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@thumbmarkjs/thumbmarkjs": "^1.7.6",
     "@typescript-eslint/eslint-plugin": "^8.56.1",
     "@typescript-eslint/parser": "^8.56.1",
     "axios": "^1.13.6",
@@ -23,7 +27,8 @@
     "prettier": "^3.8.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "sass": "^1.97.3"
+    "sass": "^1.97.3",
+    "sonner": "^2.0.7"
   },
   "devDependencies": {
     "@types/node": "^20",
@@ -31,6 +36,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "eslint-plugin-boundaries": "^6.0.1",
     "typescript": "^5"
   }
 }

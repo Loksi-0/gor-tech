@@ -5,17 +5,21 @@ import {
   model
 } from 'mongoose'
 
+const Spec = new Schema(
+  {
+    name: String,
+    value: String
+  },
+  { _id: false }
+)
+
 const Product = new Schema({
   name: { type: String, unique: true, required: true },
   category: { type: Schema.Types.ObjectId, ref: 'Category', required: true },
   value: { type: Number, required: true },
-  specs: [
-    {
-      name: String,
-      value: String
-    }
-  ],
-  amount: { type: Number, required: true }
+  specs: [Spec],
+  amount: { type: Number, required: true },
+  image: { type: String, unique: true, required: true }
 })
 
 type IProduct = InferSchemaType<typeof Product>

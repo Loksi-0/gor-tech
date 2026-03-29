@@ -23,5 +23,8 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# data
+uploads
+
 # misc
 .DS_Store

@@ -26,9 +26,9 @@ products.post(
   '/',
   protectMiddleware,
   passManagerAndAbove,
-  validate('json', ProductSchema.CreateSchema),
+  validate('form', ProductSchema.CreateFormSchema),
   async (c) => {
-    const data = c.req.valid('json')
+    const data = c.req.valid('form')
 
     const product = await ProductService.create(data)
 
@@ -40,9 +40,9 @@ products.put(
   '/',
   protectMiddleware,
   passManagerAndAbove,
-  validate('json', ProductSchema.UpdateSchema),
+  validate('form', ProductSchema.UpdateFormSchema),
   async (c) => {
-    const data = c.req.valid('json')
+    const data = c.req.valid('form')
 
     const product = await ProductService.update(data)
 

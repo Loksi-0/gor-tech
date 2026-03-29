@@ -6,7 +6,7 @@ const orders = extendApi('/orders')
 type OrderResponse = apiResponse['Order']
 
 export const getAllByUser = () => {
-  return orders.get<OrderResponse['getAllByUser']>('/')
+  return orders.get<OrderResponse['getAllByUser']>('')
 }
 
 export const getOneByUser = (id: string) => {
@@ -22,7 +22,7 @@ export const getOne = (id: string) => {
 }
 
 export const create = (data: validation.OrderSchema.Create) => {
-  return orders.post<OrderResponse['create']>('/', data)
+  return orders.post<OrderResponse['create']>('', data)
 }
 
 export const confirm = (data: validation.OrderSchema.Confirm) => {

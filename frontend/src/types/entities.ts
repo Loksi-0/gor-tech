@@ -1,9 +1,9 @@
 import UserDto from '../../../backend/src/dtos/userDto'
-import CategoryDto from '../../../backend/src/dtos/CategoryDto'
-import OrderDto from '../../../backend/src/dtos/OrderDto'
-import ProductDto from '../../../backend/src/dtos/ProductDto'
-import TariffDto from '../../../backend/src/dtos/TariffDto'
-import TestimonialDto from '../../../backend/src/dtos/TestimonialDto'
+import CategoryDto from '../../../backend/src/dtos/categoryDto'
+import OrderDto from '../../../backend/src/dtos/orderDto'
+import ProductDto from '../../../backend/src/dtos/productDto'
+import TariffDto from '../../../backend/src/dtos/tariffDto'
+import TestimonialDto from '../../../backend/src/dtos/testimonialDto'
 
 export type User = UserDto
 export type Category = CategoryDto

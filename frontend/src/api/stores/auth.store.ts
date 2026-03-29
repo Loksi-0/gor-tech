@@ -1,4 +1,5 @@
 import { removeAccessToken, setAccessToken } from '@/api/accessToken'
+import generateFingerprint from '@/api/generateFingerprint'
 import { refreshToken } from '@/api/refreshToken'
 import { AuthService } from '@/api/services'
 import type validation from '@/types/apiData'
@@ -45,7 +46,8 @@ class AuthStore {
   }
 
   registration = async (data: validation.AuthSchema.Registration) => {
-    const response = await AuthService.registration(data)
+    const fingerprint = await generateFingerprint()
+    const response = await AuthService.registration(data, fingerprint.thumbmark)
 
     setAccessToken(response.data.accessToken)
     this.setAuth(true)
@@ -55,7 +57,8 @@ class AuthStore {
   }
 
   login = async (data: validation.AuthSchema.Login) => {
-    const response = await AuthService.login(data)
+    const fingerprint = await generateFingerprint()
+    const response = await AuthService.login(data, fingerprint.thumbmark)
 
     setAccessToken(response.data.accessToken)
     this.setAuth(true)
@@ -65,7 +68,8 @@ class AuthStore {
   }
 
   codeLogin = async (data: validation.AuthSchema.CodeLogin) => {
-    const response = await AuthService.codeLogin(data)
+    const fingerprint = await generateFingerprint()
+    const response = await AuthService.codeLogin(data, fingerprint.thumbmark)
 
     setAccessToken(response.data.accessToken)
     this.setAuth(true)

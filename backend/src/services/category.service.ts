@@ -3,6 +3,7 @@ import type { CategorySchema } from '../validation/index.js'
 import apiError from '../helpers/apiError.js'
 import ERROR_CODES from '../../shared/constants/errorCodes.js'
 import CategoryDto from '../dtos/categoryDto.js'
+import { saveFile, deleteFile } from '../helpers/saveFile.js'
 
 class CategoryService {
   getAll = async () => {
@@ -25,8 +26,9 @@ class CategoryService {
     return categoryDto
   }
 
-  create = async (data: CategorySchema.Create) => {
-    const { name } = data
+  create = async (data: CategorySchema.CreateForm) => {
+    const { image, imageName } = data
+    const { name } = data.data
 
     const candidate = await Category.findOne({ name })
 
@@ -37,14 +39,17 @@ class CategoryService {
       )
     }
 
-    const category = await Category.create({ name })
+    const imageLink = await saveFile(image, imageName, 'categories')
+
+    const category = await Category.create({ name, image: imageLink })
     const categoryDto = new CategoryDto(category)
 
     return categoryDto
   }
 
-  update = async (data: CategorySchema.Update) => {
-    const { categoryId, newName } = data
+  update = async (data: CategorySchema.UpdateForm) => {
+    const { image, imageName } = data
+    const { categoryId, name } = data.data
 
     const category = await Category.findById(categoryId)
 
@@ -52,7 +57,15 @@ class CategoryService {
       return apiError(ERROR_CODES.CATEGORY.NOT_FOUND, 'Категория не найдена')
     }
 
-    category.name = newName
+    if (image && imageName) {
+      await deleteFile(category.image)
+      const imageLink = await saveFile(image, imageName, 'categories')
+
+      category.image = imageLink
+    }
+    if (name) {
+      category.name = name
+    }
     await category.save()
 
     const categoryDto = new CategoryDto(category)
@@ -67,6 +80,7 @@ class CategoryService {
       return apiError(ERROR_CODES.CATEGORY.NOT_FOUND, 'Категория не найдена')
     }
 
+    await deleteFile(category.image)
     const categoryDto = new CategoryDto(category)
 
     return categoryDto

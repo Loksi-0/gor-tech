@@ -3,6 +3,7 @@ import './styles/index.scss'
 import type { Metadata } from 'next'
 import { Montserrat, Inter } from 'next/font/google'
 import cx from 'clsx'
+import App from './App'
 
 const montserrat = Montserrat({
   variable: '--font-family-accent',
@@ -28,7 +29,7 @@ const RootLayout = ({
   return (
     <html lang='ru'>
       <body className={cx(montserrat.variable, inter.variable)}>
-        {children}
+        <App>{children}</App>
       </body>
     </html>
   )

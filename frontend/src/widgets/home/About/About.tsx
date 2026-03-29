@@ -1,6 +1,6 @@
 import styles from './About.module.scss'
 
-import Button from '@/components/Button/Button'
+import Button from '@/components/Button'
 import { PAGES } from '@/constants/pages'
 import cx from 'clsx'
 

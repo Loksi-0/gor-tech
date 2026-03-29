@@ -6,7 +6,7 @@ const users = extendApi('/users')
 type UserResponse = apiResponse['User']
 
 export const getAll = () => {
-  return users.get<UserResponse['getAll']>('/')
+  return users.get<UserResponse['getAll']>('')
 }
 
 export const getOne = (id: string) => {
@@ -14,7 +14,7 @@ export const getOne = (id: string) => {
 }
 
 export const getManagers = () => {
-  return users.get<UserResponse['getManagers']>('/')
+  return users.get<UserResponse['getManagers']>('')
 }
 
 export const update = (data: validation.UserSchema.Update) => {

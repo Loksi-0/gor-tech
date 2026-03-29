@@ -1,11 +1,11 @@
 import styles from './Header.module.scss'
 
-import Logo from '../Logo/Logo'
+import Logo from '../Logo'
 import cx from 'clsx'
-import ContactPhone from '@/components/ContactPhone/ContactPhone'
-import Button from '@/components/Button/Button'
-import AccountButton from '@/components/AccountButton/AccountButton'
-import BurgerMenu from '@/components/BurgerMenu/BurgerMenu'
+import ContactPhone from '../ContactPhone'
+import Button from '../Button'
+import AccountButton from '../AccountButton'
+import BurgerMenu from '../BurgerMenu'
 import { PAGES } from '@/constants/pages'
 
 const Header = () => {

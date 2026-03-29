@@ -2,9 +2,9 @@
 
 import styles from './BurgerMenu.module.scss'
 
-import ContactPhone from '@/components/ContactPhone/ContactPhone'
-import Button from '@/components/Button/Button'
-import AccountButton from '@/components/AccountButton/AccountButton'
+import ContactPhone from '@/components/ContactPhone'
+import Button from '@/components/Button'
+import AccountButton from '@/components/AccountButton'
 import { useRef, useState } from 'react'
 import cx from 'clsx'
 import Menu from '@/icons/Menu'

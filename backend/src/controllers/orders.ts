@@ -169,9 +169,9 @@ orders.put(
   passManagerAndAbove,
   validate('form', OrderSchema.SetDocumentSchema),
   async (c) => {
-    const body = c.req.valid('form')
+    const data = c.req.valid('form')
 
-    const fileName = await OrderService.setDocument(body)
+    const fileName = await OrderService.setDocument(data)
 
     return c.json({ message: `Файл ${fileName} успешно загружен` })
   }

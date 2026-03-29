@@ -4,7 +4,7 @@ import type { Category } from '@/types/entities'
 const categories = extendApi('/categories')
 
 export const getAll = () => {
-  return categories.get<Category[]>('/')
+  return categories.get<Category[]>('')
 }
 
 export const getOne = (id: string) => {
@@ -12,11 +12,11 @@ export const getOne = (id: string) => {
 }
 
 export const create = (name: string) => {
-  return categories.post<Category>('/', { name })
+  return categories.post<Category>('', { name })
 }
 
 export const update = (categoryId: string, newName: string) => {
-  return categories.put<Category>('/', { categoryId, newName })
+  return categories.put<Category>('', { categoryId, newName })
 }
 
 export const remove = (id: string) => {

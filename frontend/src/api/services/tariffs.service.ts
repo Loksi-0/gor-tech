@@ -6,5 +6,5 @@ const tariffs = extendApi('/tariffs')
 type TariffResponse = apiResponse['Tariff']
 
 export const update = (data: validation.TariffSchema.Update) => {
-  return tariffs.put<TariffResponse['update']>('/', data)
+  return tariffs.put<TariffResponse['update']>('', data)
 }
