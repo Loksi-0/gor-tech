@@ -1,0 +1,60 @@
+@use '@/app/styles/helpers' as *;
+
+.testimonial {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(15, 10);
+  background-color: var(--color-blue);
+  color: var(--color-light);
+  padding: fluid(30, 20);
+  height: rem(300);
+  overflow: hidden;
+  transition-duration: var(--transition-duration);
+
+  &.overflow {
+    cursor: pointer;
+  }
+
+  &__rating {
+    display: flex;
+    flex-direction: row;
+    align-self: center;
+
+    svg {
+      @include square(rem(20));
+    }
+    path {
+      fill: var(--color-light);
+    }
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: row;
+    column-gap: rem(10);
+    align-items: end;
+    text-align: end;
+  }
+
+  &__name {
+    font-weight: 500;
+  }
+
+  &__date {
+    color: var(--color-light-10);
+  }
+
+  &__fade {
+    position: absolute;
+    width: 100%;
+    height: rem(100);
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0), var(--color-blue) 75%);
+    
+    &.expanded {
+      display: none;
+    }
+  }
+}

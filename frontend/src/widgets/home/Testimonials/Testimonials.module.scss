@@ -1,0 +1,34 @@
+@use '@/app/styles/helpers' as *;
+
+.testimonials {
+  border-block: var(--border);
+
+  &__inner {
+    width: 100%;
+    padding-block: var(--section-padding);
+  }
+
+  &__header {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: fluid(40, 30);
+  }
+
+  &__button {
+    @include square(fluid(40, 30));
+
+    position: absolute;
+    right: 0;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+    path {
+      fill: var(--color-dark)
+    }
+  }
+}

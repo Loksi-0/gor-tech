@@ -1,8 +1,33 @@
-import type { Category } from '@/types/entities'
+import Button from '@/components/Button'
 import styles from './Card.module.scss'
 
+import type { Category } from '@/types/entities'
+import Image from 'next/image'
+import { PAGES } from '@/constants/pages'
+
 const Card = ({ content }: { content: Category }) => {
-  return <h3>{content.name}</h3>
+  return (
+    <div className={styles.card}>
+      <div className={styles.card__inner}>
+        <Image
+          src={content.image}
+          width={250}
+          height={150}
+          alt=''
+        />
+        <div className={styles.card__body}>
+          <h3>{content.name}</h3>
+          <Button
+            color='filled'
+            navigate={PAGES.CATALOG}
+            small
+          >
+            Посмотреть каталог
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 export default Card

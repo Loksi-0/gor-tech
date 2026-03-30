@@ -8,6 +8,8 @@
   font-weight: 500;
   caret-color: transparent;
   padding: rem(20) rem(30);
+  transition-duration: var(--transition-duration);
+  align-items: center;
 
   @include hover {
     opacity: 0.8;
@@ -43,6 +45,17 @@
 .outlined {
   color: var(--color-dark);
   border: rem(1) solid #cccccc;
+}
+
+.roundedLight {
+  padding: rem(5) rem(10);
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  border-radius: rem(40);
+
+  @include hover {
+    opacity: 1;
+  }
 }
 
 .none {

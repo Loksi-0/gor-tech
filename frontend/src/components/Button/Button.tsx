@@ -1,19 +1,23 @@
 'use client'
 
+import Preloader from '@/components/Preloader'
 import styles from './Button.module.scss'
 
 import cx from 'clsx'
 import { useRouter } from 'next/navigation'
-import type { MouseEventHandler, PropsWithChildren } from 'react'
+import { useRef, type MouseEventHandler, type PropsWithChildren } from 'react'
+import useAnimate from '@/shared/hooks/useAnimate'
 
 type ButtonProps = PropsWithChildren<{
-  color: 'filled' | 'outlined' | 'none'
+  color: 'filled' | 'outlined' | 'roundedLight' | 'none'
   type?: 'button' | 'submit' | 'reset'
   onClick?: MouseEventHandler<HTMLButtonElement>
   disabled?: boolean
   small?: boolean
   className?: string
   navigate?: string
+  loading?: boolean
+  animate?: boolean
 }>
 
 const Button = (props: ButtonProps) => {
@@ -25,28 +29,34 @@ const Button = (props: ButtonProps) => {
     small = false,
     className = '',
     onClick,
-    navigate
+    navigate,
+    loading = false,
+    animate = false
   } = props
 
   const router = useRouter()
 
+  const buttonRef = useRef(null)
+  const onClickAction = navigate
+    ? () => {
+        router.push(navigate)
+      }
+    : onClick
+
   return (
     <button
+      ref={buttonRef}
       type={type}
       className={cx(styles.button, styles[color], className, {
         [styles.disabled]: disabled,
         [styles.small]: small
       })}
-      disabled={disabled}
-      onClick={
-        navigate
-          ? () => {
-              router.push(navigate)
-            }
-          : onClick
-      }
+      disabled={disabled || loading}
+      onClick={animate ? () => {
+        useAnimate(buttonRef, onClickAction)
+      } : onClickAction}
     >
-      {children}
+      {loading ? <Preloader size={20} /> : children}
     </button>
   )
 }

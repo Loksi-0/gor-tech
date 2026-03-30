@@ -1,5 +1,30 @@
 @use '@/app/styles/helpers' as *;
 
 .catalog {
-  padding-block: var(--section-padding);
+  width: 100%;
+  border-block: var(--border);
+
+  &__inner {
+    padding-block: var(--section-padding);
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(40, 30);
+    align-items: center;
+  }
+
+  &__body {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: fluid(30, 20);
+    column-gap: fluid(20, 15);
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mobile-s {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
 }

@@ -19,7 +19,7 @@ const Product = new Schema({
   value: { type: Number, required: true },
   specs: [Spec],
   amount: { type: Number, required: true },
-  image: { type: String, unique: true, required: true }
+  image: { type: String, required: true }
 })
 
 type IProduct = InferSchemaType<typeof Product>

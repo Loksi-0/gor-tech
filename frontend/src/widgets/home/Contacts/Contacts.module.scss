@@ -1,0 +1,22 @@
+@use '@/app/styles/helpers' as *;
+
+.contacts {
+  padding-block: var(--section-padding);
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(40, 30);
+  align-items: center;
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(5);
+    align-items: center;
+    text-align: center;
+  }
+
+  &__body {
+    text-align: center;
+    color: var(--color-blue);
+  }
+}

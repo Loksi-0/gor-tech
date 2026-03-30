@@ -1,0 +1,23 @@
+@use '@/app/styles/helpers' as *;
+
+.pagination {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  column-gap: rem(5);
+
+  &__item {
+    @include square(fluid(15, 10));
+
+    border-radius: rem(15);
+    background-color: var(--color-gray-10);
+    transition-duration: var(--transition-duration);
+    cursor: pointer;
+    user-select: none;
+
+    &.active {
+      background-color: var(--color-dark);
+      cursor: auto;
+    }
+  }
+}
