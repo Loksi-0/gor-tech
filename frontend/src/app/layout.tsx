@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { Montserrat, Inter } from 'next/font/google'
 import cx from 'clsx'
 import App from './App'
+import { MainProvider } from '@/app/contexts/MainContext'
 
 const montserrat = Montserrat({
   variable: '--font-family-accent',
@@ -29,7 +30,9 @@ const RootLayout = ({
   return (
     <html lang='ru'>
       <body className={cx(montserrat.variable, inter.variable)}>
-        <App>{children}</App>
+        <MainProvider>
+          <App>{children}</App>
+        </MainProvider>
       </body>
     </html>
   )

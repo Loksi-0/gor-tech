@@ -7,6 +7,7 @@ import StarOutlined from '@/icons/StarOutlined'
 import getDate from '@/shared/functions/getDate'
 import cx from 'clsx'
 import { useLayoutEffect, useRef, useState } from 'react'
+import useAnimate from '@/shared/hooks/useAnimate'
 
 const Testimonial = ({ content }: { content: TestimonialType }) => {
   const [isExpanded, setIsExpanded] = useState(false)
@@ -16,23 +17,7 @@ const Testimonial = ({ content }: { content: TestimonialType }) => {
   const emptyStars = new Array(5 - content.rating).fill('')
 
   const testimonialRef = useRef<HTMLDivElement | null>(null)
-
-  const toggleExpand = () => {
-    if (!testimonialRef.current) {
-      return
-    }
-
-    const element = testimonialRef.current
-
-    if (isExpanded) {
-      element.style.height = '300px'
-    } else {
-      const scrollHeight = element.scrollHeight
-      element.style.height = `${String(scrollHeight)}px`
-    }
-
-    setIsExpanded((prev) => !prev)
-  }
+  const { expand } = useAnimate(testimonialRef)
 
   useLayoutEffect(() => {
     if (!testimonialRef.current) {
@@ -52,14 +37,30 @@ const Testimonial = ({ content }: { content: TestimonialType }) => {
         [styles.overflow]: isOverflow
       })}
       ref={testimonialRef}
-      onClick={toggleExpand}
+      onClick={() => {
+        expand(isExpanded, setIsExpanded)
+      }}
     >
       <div className={styles.testimonial__rating}>
         {fullStars.map((e, index) => {
-          return <StarFilled key={index} />
+          return (
+            <div
+              key={index}
+              className={styles.testimonial__star}
+            >
+              <StarFilled />
+            </div>
+          )
         })}
         {emptyStars.map((e, index) => {
-          return <StarOutlined key={index} />
+          return (
+            <div
+              key={index}
+              className={styles.testimonial__star}
+            >
+              <StarOutlined />
+            </div>
+          )
         })}
       </div>
       <header className={styles.testimonial__header}>

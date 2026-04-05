@@ -3,7 +3,7 @@ import styles from './Footer.module.scss'
 
 import cx from 'clsx'
 import Link from 'next/link'
-import { PAGES } from '@/constants/pages'
+import { PAGES } from '@/constants'
 import { CATALOG } from './footer.data'
 
 const Footer = () => {

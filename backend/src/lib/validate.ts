@@ -11,6 +11,6 @@ export const validate = <
 ) =>
   zValidator(target, schema, (result, c) => {
     if (!result.success) {
-      return c.json(z.flattenError(result.error).fieldErrors, 400)
+      return c.json(z.flattenError(result.error).fieldErrors, 422)
     }
   })

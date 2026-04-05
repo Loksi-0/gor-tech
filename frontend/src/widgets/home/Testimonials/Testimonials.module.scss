@@ -2,6 +2,7 @@
 
 .testimonials {
   border-block: var(--border);
+  scroll-margin-top: rem(150);
 
   &__inner {
     width: 100%;
@@ -22,13 +23,5 @@
 
     position: absolute;
     right: 0;
-
-    svg {
-      width: 100%;
-      height: 100%;
-    }
-    path {
-      fill: var(--color-dark)
-    }
   }
 }

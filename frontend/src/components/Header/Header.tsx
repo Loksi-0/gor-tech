@@ -6,7 +6,7 @@ import ContactPhone from '../ContactPhone'
 import Button from '../Button'
 import AccountButton from '../AccountButton'
 import BurgerMenu from '../BurgerMenu'
-import { PAGES } from '@/constants/pages'
+import { PAGES } from '@/constants'
 
 const Header = () => {
   return (

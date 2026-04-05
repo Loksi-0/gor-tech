@@ -1,10 +1,11 @@
 import { getAccessToken } from '@/api/accessToken'
 import { refreshToken } from '@/api/refreshToken'
+import { API } from '@/constants'
 import isClient from '@/shared/functions/isClient'
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
 
 const api = axios.create({
-  baseURL: process.env.API_URL,
+  baseURL: API.URL,
   timeout: 15000,
   withCredentials: true
 })
@@ -50,9 +51,9 @@ api.interceptors.response.use(
       }
     }
 
-    if (isClient) {
-      console.log(originalRequest)
-    }
+    // if (isClient) {
+    //   console.log(originalRequest)
+    // }
 
     throw error
   }

@@ -31,7 +31,7 @@ const ERROR_CODES = {
   },
   AUTH: {
     CODE_INVALID: {
-      code: 'AUTH_CODE_ENVALID',
+      code: 'AUTH_CODE_INVALID',
       status: 400
     },
     ALREADY_EXISTS: {

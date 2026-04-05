@@ -1,4 +1,4 @@
-import { PAGES } from '@/constants/pages'
+import { PAGES } from '@/constants'
 import logoDark from '@/shared/assets/logo-dark.svg'
 import logoLight from '@/shared/assets/logo-light.svg'
 import Image from 'next/image'

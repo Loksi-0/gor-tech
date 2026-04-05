@@ -33,10 +33,10 @@ const Button = (props: ButtonProps) => {
     loading = false,
     animate = false
   } = props
-
   const router = useRouter()
 
   const buttonRef = useRef(null)
+  const { onAction } = useAnimate(buttonRef)
   const onClickAction = navigate
     ? () => {
         router.push(navigate)
@@ -52,11 +52,15 @@ const Button = (props: ButtonProps) => {
         [styles.small]: small
       })}
       disabled={disabled || loading}
-      onClick={animate ? () => {
-        useAnimate(buttonRef, onClickAction)
-      } : onClickAction}
+      onClick={
+        animate
+          ? () => {
+              onAction(onClickAction)
+            }
+          : onClickAction
+      }
     >
-      {loading ? <Preloader size={20} /> : children}
+      {loading ? <Preloader size={30} /> : children}
     </button>
   )
 }

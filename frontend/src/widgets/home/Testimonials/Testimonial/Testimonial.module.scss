@@ -16,15 +16,16 @@
     cursor: pointer;
   }
 
+  &__star {
+    @include square(fluid(20, 15));
+  }
+
   &__rating {
     display: flex;
     flex-direction: row;
     align-self: center;
 
-    svg {
-      @include square(rem(20));
-    }
-    path {
+    path[fill] {
       fill: var(--color-light);
     }
   }
@@ -52,7 +53,7 @@
     bottom: 0;
     left: 0;
     background: linear-gradient(rgba(0, 0, 0, 0), var(--color-blue) 75%);
-    
+
     &.expanded {
       display: none;
     }

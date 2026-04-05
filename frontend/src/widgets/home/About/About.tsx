@@ -1,7 +1,7 @@
 import styles from './About.module.scss'
 
 import Button from '@/components/Button'
-import { PAGES } from '@/constants/pages'
+import { PAGES } from '@/constants'
 import cx from 'clsx'
 
 const About = () => {

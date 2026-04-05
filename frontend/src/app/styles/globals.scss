@@ -1,6 +1,8 @@
 @use '@/app/styles/helpers' as *;
 
 html {
+  scroll-behavior: smooth;
+
   &.is-lock {
     overflow: hidden;
   }
@@ -112,5 +114,14 @@ a {
   * {
     scrollbar-width: auto;
     scrollbar-color: var(--color-dark) transparent;
+  }
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+
+  path[fill] {
+    fill: var(--color-dark);
   }
 }

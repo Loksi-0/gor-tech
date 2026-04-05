@@ -8,7 +8,6 @@ const boundariesConfig = {
     { type: 'stores', pattern: 'src/api/stores', mode: 'file' },
     { type: 'routes', pattern: 'src/app/\\(routes\\)/**', mode: 'file' },
     { type: 'icons', pattern: 'src/icons', mode: 'file' },
-    { type: 'constants', pattern: 'src/constants/**', mode: 'file' },
     { type: 'layouts', pattern: 'src/layouts/**', mode: 'file' },
     { type: 'types', pattern: 'src/types/**', mode: 'file' }
   ],
@@ -39,7 +38,7 @@ const boundariesConfig = {
           from: { type: '*' },
           allow: {
             to: {
-              type: ['shared', 'api', 'icons', 'constants', 'types']
+              type: ['shared', 'api', 'icons', 'types']
             }
           }
         }

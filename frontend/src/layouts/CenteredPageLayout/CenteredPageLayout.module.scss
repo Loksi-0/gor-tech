@@ -1,0 +1,10 @@
+@use '@/app/styles/helpers' as *;
+
+.main {
+  align-items: center;
+  justify-content: center;
+
+  &__inner {
+    margin-top: calc(fluid(75, 25) * -1);
+  }
+}

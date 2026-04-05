@@ -1,0 +1,40 @@
+@use '@/app/styles/helpers' as *;
+
+.checkbox {
+  display: flex;
+  flex-direction: row;
+  column-gap: rem(10);
+  align-items: center;
+
+  &__input {
+    @include square(35);
+
+    appearance: none;
+    border: var(--border);
+    border-radius: rem(10);
+    cursor: pointer;
+    background-size: 0%;
+    background-position: center;
+
+    &:checked {
+      background:
+        url('../../shared/assets/icons/check.svg') center / contain no-repeat,
+        var(--color-accent);
+      background-size: 75%;
+      border: none;
+    }
+
+    &.invalid {
+      border-color: var(--color-red);
+      background-color: var(--color-red-10);
+    }
+  }
+
+  &__label.required {
+    &::after {
+      content: '*';
+      color: var(--color-red);
+      padding-left: rem(5);
+    }
+  }
+}

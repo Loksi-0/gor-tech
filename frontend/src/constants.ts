@@ -1,0 +1,17 @@
+export const PAGES = {
+  HOME: '/',
+  CATALOG: '/catalog',
+  CITIES: '/cities',
+  PRIVACY_POLICY: '/privacy-policy',
+  OFFER: '/offer',
+  CONTACTS: '/contacts',
+  ORDER: '/order',
+  LOGIN: '/login',
+  REGISTRATION: '/registration',
+  VERIFICATION: '/verification',
+  ACCOUNT: '/account'
+}
+
+export const API = {
+  URL: 'http://localhost:5000/api'
+}

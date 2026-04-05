@@ -1,0 +1,55 @@
+@use '@/app/styles/helpers' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(40, 30);
+  align-items: center;
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(10);
+    align-items: center;
+    text-align: center;
+  }
+
+  &__form {
+    width: 100%;
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: fluid(30, 20);
+    padding: fluid(40, 30);
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(40, 30);
+    transition-duration: var(--transition-duration);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(20, 15);
+  }
+
+  &__link {
+    @include hover {
+      opacity: 1;
+    }
+
+    &Accent {
+      @include hover {
+        opacity: 0.6;
+      }
+
+      transition-duration: var(--transition-duration);
+      color: var(--color-link);
+    }
+  }
+
+  &__error {
+    align-self: center;
+    color: var(--color-red);
+  }
+}

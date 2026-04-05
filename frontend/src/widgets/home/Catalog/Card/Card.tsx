@@ -3,7 +3,7 @@ import styles from './Card.module.scss'
 
 import type { Category } from '@/types/entities'
 import Image from 'next/image'
-import { PAGES } from '@/constants/pages'
+import { PAGES } from '@/constants'
 
 const Card = ({ content }: { content: Category }) => {
   return (

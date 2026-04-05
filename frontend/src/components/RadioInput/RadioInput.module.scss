@@ -1,0 +1,33 @@
+@use '@/app/styles/helpers' as *;
+
+.radio {
+  display: flex;
+  flex-direction: row;
+  column-gap: fluid(20, 10);
+
+  &__button {
+    display: flex;
+    flex-direction: row;
+    column-gap: rem(10);
+    align-items: center;
+    caret-color: transparent;
+  }
+
+  &__input {
+    @include square(25);
+
+    appearance: none;
+    background: url('../../shared/assets/icons/radio-inactive.svg') center/cover;
+    transition-duration: calc(var(--transition-duration) / 4);
+    cursor: pointer;
+
+    &:checked {
+      background: url('../../shared/assets/icons/radio-active.svg') center/cover;
+    }
+  }
+
+  &__label:not(.active) {
+    color: var(--color-dark-10);
+    font-weight: 500;
+  }
+}

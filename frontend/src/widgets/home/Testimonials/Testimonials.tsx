@@ -13,7 +13,10 @@ const Testimonials = catchError(async () => {
   const testimonials = response.data
 
   return (
-    <section className={styles.testimonials}>
+    <section
+      className={styles.testimonials}
+      id='testimonials'
+    >
       <div className={cx(styles.testimonials__inner, 'container')}>
         <header className={styles.testimonials__header}>
           <h2 className={styles.testimonials__title}>Отзывы</h2>

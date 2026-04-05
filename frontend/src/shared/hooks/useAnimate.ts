@@ -1,43 +1,125 @@
 'use client'
 
-import type { RefObject } from 'react'
+import type { Dispatch, RefObject, SetStateAction } from 'react'
 
-const useAnimate = (
-  ref: RefObject<HTMLElement | null>,
-  action: (() => unknown) | undefined
-) => {
-  if (!ref.current || !action) {
-    return
-  }
+type Options = {
+  onlyWidth?: boolean
+  onlyHeight?: boolean
+}
 
-  const element = ref.current
-
-  const initialWidth = element.clientWidth
-  const initialHeight = element.clientHeight
-
-  action()
-
-  requestAnimationFrame(() => {
-    if (!element) {
+const useAnimate = (ref: RefObject<HTMLElement | null>, options?: Options) => {
+  const onAllAction = (action: (() => unknown) | undefined) => {
+    if (!ref.current || !action) {
       return
     }
 
-    const updatedWidth = element.clientWidth
-    const updatedHeight = element.clientHeight
+    const element = ref.current
 
-    element.style.width = `${String(initialWidth)}px`
-    element.style.height = `${String(initialHeight)}px`
+    const initialWidth = element.clientWidth
+    const initialHeight = element.clientHeight
+
+    action()
 
     requestAnimationFrame(() => {
-      element.style.width = `${String(updatedWidth)}px`
-      element.style.height = `${String(updatedHeight)}px`
-    })
-  })
+      const updatedWidth = element.clientWidth
+      const updatedHeight = element.clientHeight
 
-  setTimeout(() => {
-    element.style.width = 'auto'
-    element.style.height = 'auto'
-  }, 300)
+      element.style.width = `${String(initialWidth)}px`
+      element.style.height = `${String(initialHeight)}px`
+
+      requestAnimationFrame(() => {
+        element.style.width = `${String(updatedWidth)}px`
+        element.style.height = `${String(updatedHeight)}px`
+      })
+    })
+
+    setTimeout(() => {
+      element.style.width = 'auto'
+      element.style.height = 'auto'
+    }, 300)
+  }
+  const onWidthAction = (action: (() => unknown) | undefined) => {
+    if (!ref.current || !action) {
+      return
+    }
+
+    const element = ref.current
+    const initialWidth = element.clientWidth
+
+    action()
+
+    requestAnimationFrame(() => {
+      const updatedWidth = element.clientWidth
+      element.style.width = `${String(initialWidth)}px`
+
+      requestAnimationFrame(() => {
+        element.style.width = `${String(updatedWidth)}px`
+      })
+    })
+
+    setTimeout(() => {
+      element.style.width = 'auto'
+    }, 300)
+  }
+  const onHeightAction = (action: (() => unknown) | undefined) => {
+    if (!ref.current || !action) {
+      return
+    }
+
+    const element = ref.current
+    const initialHeight = element.clientHeight
+
+    action()
+
+    requestAnimationFrame(() => {
+      const updatedHeight = element.clientHeight
+      element.style.height = `${String(initialHeight)}px`
+
+      requestAnimationFrame(() => {
+        element.style.height = `${String(updatedHeight)}px`
+      })
+    })
+
+    setTimeout(() => {
+      element.style.height = 'auto'
+    }, 300)
+  }
+
+  const expand = (
+    isExpanded: boolean,
+    setIsExpanded: Dispatch<SetStateAction<boolean>>
+  ) => {
+    if (!ref.current) {
+      return
+    }
+
+    const element = ref.current
+
+    if (isExpanded) {
+      element.style.height = '300px'
+    } else {
+      const scrollHeight = element.scrollHeight
+      element.style.height = `${String(scrollHeight)}px`
+    }
+
+    setIsExpanded((prev) => !prev)
+  }
+
+  let onAction = onAllAction
+  if (options) {
+    if (options.onlyHeight) {
+      onAction = onHeightAction
+    } else if (options.onlyWidth) {
+      onAction = onWidthAction
+    }
+  } else {
+    onAction = onAllAction
+  }
+
+  return {
+    onAction,
+    expand
+  }
 }
 
 export default useAnimate
