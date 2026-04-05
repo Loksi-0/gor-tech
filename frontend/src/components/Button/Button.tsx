@@ -39,7 +39,7 @@ const Button = (props: ButtonProps) => {
   const { onAction } = useAnimate(buttonRef)
   const onClickAction = navigate
     ? () => {
-        router.push(navigate)
+        navigate === 'back' ? router.back() : router.push(navigate)
       }
     : onClick
 

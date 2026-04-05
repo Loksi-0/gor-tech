@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { PAGES } from '@/constants'
 
-export function proxy(req: NextRequest) {
+export const proxy = (req: NextRequest) => {
   const token = req.cookies.get('accessToken')?.value
   const pathname = req.nextUrl.pathname
 

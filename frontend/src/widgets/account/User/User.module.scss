@@ -1,0 +1,35 @@
+@use '@/app/styles/helpers' as *;
+
+.user {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: start;
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(5);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(30, 20);
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(5);
+  }
+
+  &__type {
+    font-weight: 500;
+    color: var(--color-dark-10);
+  }
+
+  &__property {
+    color: var(--color-dark-10);
+  }
+}

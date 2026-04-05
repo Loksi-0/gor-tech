@@ -32,6 +32,16 @@ const Form = () => {
         ref={formRef}
         noValidate
       >
+        <div className={styles.form__codeLogin}>
+          <Button
+            className={styles.form__codeLoginButton}
+            color='outlined'
+            navigate={PAGES.CODE_LOGIN}
+            small
+          >
+            Войти по коду
+          </Button>
+        </div>
         <div className={styles.form__body}>
           <Input
             placeholder='yourcompany@mail.com'

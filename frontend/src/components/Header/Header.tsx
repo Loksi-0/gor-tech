@@ -31,7 +31,9 @@ const Header = () => {
           <AccountButton />
         </div>
         <div className={cx('visible-mobile', styles.header__menu)}>
-          <BurgerMenu />
+          <BurgerMenu>
+            <AccountButton />
+          </BurgerMenu>
         </div>
       </div>
     </header>

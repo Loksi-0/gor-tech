@@ -14,6 +14,7 @@ const Card = ({ content }: { content: Category }) => {
           width={250}
           height={150}
           alt=''
+          draggable={false}
         />
         <div className={styles.card__body}>
           <h3>{content.name}</h3>

@@ -2,6 +2,7 @@ import { setAccessToken } from '@/api/accessToken'
 import fingerprintOptions from '@/api/fingerprintOptions'
 import generateFingerprint from '@/api/generateFingerprint'
 import { API } from '@/constants'
+import isClient from '@/shared/functions/isClient'
 import axios from 'axios'
 
 type RefreshResponse = {
@@ -16,16 +17,19 @@ const refreshApi = axios.create({
 })
 
 export const refreshToken = async () => {
-  const fingerprint = await generateFingerprint()
+  if (isClient) {
+    const fingerprint = await generateFingerprint()
 
-  const tokens = await refreshApi.post<RefreshResponse>(
-    '/auth/refresh',
-    {},
-    fingerprintOptions(fingerprint.thumbmark)
-  )
-  const accessToken = tokens.data.accessToken
+    const tokens = await refreshApi.post<RefreshResponse>(
+      '/auth/refresh',
+      {},
+      fingerprintOptions(fingerprint.thumbmark)
+    )
+    const accessToken = tokens.data.accessToken
+    setAccessToken(accessToken)
 
-  setAccessToken(accessToken)
+    return accessToken
+  }
 
-  return accessToken
+  throw new Error('Refresh может вызываться только на клиенте')
 }

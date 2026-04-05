@@ -1,8 +1,9 @@
-import { getAccessToken } from '@/api/accessToken'
+import { getAccessToken, removeAccessToken } from '@/api/accessToken'
 import { refreshToken } from '@/api/refreshToken'
 import { API } from '@/constants'
 import isClient from '@/shared/functions/isClient'
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
+import { toast } from 'sonner'
 
 const api = axios.create({
   baseURL: API.URL,
@@ -37,9 +38,8 @@ api.interceptors.response.use(
       throw error
     }
 
-    if (error.response?.status === 401 && !originalRequest._isRetry) {
-      originalRequest._isRetry = true
-
+    if (error.response?.status === 401 && isClient) {
+      console.log('401')
       try {
         const newAccessToken = await refreshToken()
 
@@ -47,13 +47,14 @@ api.interceptors.response.use(
 
         return await api.request(originalRequest)
       } catch {
+        removeAccessToken()
         throw error
       }
     }
 
-    // if (isClient) {
-    //   console.log(originalRequest)
-    // }
+    if (isClient) {
+      toast.error('Непредвиденная ошибка')
+    }
 
     throw error
   }

@@ -2,13 +2,15 @@
 
 import { MainContext } from '@/app/contexts/MainContext'
 import useCustomContext from '@/shared/hooks/useCustomContext'
-import { type PropsWithChildren } from 'react'
+import { useEffect, type PropsWithChildren } from 'react'
 import { Toaster } from 'sonner'
 
 const App = ({ children }: PropsWithChildren) => {
   const { authStore } = useCustomContext(MainContext)
 
-  void authStore.initAuth()
+  useEffect(() => {
+    void authStore.initAuth()
+  }, [])
 
   return (
     <>

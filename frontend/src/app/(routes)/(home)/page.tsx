@@ -7,7 +7,10 @@ import Testimonials from '@/widgets/home/Testimonials'
 
 const Home = () => {
   return (
-    <PageLayout>
+    <PageLayout
+      padding={false}
+      container={false}
+    >
       <Hero />
       <About />
       <Catalog />

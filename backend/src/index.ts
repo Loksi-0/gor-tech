@@ -44,7 +44,7 @@ app.use(
   })
 )
 app.use('/uploads/*', serveStatic({ root: './' }))
-app.use(rateLimit(1, 30))
+app.use(rateLimit(1, 90))
 
 app.route('/api', router)
 

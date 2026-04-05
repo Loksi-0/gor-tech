@@ -1,0 +1,9 @@
+@use '@/app/styles/helpers' as *;
+
+.padding {
+  padding-block: fluid(80, 60);
+}
+
+.container {
+  width: 100%;
+}

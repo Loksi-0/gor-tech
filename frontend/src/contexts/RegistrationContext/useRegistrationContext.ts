@@ -46,8 +46,7 @@ const useRegistrationContext = () => {
 
   const catchApiError = useApiError({
     onValidationError: (errors) => {
-      // setErrors(errors)
-      console.log(errors)
+      setErrors(errors)
     },
     onLogicError: (error) => {
       onAction(() => {

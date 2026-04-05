@@ -17,6 +17,7 @@ const Hero = () => {
         width={860}
         height={573}
         alt=''
+        draggable={false}
       />
       <div className={styles.hero__body}>
         <div className={styles.hero__title}>

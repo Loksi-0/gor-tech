@@ -6,6 +6,16 @@
   row-gap: fluid(40, 30);
   align-items: center;
 
+  &__codeLogin {
+    display: flex;
+    padding-bottom: fluid(40, 30);
+    border-bottom: var(--border);
+
+    &Button {
+      flex-grow: 1;
+    }
+  }
+
   &__form {
     width: 100%;
     background-color: var(--color-white);

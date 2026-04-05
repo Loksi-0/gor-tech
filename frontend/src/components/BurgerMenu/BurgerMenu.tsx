@@ -5,12 +5,12 @@ import styles from './BurgerMenu.module.scss'
 import ContactPhone from '@/components/ContactPhone'
 import Button from '@/components/Button'
 import AccountButton from '@/components/AccountButton'
-import { useRef, useState } from 'react'
+import { useRef, useState, type PropsWithChildren } from 'react'
 import cx from 'clsx'
 import Menu from '@/icons/Menu'
 import Cross from '@/icons/Cross'
 
-const BurgerMenu = () => {
+const BurgerMenu = ({ children }: PropsWithChildren) => {
   const [isOpen, setIsOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement | null>(null)
 
@@ -62,7 +62,7 @@ const BurgerMenu = () => {
           >
             Оставить заявку
           </Button>
-          <AccountButton />
+          {children}
         </div>
       </div>
     </>

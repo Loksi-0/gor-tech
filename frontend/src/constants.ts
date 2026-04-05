@@ -9,7 +9,8 @@ export const PAGES = {
   LOGIN: '/login',
   REGISTRATION: '/registration',
   VERIFICATION: '/verification',
-  ACCOUNT: '/account'
+  ACCOUNT: '/account',
+  CODE_LOGIN: '/code-login'
 }
 
 export const API = {

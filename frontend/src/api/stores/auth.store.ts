@@ -1,3 +1,5 @@
+'use client'
+
 import { removeAccessToken, setAccessToken } from '@/api/accessToken'
 import generateFingerprint from '@/api/generateFingerprint'
 import { refreshToken } from '@/api/refreshToken'
@@ -37,7 +39,8 @@ class AuthStore {
       this.setAuth(true)
 
       return response
-    } catch {
+    } catch (e) {
+      console.log(e)
       this.setUser(null)
       this.setAuth(false)
     } finally {
