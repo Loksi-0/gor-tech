@@ -6,8 +6,8 @@ class ProductDto {
   categoryId: string
   value: number
   specs: {
-    name?: string | null
-    value?: string | null
+    name: string
+    value: string
   }[]
   amount: number
   image: string

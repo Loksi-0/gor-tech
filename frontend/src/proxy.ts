@@ -5,7 +5,10 @@ export const proxy = (req: NextRequest) => {
   const token = req.cookies.get('accessToken')?.value
   const pathname = req.nextUrl.pathname
 
-  if (!token && pathname.startsWith(PAGES.ACCOUNT)) {
+  if (
+    !token &&
+    (pathname.startsWith(PAGES.ACCOUNT) || pathname.startsWith(PAGES.ORDER))
+  ) {
     return NextResponse.redirect(new URL(PAGES.LOGIN, req.url))
   }
 

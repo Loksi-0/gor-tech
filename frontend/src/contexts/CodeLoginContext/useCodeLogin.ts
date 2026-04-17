@@ -1,17 +1,15 @@
 import { MailsService } from '@/api/services'
-import { MainContext } from '@/app/contexts/MainContext'
 import { PAGES } from '@/constants'
 import useAnimate from '@/shared/hooks/useAnimate'
 import useApiError from '@/shared/hooks/useApiError'
-import useCustomContext from '@/shared/hooks/useCustomContext'
 import { codeSchema } from '@/validation/zod-types/codeSchema'
 import { emailSchema } from '@/validation/zod-types/emailSchema'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type SubmitEvent } from 'react'
 import z from 'zod'
+import { useCodeLogin } from '@/api/query/auth/useCodeLogin'
 
-const useCodeLogin = () => {
-  const { authStore } = useCustomContext(MainContext)
+const useCodeLoginContext = () => {
   const [screen, setScreen] = useState<'FORM' | 'CODE'>('FORM')
 
   const [isCodeInvalid, setIsCodeInvalid] = useState(false)
@@ -31,6 +29,7 @@ const useCodeLogin = () => {
   const router = useRouter()
   const formRef = useRef<HTMLFormElement | null>(null)
   const { onAction } = useAnimate(formRef, { onlyHeight: true })
+  const { mutate: codeLogin, isPending: isCodeLoading } = useCodeLogin()
 
   const catchApiError = useApiError({
     onValidationError: (errors) => {
@@ -74,30 +73,32 @@ const useCodeLogin = () => {
     }
   }
 
-  const submitCode = async (event: SubmitEvent<HTMLFormElement>) => {
-    try {
-      event.preventDefault()
-      const result = codeSchema.safeParse(code)
+  const submitCode = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const result = codeSchema.safeParse(code)
 
-      if (!result.success) {
-        setIsCodeInvalid(true)
-        onAction(() => {
-          setApiError(z.flattenError(result.error).formErrors[0])
-        })
-        return
-      }
-
-      setIsCodeInvalid(false)
-      setIsLoading(true)
-      await authStore.codeLogin({ email, code })
-
-      setApiError(null)
-      router.push(PAGES.ACCOUNT)
-    } catch (e: unknown) {
-      catchApiError(e)
-    } finally {
-      setIsLoading(false)
+    if (!result.success) {
+      setIsCodeInvalid(true)
+      onAction(() => {
+        setApiError(z.flattenError(result.error).formErrors[0])
+      })
+      return
     }
+
+    setIsCodeInvalid(false)
+    codeLogin(
+      {
+        email,
+        code
+      },
+      {
+        onSuccess: () => {
+          setApiError(null)
+          router.push(PAGES.ACCOUNT)
+        },
+        onError: catchApiError
+      }
+    )
   }
 
   return {
@@ -111,11 +112,12 @@ const useCodeLogin = () => {
     errors,
     apiError,
     isLoading,
+    isCodeLoading,
     submitCode,
     isCodeInvalid
   }
 }
 
-export type CodeLoginContextValue = ReturnType<typeof useCodeLogin>
+export type CodeLoginContextValue = ReturnType<typeof useCodeLoginContext>
 
-export default useCodeLogin
+export default useCodeLoginContext

@@ -1,0 +1,67 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-condition */
+'use client'
+
+import styles from './Modal.module.scss'
+import type { PropsWithChildren } from 'react'
+import { createPortal } from 'react-dom'
+import cx from 'clsx'
+import useModal from './useModal'
+import { observer } from 'mobx-react-lite'
+import Button from '../Button'
+import OrderLabel from '../OrderLabel'
+import { modalStore } from '@/stores/modal.store'
+import Cross from '@/icons/Cross'
+
+type ModalProps = PropsWithChildren<{
+  isOpen: boolean
+  onClose: () => void
+  title: string
+  inOrder?: boolean
+}>
+
+const Modal = observer((props: ModalProps) => {
+  const { isOpen, children, onClose, title, inOrder = false } = props
+  const { isClosing, closeModal, overlayRef } = useModal(onClose)
+
+  const modalRoot = document.getElementById('modal-root')
+
+  if (!modalRoot || !isOpen) {
+    return null
+  }
+
+  return createPortal(
+    <div
+      ref={overlayRef}
+      className={cx(styles.modal, [{ [styles.closing]: isClosing }])}
+      onClick={(e) => {
+        if (e.target === overlayRef?.current) {
+          closeModal()
+        }
+      }}
+    >
+      <div className={cx(styles.modal__container, 'container')}>
+        <div className={styles.modal__inner}>
+          <header className={styles.modal__header}>
+            <div className={styles.modal__headerBody}>
+              {inOrder && <OrderLabel status={modalStore.orderStatus} />}
+              <h1 className='h3'>{title}</h1>
+            </div>
+            <Button
+              className={styles.modal__headerButton}
+              color='none'
+              onClick={closeModal}
+            >
+              <Cross />
+            </Button>
+          </header>
+          <div className={cx(styles.modal__body, 'hide-scrollbar')}>
+            {children}
+          </div>
+        </div>
+      </div>
+    </div>,
+    modalRoot
+  )
+})
+
+export default Modal

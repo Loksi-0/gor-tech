@@ -1,24 +1,53 @@
-import Authorized from '@/components/AccountButton/Authorized'
-import Button from '@/components/Button'
+'use client'
+
+import styles from './AccountButton.module.scss'
+import { observer } from 'mobx-react-lite'
+import Skeleton from '../Skeleton'
+import cx from 'clsx'
+import Link from 'next/link'
 import { PAGES } from '@/constants'
-import getAuthCookie from '@/shared/functions/getAuthCookie'
+import { useMe } from '@/api/query/auth/useMe'
+import Button from '../Button'
 
-const AccountButton = async () => {
-  const { isAuth } = await getAuthCookie()
+const AccountButton = observer(() => {
+  const { data: user, isLoading, error } = useMe()
 
-  if (isAuth) {
-    return <Authorized />
+  if (isLoading) {
+    return (
+      <div className={cx(styles.authorized, styles.loading)}>
+        <Skeleton
+          width={150}
+          height={25}
+        />
+        <Skeleton
+          width={80}
+          height={20}
+        />
+      </div>
+    )
+  }
+
+  if (error || !user) {
+    return (
+      <Button
+        color='filled'
+        navigate={PAGES.LOGIN}
+        small
+      >
+        Войти
+      </Button>
+    )
   }
 
   return (
-    <Button
-      color='filled'
-      navigate={PAGES.LOGIN}
-      small
+    <Link
+      href={PAGES.ACCOUNT}
+      className={styles.authorized}
     >
-      Войти
-    </Button>
+      <p className={styles.authorized__name}>{user.name}</p>
+      <p className={cx(styles.authorized__email, 'subtitle')}>{user.email}</p>
+    </Link>
   )
-}
+})
 
 export default AccountButton

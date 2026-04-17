@@ -9,8 +9,7 @@ import catchError from '@/shared/functions/catchError'
 import TestimonialsError from '@/widgets/home/Testimonials/Error/TestimonialsError'
 
 const Testimonials = catchError(async () => {
-  const response = await TestimonialsService.getAll()
-  const testimonials = response.data
+  const testimonials = await TestimonialsService.getAll()
 
   return (
     <section

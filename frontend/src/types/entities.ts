@@ -8,7 +8,7 @@ import TestimonialDto from '../../../backend/src/dtos/testimonialDto'
 export type User = UserDto
 export type Category = CategoryDto
 export type PlainOrder = ReturnType<typeof OrderDto.plain>
-export type PopulatedOrder = ReturnType<typeof OrderDto.populate>
+export type PopulatedOrder = Awaited<ReturnType<typeof OrderDto.populate>>
 export type Product = ProductDto
 export type Tariff = TariffDto
 export type Testimonial = TestimonialDto

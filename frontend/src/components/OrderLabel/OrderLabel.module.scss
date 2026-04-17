@@ -1,0 +1,39 @@
+@use '@/app/styles/helpers' as *;
+
+.label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  column-gap: rem(10);
+  padding: rem(5) rem(15);
+  border-radius: rem(80);
+  background-color: var(--color-light);
+
+  &__color {
+    @include square(10);
+    border-radius: rem(20);
+    caret-color: transparent;
+  }
+}
+
+.new {
+  background-color: var(--color-gray);
+}
+.confirmed {
+  background-color: var(--color-light-blue);
+}
+.waiting-for-payment {
+  background-color: var(--color-accent);
+}
+.paid {
+  background-color: var(--color-indigo);
+}
+.working {
+  background-color: var(--color-blue);
+}
+.finished {
+  background-color: var(--color-green);
+}
+.canceled {
+  background-color: var(--color-red);
+}

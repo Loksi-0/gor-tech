@@ -6,8 +6,7 @@ import catchError from '@/shared/functions/catchError'
 import CatalogError from './Error/CatalogError'
 
 const Catalog = catchError(async () => {
-  const response = await CategoriesService.getAll()
-  const categories = response.data
+  const categories = await CategoriesService.getAll()
 
   return (
     <section className={styles.catalog}>

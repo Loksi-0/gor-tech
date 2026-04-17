@@ -3,7 +3,6 @@ import {
   useId,
   useRef,
   type Dispatch,
-  type Ref,
   type SetStateAction
 } from 'react'
 import styles from './Input.module.scss'

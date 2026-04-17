@@ -1,15 +1,13 @@
-import { MainContext } from '@/app/contexts/MainContext'
 import { PAGES } from '@/constants'
 import useAnimate from '@/shared/hooks/useAnimate'
 import useApiError from '@/shared/hooks/useApiError'
-import useCustomContext from '@/shared/hooks/useCustomContext'
 import { AuthSchema } from '@/validation'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type SubmitEvent } from 'react'
 import z from 'zod'
+import { useLogin } from '@/api/query/auth/useLogin'
 
 const useForm = () => {
-  const [isLoading, setIsLoading] = useState(false)
   const [errors, setErrors] = useState<{
     email?: string[]
     password?: string[]
@@ -25,6 +23,7 @@ const useForm = () => {
 
   const formRef = useRef<HTMLFormElement | null>(null)
   const { onAction } = useAnimate(formRef, { onlyHeight: true })
+  const { mutate: login, isPending: isLoading } = useLogin()
 
   const catchApiError = useApiError({
     onValidationError: (errors) => {
@@ -39,34 +38,29 @@ const useForm = () => {
       setApiError('Непредвиденная ошибка. Попробуйте позже')
     }
   })
-  const { authStore } = useCustomContext(MainContext)
   const router = useRouter()
 
-  const onSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
-    try {
-      event.preventDefault()
-      setApiError(null)
+  const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setApiError(null)
 
-      const result = AuthSchema.LoginSchema.safeParse({
-        email,
-        password
-      })
+    const result = AuthSchema.LoginSchema.safeParse({
+      email,
+      password
+    })
 
-      if (!result.success) {
-        setErrors(z.flattenError(result.error).fieldErrors)
-        return
-      }
-
-      setErrors(null)
-      setIsLoading(true)
-      await authStore.login(result.data)
-
-      router.push(PAGES.ACCOUNT)
-    } catch (e: unknown) {
-      catchApiError(e)
-    } finally {
-      setIsLoading(false)
+    if (!result.success) {
+      setErrors(z.flattenError(result.error).fieldErrors)
+      return
     }
+
+    setErrors(null)
+    login(result.data, {
+      onSuccess: () => {
+        router.push(PAGES.ACCOUNT)
+      },
+      onError: catchApiError
+    })
   }
 
   return {

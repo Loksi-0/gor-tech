@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 'use client'
 
 import type { Dispatch, RefObject, SetStateAction } from 'react'
@@ -8,7 +9,9 @@ type Options = {
 }
 
 const useAnimate = (ref: RefObject<HTMLElement | null>, options?: Options) => {
-  const onAllAction = (action: (() => unknown) | undefined) => {
+  const onAllAction = (
+    action: ((...args: unknown[]) => unknown) | undefined
+  ) => {
     if (!ref.current || !action) {
       return
     }
@@ -38,7 +41,9 @@ const useAnimate = (ref: RefObject<HTMLElement | null>, options?: Options) => {
       element.style.height = 'auto'
     }, 300)
   }
-  const onWidthAction = (action: (() => unknown) | undefined) => {
+  const onWidthAction = (
+    action: ((...args: unknown[]) => unknown) | undefined
+  ) => {
     if (!ref.current || !action) {
       return
     }
@@ -61,7 +66,9 @@ const useAnimate = (ref: RefObject<HTMLElement | null>, options?: Options) => {
       element.style.width = 'auto'
     }, 300)
   }
-  const onHeightAction = (action: (() => unknown) | undefined) => {
+  const onHeightAction = (
+    action: ((...args: unknown[]) => unknown) | undefined
+  ) => {
     if (!ref.current || !action) {
       return
     }

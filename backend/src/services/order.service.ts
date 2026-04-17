@@ -193,7 +193,14 @@ class OrderService {
                 deliveryValueAtCheckout: tariff.deliveryValue,
                 urgentValueAtCheckout: tariff.urgentValue
               },
-              value: totalValue
+              value: totalValue,
+              statusHistory: [
+                {
+                  issuerId: userId,
+                  setAt: new Date(),
+                  status: 'new'
+                }
+              ]
             }
           ],
           { session }
@@ -211,7 +218,7 @@ class OrderService {
       }
 
       return apiError(
-        ERROR_CODES.ORDER.INTERNAL_ERROR,
+        ERROR_CODES.ORDER.CREATE_INTERNAL_ERROR,
         'Не удалось создать заказ'
       )
     } finally {
@@ -332,7 +339,7 @@ class OrderService {
       }
 
       return apiError(
-        ERROR_CODES.ORDER.INTERNAL_ERROR,
+        ERROR_CODES.ORDER.CANCEL_INTERNAL_ERROR,
         'Не удалось отменить заявку'
       )
     } finally {
@@ -416,7 +423,7 @@ class OrderService {
       }
 
       return apiError(
-        ERROR_CODES.ORDER.INTERNAL_ERROR,
+        ERROR_CODES.ORDER.FINISH_INTERNAL_ERROR,
         'Не удалось завершить заявку'
       )
     } finally {

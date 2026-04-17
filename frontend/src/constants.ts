@@ -16,3 +16,8 @@ export const PAGES = {
 export const API = {
   URL: 'http://localhost:5000/api'
 }
+
+export const QUERY_KEYS = {
+  USER: ['user'],
+  ORDERS: ['orders']
+}

@@ -1,10 +1,13 @@
 import type { OrderDocument } from '../models/Order.js'
+import type { ProductDocument } from '../models/Product.js'
 import type { UserDocument } from '../models/User.js'
+import ProductDto from './productDto.js'
 import UserDto from './userDto.js'
 
 class OrderDto {
   private getBaseFields = (model: OrderDocument) => {
     const baseFields = {
+      number: model.number,
       id: model._id.toString(),
       userId: model.userId.toString(),
       address: model.address,
@@ -53,7 +56,8 @@ class OrderDto {
 
     const populatedModel = await model.populate([
       { path: 'managerId' },
-      { path: 'statusHistory.managerId' }
+      { path: 'statusHistory.issuerId' },
+      { path: 'products.productId' }
     ])
 
     const managerData =
@@ -66,9 +70,19 @@ class OrderDto {
         const statusManagerData = s.issuerId as unknown as UserDocument | null
 
         return {
-          manager: statusManagerData ? new UserDto(statusManagerData) : null,
+          issuer: statusManagerData ? new UserDto(statusManagerData) : null,
           setAt: s.setAt.getTime(),
           status: s.status
+        }
+      }),
+      products: populatedModel.products.map((p) => {
+        const productData = p.productId as unknown as ProductDocument
+
+        return {
+          ...new ProductDto(productData),
+          value: undefined,
+          valueAtCheckout: p.valueAtCheckout,
+          amount: p.amount
         }
       })
     }

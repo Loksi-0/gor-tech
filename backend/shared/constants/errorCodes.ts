@@ -114,6 +114,18 @@ const ERROR_CODES = {
       code: 'ORDER_RETURNING_PRODUCT_DOES_NOT_EXIST',
       status: 409
     },
+    CREATE_INTERNAL_ERROR: {
+      code: 'ORDER_CREATE_INTERNAL_ERROR',
+      status: 500
+    },
+    CANCEL_INTERNAL_ERROR: {
+      code: 'ORDER_CANCEL_INTERNAL_ERROR',
+      status: 500
+    },
+    FINISH_INTERNAL_ERROR: {
+      code: 'ORDER_FINISH_INTERNAL_ERROR',
+      status: 500
+    },
     INTERNAL_ERROR: {
       code: 'ORDER_INTERNAL_ERROR',
       status: 500

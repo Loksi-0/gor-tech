@@ -4,7 +4,6 @@ import styles from './BurgerMenu.module.scss'
 
 import ContactPhone from '@/components/ContactPhone'
 import Button from '@/components/Button'
-import AccountButton from '@/components/AccountButton'
 import { useRef, useState, type PropsWithChildren } from 'react'
 import cx from 'clsx'
 import Menu from '@/icons/Menu'

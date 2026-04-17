@@ -1,15 +1,31 @@
 import { getAccessToken, removeAccessToken } from '@/api/accessToken'
 import { refreshToken } from '@/api/refreshToken'
 import { API } from '@/constants'
+import {
+  defineApiMessage,
+  defineAxiosMessage
+} from '@/shared/functions/defineMessage'
 import isClient from '@/shared/functions/isClient'
-import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
-import { toast } from 'sonner'
+import type { ApiError } from '@/types/apiError'
+import axios, { AxiosError } from 'axios'
 
 const api = axios.create({
   baseURL: API.URL,
   timeout: 15000,
   withCredentials: true
 })
+
+const createError = (error: AxiosError) => {
+  const data = error.response?.data as ApiError | undefined
+
+  if (error.isAxiosError && error.code && !data?.code) {
+    error.message = defineAxiosMessage(error.code)
+  } else if (data?.code) {
+    error.message = defineApiMessage(data.code)
+  }
+
+  return error
+}
 
 api.interceptors.request.use((config) => {
   const token = getAccessToken()
@@ -22,24 +38,19 @@ api.interceptors.request.use((config) => {
 })
 
 api.interceptors.response.use(
-  (config) => config,
+  (response) => response.data,
   async (error: AxiosError) => {
-    const originalRequest = error.config as
-      | (InternalAxiosRequestConfig & {
-          _isRetry: boolean
-        })
-      | undefined
+    const originalRequest = error.config
 
     if (!originalRequest) {
       throw error
     }
 
     if (originalRequest.url && originalRequest.url.includes('/refresh')) {
-      throw error
+      throw createError(error)
     }
 
     if (error.response?.status === 401 && isClient) {
-      console.log('401')
       try {
         const newAccessToken = await refreshToken()
 
@@ -48,15 +59,11 @@ api.interceptors.response.use(
         return await api.request(originalRequest)
       } catch {
         removeAccessToken()
-        throw error
+        throw createError(error)
       }
     }
 
-    if (isClient) {
-      toast.error('Непредвиденная ошибка')
-    }
-
-    throw error
+    throw createError(error)
   }
 )
 

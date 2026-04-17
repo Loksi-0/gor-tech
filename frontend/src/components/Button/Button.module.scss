@@ -59,6 +59,17 @@
   }
 }
 
+.red {
+  background-color: var(--color-red);
+  color: var(--color-dark);
+}
+
 .none {
   padding: 0;
+  border-radius: rem(100);
+
+  @include hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.04);
+  }
 }

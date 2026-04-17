@@ -19,7 +19,7 @@ const Code = () => {
     apiError,
     formRef,
     isCodeInvalid,
-    isLoading
+    isRegistrationLoading
   } = useCustomContext(RegistrationContext)
 
   const codeRef = useRef(null)
@@ -38,9 +38,7 @@ const Code = () => {
         </div>
         <form
           ref={formRef}
-          onSubmit={(e) => {
-            void submitCode(e)
-          }}
+          onSubmit={submitCode}
           className={styles.code__form}
           noValidate
         >
@@ -62,7 +60,7 @@ const Code = () => {
           <Button
             color='none'
             type='submit'
-            loading={isLoading}
+            loading={isRegistrationLoading}
           >
             Продолжить{' '}
             <div className={styles.code__arrowButton}>

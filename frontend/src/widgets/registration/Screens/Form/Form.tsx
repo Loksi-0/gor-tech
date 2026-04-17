@@ -31,6 +31,7 @@ const Form = () => {
     confirmedPassword,
     setConfirmedPassword,
     errors,
+    apiError,
     isLoading
   } = useCustomContext(RegistrationContext)
 
@@ -171,6 +172,7 @@ const Form = () => {
           >
             Зарегистрироваться
           </Button>
+          {apiError && <p className={styles.form__error}>{apiError}</p>}
         </form>
         <Link
           href={PAGES.LOGIN}

@@ -9,7 +9,7 @@ import { useRef, type MouseEventHandler, type PropsWithChildren } from 'react'
 import useAnimate from '@/shared/hooks/useAnimate'
 
 type ButtonProps = PropsWithChildren<{
-  color: 'filled' | 'outlined' | 'roundedLight' | 'none'
+  color: 'filled' | 'outlined' | 'roundedLight' | 'red' | 'none'
   type?: 'button' | 'submit' | 'reset'
   onClick?: MouseEventHandler<HTMLButtonElement>
   disabled?: boolean
@@ -39,7 +39,11 @@ const Button = (props: ButtonProps) => {
   const { onAction } = useAnimate(buttonRef)
   const onClickAction = navigate
     ? () => {
-        navigate === 'back' ? router.back() : router.push(navigate)
+        if (navigate === 'back') {
+          router.back()
+        } else {
+          router.push(navigate)
+        }
       }
     : onClick
 

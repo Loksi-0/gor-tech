@@ -7,8 +7,8 @@ import {
 
 const Spec = new Schema(
   {
-    name: String,
-    value: String
+    name: { type: String, required: true },
+    value: { type: String, required: true }
   },
   { _id: false }
 )

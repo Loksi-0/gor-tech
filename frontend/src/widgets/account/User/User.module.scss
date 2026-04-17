@@ -6,6 +6,11 @@
   justify-content: space-between;
   align-items: start;
 
+  @include mobile-s {
+    flex-direction: column;
+    row-gap: rem(20);
+  }
+
   &__title {
     display: flex;
     flex-direction: column;
