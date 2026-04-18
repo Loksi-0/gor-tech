@@ -3,7 +3,7 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import getEnv from './getEnv.js'
 
 export const setRefreshTokenCookie = (c: Context, token: string) => {
-  setCookie(c, 'refresh', token, {
+  setCookie(c, 'refreshToken', token, {
     httpOnly: true,
     secure: getEnv('NODE_ENV') === 'production',
     sameSite: 'Strict',
@@ -12,9 +12,9 @@ export const setRefreshTokenCookie = (c: Context, token: string) => {
 }
 
 export const getRefreshTokenCookie = (c: Context) => {
-  return getCookie(c, 'refresh')
+  return getCookie(c, 'refreshToken')
 }
 
 export const deleteRefreshTokenCookie = (c: Context) => {
-  deleteCookie(c, 'refresh')
+  deleteCookie(c, 'refreshToken')
 }

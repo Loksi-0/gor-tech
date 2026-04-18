@@ -11,6 +11,10 @@ import { AuthSchema } from '../validation/index.js'
 import parseHeaders from '../lib/parseHeaders.js'
 import validateCookies from '../middlewares/cookie.middleware.js'
 import rateLimit from '../helpers/rateLimit.js'
+import {
+  deleteAccessTokenCookie,
+  setAccessTokenCookie
+} from '../helpers/accessTokenCookie.js'
 
 const auth = createApp()
 
@@ -25,6 +29,7 @@ auth.post(
 
     const response = await AuthService.registration(data, device)
 
+    setAccessTokenCookie(c, response.accessToken)
     setRefreshTokenCookie(c, response.refreshToken)
 
     return c.json(response)
@@ -42,6 +47,7 @@ auth.post(
 
     const response = await AuthService.login(data, device)
 
+    setAccessTokenCookie(c, response.accessToken)
     setRefreshTokenCookie(c, response.refreshToken)
 
     return c.json(response)
@@ -63,6 +69,7 @@ auth.post('/refresh', parseHeaders, validateCookies, async (c) => {
 
   const response = await AuthService.refresh(refreshToken, device)
 
+  setAccessTokenCookie(c, response.accessToken)
   setRefreshTokenCookie(c, response.refreshToken)
 
   return c.json(response)
@@ -72,6 +79,8 @@ auth.post('/logout-all', protectMiddleware, validatePayload, async (c) => {
   const { userId } = c.get('jwtPayload')
 
   await AuthService.logoutAll(userId)
+
+  deleteAccessTokenCookie(c)
   deleteRefreshTokenCookie(c)
 
   return c.text('')
@@ -81,6 +90,8 @@ auth.post('/logout-one', protectMiddleware, validateCookies, async (c) => {
   const refreshToken = c.get('refreshToken')
 
   await AuthService.logoutOne(refreshToken)
+
+  deleteAccessTokenCookie(c)
   deleteRefreshTokenCookie(c)
 
   return c.text('')
@@ -96,6 +107,7 @@ auth.post(
 
     const response = await AuthService.codeLogin(body, device)
 
+    setAccessTokenCookie(c, response.accessToken)
     setRefreshTokenCookie(c, response.refreshToken)
 
     return c.json(response)

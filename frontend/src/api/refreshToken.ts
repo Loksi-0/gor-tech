@@ -1,4 +1,3 @@
-import { setAccessToken } from '@/api/accessToken'
 import fingerprintOptions from '@/api/fingerprintOptions'
 import generateFingerprint from '@/api/generateFingerprint'
 import isClient from '@/shared/functions/isClient'
@@ -19,7 +18,6 @@ export const refreshToken = async () => {
       fingerprintOptions(fingerprint.thumbmark)
     )
     const accessToken = tokens.accessToken
-    setAccessToken(accessToken)
 
     return accessToken
   }
