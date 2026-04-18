@@ -4,6 +4,14 @@ import fileSchema from '../lib/zod-types/fileSchema.js'
 import { jsonParse } from '../lib/zod-types/jsonParse.js'
 import validateImageName from '../lib/zod-types/validateImageName.js'
 
+export const QuerySchema = z.object({
+  category: z
+    .string()
+    .regex(/[a-z0-9\-\_]+$/)
+    .optional()
+})
+export type Query = z.infer<typeof QuerySchema>
+
 const CreateJSONSchema = z.object({
   name: z.string('Название товара не указано'),
   category: objectIdSchema,

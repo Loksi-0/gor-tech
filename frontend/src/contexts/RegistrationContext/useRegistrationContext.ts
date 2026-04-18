@@ -4,10 +4,10 @@ import useAnimate from '@/shared/hooks/useAnimate'
 import useApiError from '@/shared/hooks/useApiError'
 import { AuthSchema } from '@/validation'
 import { codeSchema } from '@/validation/zod-types/codeSchema'
-import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type SubmitEvent } from 'react'
 import z from 'zod'
 import { useRegistration } from '@/api/query/auth/useRegistration'
+import { orderStore } from '@/stores/order.store'
 
 const useRegistrationContext = () => {
   const [screen, setScreen] = useState<'FORM' | 'CODE'>('FORM')
@@ -38,7 +38,6 @@ const useRegistrationContext = () => {
     setApiError(null)
   }, [email, password, type, inn, name, phone, confirmedPassword])
 
-  const router = useRouter()
   const formRef = useRef<HTMLFormElement | null>(null)
   const { onAction } = useAnimate(formRef, { onlyHeight: true })
   const { mutate: registration, isPending: isRegistrationLoading } =
@@ -119,7 +118,9 @@ const useRegistrationContext = () => {
       {
         onSuccess: () => {
           setApiError(null)
-          router.push(PAGES.ACCOUNT)
+          const hasOrders = orderStore.products.length >= 1
+          const target = hasOrders ? PAGES.ORDER : PAGES.ACCOUNT
+          window.location.href = target
         },
         onError: catchApiError
       }

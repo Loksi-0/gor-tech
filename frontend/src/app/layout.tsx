@@ -28,7 +28,10 @@ const RootLayout = ({
   children: React.ReactNode
 }>) => {
   return (
-    <html lang='ru'>
+    <html
+      lang='ru'
+      data-scroll-behavior='smooth'
+    >
       <body className={cx(montserrat.variable, inter.variable)}>
         <Providers>
           <App>{children}</App>

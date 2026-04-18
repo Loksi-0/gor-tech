@@ -1,12 +1,13 @@
 import extendApi from '@/shared/functions/extendApi'
 import type validation from '@/types/apiData'
 import type { apiResponse } from '@/types/apiData'
+import api from '../axios.config'
 
 const products = extendApi('/products')
 type ProductResponse = apiResponse['Product']
 
-export const getAll = () => {
-  return products.get<ProductResponse['getAll']>('')
+export const getAll = (query?: string) => {
+  return api.get<ProductResponse['getAll']>(`/products${query || ''}`)
 }
 
 export const getOne = (id: string) => {

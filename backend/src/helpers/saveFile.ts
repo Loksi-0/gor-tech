@@ -1,12 +1,12 @@
 import path from 'path'
-import { slugify } from 'transliteration'
 import { rm, writeFile } from 'fs/promises'
+import { slugy } from './slugy.js'
 
 export const saveFile = async (file: File, name: string, folder: string) => {
   const bytes = await file.arrayBuffer()
   const buffer = Buffer.from(bytes)
 
-  const slugName = slugify(name, { lowercase: true, separator: '-' })
+  const slugName = slugy(name)
   const uniqueName = `${String(Date.now())}_${slugName}`
   const filePath = path.join(process.cwd(), 'uploads', folder, uniqueName)
   const fileLink = `/uploads/${folder}/${uniqueName}`

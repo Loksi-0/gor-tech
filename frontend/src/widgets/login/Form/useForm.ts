@@ -1,11 +1,11 @@
-import { PAGES } from '@/constants'
 import useAnimate from '@/shared/hooks/useAnimate'
 import useApiError from '@/shared/hooks/useApiError'
 import { AuthSchema } from '@/validation'
-import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type SubmitEvent } from 'react'
 import z from 'zod'
 import { useLogin } from '@/api/query/auth/useLogin'
+import { orderStore } from '@/stores/order.store'
+import { PAGES } from '@/constants'
 
 const useForm = () => {
   const [errors, setErrors] = useState<{
@@ -38,7 +38,6 @@ const useForm = () => {
       setApiError('Непредвиденная ошибка. Попробуйте позже')
     }
   })
-  const router = useRouter()
 
   const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -57,7 +56,9 @@ const useForm = () => {
     setErrors(null)
     login(result.data, {
       onSuccess: () => {
-        router.push(PAGES.ACCOUNT)
+        const hasOrders = orderStore.products.length >= 1
+        const target = hasOrders ? PAGES.ORDER : PAGES.ACCOUNT
+        window.location.href = target
       },
       onError: catchApiError
     })

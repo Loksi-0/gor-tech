@@ -4,10 +4,10 @@ import useAnimate from '@/shared/hooks/useAnimate'
 import useApiError from '@/shared/hooks/useApiError'
 import { codeSchema } from '@/validation/zod-types/codeSchema'
 import { emailSchema } from '@/validation/zod-types/emailSchema'
-import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type SubmitEvent } from 'react'
 import z from 'zod'
 import { useCodeLogin } from '@/api/query/auth/useCodeLogin'
+import { orderStore } from '@/stores/order.store'
 
 const useCodeLoginContext = () => {
   const [screen, setScreen] = useState<'FORM' | 'CODE'>('FORM')
@@ -26,7 +26,6 @@ const useCodeLoginContext = () => {
     setApiError(null)
   }, [email])
 
-  const router = useRouter()
   const formRef = useRef<HTMLFormElement | null>(null)
   const { onAction } = useAnimate(formRef, { onlyHeight: true })
   const { mutate: codeLogin, isPending: isCodeLoading } = useCodeLogin()
@@ -94,7 +93,9 @@ const useCodeLoginContext = () => {
       {
         onSuccess: () => {
           setApiError(null)
-          router.push(PAGES.ACCOUNT)
+          const hasOrders = orderStore.products.length >= 1
+          const target = hasOrders ? PAGES.ORDER : PAGES.ACCOUNT
+          window.location.href = target
         },
         onError: catchApiError
       }

@@ -7,8 +7,19 @@ import ProductDto from '../dtos/productDto.js'
 import { deleteFile, saveFile } from '../helpers/saveFile.js'
 
 class ProductService {
-  getAll = async () => {
-    const products = await Product.find()
+  getAll = async (query: ProductSchema.Query) => {
+    const filter: Record<string, string> = {}
+
+    if (query.category) {
+      const category = await Category.findOne({ slug: query.category })
+
+      if (!category) {
+        return apiError(ERROR_CODES.CATEGORY.NOT_FOUND, 'Категория не найдена')
+      }
+      filter.category = category._id.toString()
+    }
+
+    const products = await Product.find(filter)
 
     const productsDto = products.map((p) => new ProductDto(p))
 

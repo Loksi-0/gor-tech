@@ -1,0 +1,23 @@
+@use '@/app/styles/helpers' as *;
+
+.filters {
+  display: flex;
+  flex-direction: row;
+  gap: rem(10);
+  flex-wrap: wrap;
+  padding-bottom: fluid(40, 20);
+  margin-bottom: fluid(40, 20);
+  border-bottom: var(--border);
+
+  &__button {
+    padding: rem(5) rem(15);
+    border-radius: rem(50);
+    border: var(--border);
+    user-select: none;
+
+    &.active {
+      border: rem(1) solid var(--color-accent);
+      background-color: var(--color-accent);
+    }
+  }
+}

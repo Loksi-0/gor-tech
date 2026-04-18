@@ -18,6 +18,8 @@ export const API = {
 }
 
 export const QUERY_KEYS = {
-  USER: ['user'],
-  ORDERS: ['orders']
+  USER: 'user',
+  ORDERS: 'orders',
+  CATEGORIES: 'categories',
+  PRODUCTS: 'products'
 }

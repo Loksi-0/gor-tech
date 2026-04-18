@@ -4,6 +4,7 @@ import apiError from '../helpers/apiError.js'
 import ERROR_CODES from '../../shared/constants/errorCodes.js'
 import CategoryDto from '../dtos/categoryDto.js'
 import { saveFile, deleteFile } from '../helpers/saveFile.js'
+import { slugy } from '../helpers/slugy.js'
 
 class CategoryService {
   getAll = async () => {
@@ -40,8 +41,9 @@ class CategoryService {
     }
 
     const imageLink = await saveFile(image, imageName, 'categories')
+    const slug = slugy(name)
 
-    const category = await Category.create({ name, image: imageLink })
+    const category = await Category.create({ name, image: imageLink, slug })
     const categoryDto = new CategoryDto(category)
 
     return categoryDto

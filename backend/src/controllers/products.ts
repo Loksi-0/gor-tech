@@ -8,8 +8,10 @@ import idParamSchema from '../lib/zod-types/idParamSchema.js'
 
 const products = createApp()
 
-products.get('/', async (c) => {
-  const products = await ProductService.getAll()
+products.get('/', validate('query', ProductSchema.QuerySchema), async (c) => {
+  const query = c.req.valid('query')
+
+  const products = await ProductService.getAll(query)
 
   return c.json(products)
 })

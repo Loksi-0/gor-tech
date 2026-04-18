@@ -10,7 +10,7 @@ export const useOrders = () => {
     queryKey: [QUERY_KEYS.ORDERS],
     queryFn: OrdersService.getAllByUser,
     enabled: authStore.isAuth,
-    retry: false,
+    retry: true,
     staleTime: 1000 * 60 * 10
   })
 

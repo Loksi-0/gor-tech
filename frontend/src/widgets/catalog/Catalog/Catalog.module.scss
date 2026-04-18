@@ -1,0 +1,28 @@
+@use '@/app/styles/helpers' as *;
+
+.catalog {
+  --cols: 4;
+
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 10;
+
+  @include tablet {
+    --cols: 3;
+  }
+
+  @include mobile {
+    --cols: 2;
+  }
+
+  @include mobile-s {
+    --cols: 1;
+  }
+
+  &.centered {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+}

@@ -1,0 +1,26 @@
+@use '@/app/styles/helpers' as *;
+
+.button {
+  display: flex;
+  flex-direction: row;
+  column-gap: fluid(40, 30);
+  align-items: center;
+  justify-content: center;
+  padding: rem(15) rem(25);
+
+  &__button {
+    @include square(30);
+  }
+
+  &__counter {
+    font-weight: 500;
+  }
+}
+
+.filled {
+  background-color: var(--color-accent);
+}
+
+.outlined {
+  border: var(--border);
+}

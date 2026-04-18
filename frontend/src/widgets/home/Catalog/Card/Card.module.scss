@@ -16,6 +16,12 @@
     flex-grow: 0;
   }
 
+  &__image {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    object-fit: cover;
+  }
+
   &__body {
     display: flex;
     flex-direction: column;

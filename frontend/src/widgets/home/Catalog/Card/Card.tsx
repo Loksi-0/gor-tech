@@ -10,6 +10,7 @@ const Card = ({ content }: { content: Category }) => {
     <div className={styles.card}>
       <div className={styles.card__inner}>
         <Image
+          className={styles.card__image}
           src={content.image}
           width={250}
           height={150}
@@ -20,7 +21,7 @@ const Card = ({ content }: { content: Category }) => {
           <h3>{content.name}</h3>
           <Button
             color='filled'
-            navigate={PAGES.CATALOG}
+            navigate={`${PAGES.CATALOG}?category=${content.slug}`}
             small
           >
             Посмотреть каталог
