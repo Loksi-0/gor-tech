@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 'use client'
 
-import type { Dispatch, RefObject, SetStateAction } from 'react'
+import { type Dispatch, type RefObject, type SetStateAction } from 'react'
 
 type Options = {
   onlyWidth?: boolean

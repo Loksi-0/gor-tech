@@ -24,7 +24,7 @@
       border: none;
     }
 
-    &.invalid {
+    &.error {
       border-color: var(--color-red);
       background-color: var(--color-red-10);
     }

@@ -5,6 +5,7 @@
   flex-direction: column;
   row-gap: fluid(40, 30);
   align-items: center;
+  transition-duration: var(--transition-duration);
 
   &__codeLogin {
     display: flex;

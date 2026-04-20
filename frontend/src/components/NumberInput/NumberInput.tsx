@@ -1,22 +1,17 @@
-import {
-  useEffect,
-  useId,
-  useRef,
-  type Dispatch,
-  type SetStateAction
-} from 'react'
+import { useEffect, useId, useRef } from 'react'
 import styles from './NumberInput.module.scss'
 import cx from 'clsx'
-import { toast } from 'sonner'
+import { Controller, useFormContext } from 'react-hook-form'
 
 type NumberInputProps = {
   placeholder: string
   label: string
   measure: string
-  value: number
-  setValue: Dispatch<SetStateAction<number>>
+  name: string
   error?: string
   required?: boolean
+  max?: number
+  min?: number
 }
 
 const NumberInput = (props: NumberInputProps) => {
@@ -24,15 +19,18 @@ const NumberInput = (props: NumberInputProps) => {
     placeholder,
     label,
     measure,
-    value,
-    setValue,
     error,
-    required = false
+    name,
+    required = false,
+    max,
+    min,
+    ...rest
   } = props
   const id = useId()
 
   const inputRef = useRef<HTMLDivElement | null>(null)
   const initialHeight = useRef<number | null>(null)
+  const { control } = useFormContext()
 
   useEffect(() => {
     if (!inputRef.current) {
@@ -69,23 +67,37 @@ const NumberInput = (props: NumberInputProps) => {
         {label}
       </label>
       <div className={styles.numberInput__body}>
-        <input
-          className={cx(styles.numberInput__input, [
-            { [styles.invalid]: error }
-          ])}
-          id={id}
-          placeholder={placeholder}
-          value={value === 0 ? '' : value}
-          inputMode='numeric'
-          onChange={(e) => {
-            const regexp = /^\d*$/
-            if (!regexp.test(e.target.value)) {
-              toast.error('Можно вводить только цифры')
-              return
-            }
-            setValue(Number(e.target.value))
-          }}
-          required={required}
+        <Controller
+          name={name}
+          control={control}
+          render={({ field: { onChange, value, ref: controllerRef } }) => (
+            <input
+              {...rest}
+              id={id}
+              ref={controllerRef}
+              value={value || ''}
+              className={cx(styles.numberInput__input, {
+                [styles.invalid]: error
+              })}
+              placeholder={placeholder}
+              inputMode='numeric'
+              type='number'
+              onChange={(e) => {
+                const val = e.target.value
+
+                if (!/^-?\d*$/.test(val)) {
+                  return
+                }
+
+                const intVal = Number(val)
+                if ((max && intVal > max) || (min && intVal < min)) {
+                  return
+                }
+
+                onChange(intVal)
+              }}
+            />
+          )}
         />
         <p>{measure}</p>
       </div>

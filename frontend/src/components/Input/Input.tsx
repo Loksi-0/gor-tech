@@ -1,20 +1,13 @@
-import {
-  useEffect,
-  useId,
-  useRef,
-  type Dispatch,
-  type SetStateAction
-} from 'react'
+'use client'
+
+import { forwardRef, useEffect, useId, useRef, type ChangeEvent } from 'react'
 import styles from './Input.module.scss'
 import cx from 'clsx'
 
 type InputProps = {
   placeholder: string
   label: string
-  value: string
-  setValue: Dispatch<SetStateAction<string>>
   error?: string
-  required?: boolean
   inputMode?:
     | 'email'
     | 'none'
@@ -24,19 +17,22 @@ type InputProps = {
     | 'tel'
     | 'search'
     | 'url'
-  trim?: boolean
+  preventSpaces?: boolean
+  required?: boolean
+  // eslint-disable-next-line no-unused-vars
+  onChange?: (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => void
 }
 
-const Input = (props: InputProps) => {
+const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
   const {
     placeholder,
     label,
-    value,
-    setValue,
     error,
     inputMode = 'text',
+    preventSpaces = false,
+    onChange,
     required = false,
-    trim = false
+    ...rest
   } = props
   const id = useId()
   const inputRef = useRef<HTMLDivElement | null>(null)
@@ -75,23 +71,23 @@ const Input = (props: InputProps) => {
         {label}
       </label>
       <input
+        {...rest}
         className={cx(styles.input__input, [{ [styles.invalid]: error }])}
         id={id}
-        value={value}
         placeholder={placeholder}
+        ref={ref}
         inputMode={inputMode}
         onChange={(e) => {
-          if (trim) {
-            setValue(e.target.value.trim())
-          } else {
-            setValue(e.target.value)
+          if (preventSpaces) {
+            e.target.value = e.target.value.replace(/\s/g, '')
           }
+
+          onChange?.(e)
         }}
-        required={required}
       />
       {error && <p className={styles.input__error}>{error}</p>}
     </div>
   )
-}
+})
 
 export default Input

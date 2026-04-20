@@ -1,19 +1,13 @@
-import {
-  useEffect,
-  useId,
-  useRef,
-  type Dispatch,
-  type SetStateAction
-} from 'react'
+import { useEffect, useId, useRef } from 'react'
 import styles from './MaskInput.module.scss'
 import cx from 'clsx'
 import { IMaskInput } from 'react-imask'
+import { Controller, useFormContext } from 'react-hook-form'
 
 type MaskInputProps = {
+  name: string
   placeholder: string
   label: string
-  value: string
-  setValue: Dispatch<SetStateAction<string>>
   mask: string
   error?: string
   required?: boolean
@@ -26,25 +20,22 @@ type MaskInputProps = {
     | 'tel'
     | 'search'
     | 'url'
-  trim?: boolean
 }
 
 const MaskInput = (props: MaskInputProps) => {
   const {
+    name,
     placeholder,
     label,
-    value,
-    setValue,
     error,
     mask,
     inputMode = 'text',
-    required = false,
-    trim = false
+    required = false
   } = props
   const id = useId()
   const inputRef = useRef<HTMLDivElement | null>(null)
   const initialHeight = useRef<number | null>(null)
-  const maskRef = useRef(null)
+  const { control } = useFormContext()
 
   useEffect(() => {
     if (!inputRef.current) {
@@ -80,22 +71,25 @@ const MaskInput = (props: MaskInputProps) => {
       >
         {label}
       </label>
-      <IMaskInput
-        mask={mask}
-        className={cx(styles.maskInput__input, [{ [styles.invalid]: error }])}
-        id={id}
-        value={value}
-        ref={maskRef}
-        placeholder={placeholder}
-        inputMode={inputMode}
-        onAccept={(value) => {
-          if (trim) {
-            setValue(value.trim())
-          } else {
-            setValue(value)
-          }
-        }}
-        required={required}
+      <Controller
+        name={name}
+        control={control}
+        render={({ field: { onChange, value, ref: controllerRef } }) => (
+          <IMaskInput
+            ref={controllerRef}
+            mask={mask}
+            className={cx(styles.maskInput__input, [
+              { [styles.invalid]: error }
+            ])}
+            id={id}
+            value={value}
+            placeholder={placeholder}
+            inputMode={inputMode}
+            onAccept={(val) => {
+              onChange(val)
+            }}
+          />
+        )}
       />
       {error && <p className={styles.maskInput__error}>{error}</p>}
     </div>

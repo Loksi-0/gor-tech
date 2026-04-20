@@ -1,10 +1,12 @@
-import { useId, type Dispatch, type SetStateAction } from 'react'
+'use client'
+
+import { useId } from 'react'
 import styles from './RadioInput.module.scss'
 import cx from 'clsx'
+import { Controller, useFormContext } from 'react-hook-form'
 
 type RadioInputProps = {
-  setValue: Dispatch<SetStateAction<string>>
-  value: string
+  name: string
   options: {
     title: string
     value: string
@@ -12,40 +14,50 @@ type RadioInputProps = {
 }
 
 const RadioInput = (props: RadioInputProps) => {
-  const { options, value, setValue } = props
+  const { name, options, ...rest } = props
+
+  const { control } = useFormContext()
 
   return (
-    <div className={styles.radio}>
-      {options.map((e, index) => {
-        const id = useId()
+    <Controller
+      name={name}
+      control={control}
+      render={({ field: { onChange, value, ref: controllerRef } }) => (
+        <div className={styles.radio}>
+          {options.map((e, index) => {
+            const id = useId()
 
-        return (
-          <div
-            className={styles.radio__button}
-            key={index}
-          >
-            <input
-              className={styles.radio__input}
-              type='radio'
-              id={id}
-              value={e.value}
-              checked={value === e.value}
-              onChange={(e) => {
-                setValue(e.target.value)
-              }}
-            />
-            <label
-              className={cx(styles.radio__label, 'h4', [
-                { [styles.active]: value === e.value }
-              ])}
-              htmlFor={id}
-            >
-              {e.title}
-            </label>
-          </div>
-        )
-      })}
-    </div>
+            return (
+              <div
+                className={styles.radio__button}
+                key={index}
+              >
+                <input
+                  {...rest}
+                  className={styles.radio__input}
+                  type='radio'
+                  checked={value === e.value}
+                  id={id}
+                  value={e.value}
+                  ref={controllerRef}
+                  onChange={() => {
+                    onChange(e.value)
+                  }}
+                />
+                <label
+                  className={cx(styles.radio__label, 'h4', [
+                    { [styles.active]: value === e.value }
+                  ])}
+                  htmlFor={id}
+                >
+                  {e.title}
+                </label>
+              </div>
+            )
+          })}
+        </div>
+      )}
+    />
   )
 }
 

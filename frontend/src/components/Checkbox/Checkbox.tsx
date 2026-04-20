@@ -1,28 +1,25 @@
-import { useId, type Dispatch, type SetStateAction } from 'react'
+import { forwardRef, useId } from 'react'
 import styles from './Checkbox.module.scss'
 import cx from 'clsx'
 
 type CheckboxProps = {
   label: string
-  setValue: Dispatch<SetStateAction<boolean>>
-  invalid: boolean
+  error?: string
   required?: boolean
 }
 
-const Checkbox = (props: CheckboxProps) => {
-  const { label, setValue, invalid, required = false } = props
+const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>((props, ref) => {
+  const { label, error, required = false, ...rest } = props
   const id = useId()
 
   return (
     <div className={styles.checkbox}>
       <input
-        className={cx(styles.checkbox__input, [{ [styles.invalid]: invalid }])}
+        {...rest}
+        className={cx(styles.checkbox__input, [{ [styles.error]: error }])}
         id={id}
-        onChange={() => {
-          setValue((prev) => !prev)
-        }}
         type='checkbox'
-        required={required}
+        ref={ref}
       ></input>
       <label
         className={cx(styles.checkbox__label, [
@@ -34,6 +31,6 @@ const Checkbox = (props: CheckboxProps) => {
       </label>
     </div>
   )
-}
+})
 
 export default Checkbox

@@ -6,20 +6,35 @@ import PasswordInput from '@/components/PasswordInput'
 import Button from '@/components/Button'
 import Link from 'next/link'
 import { PAGES } from '@/constants'
-import useForm from './useForm'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { AuthSchema } from '@/validation'
+import { useLogin } from '@/api/query/auth/useLogin'
+import { orderStore } from '@/stores/order.store'
+import { useRef } from 'react'
 
 const Form = () => {
   const {
-    onSubmit,
-    formRef,
-    email,
-    setEmail,
-    password,
-    setPassword,
-    errors,
-    apiError,
-    isLoading
-  } = useForm()
+    register,
+    handleSubmit,
+    formState: { errors },
+    clearErrors
+  } = useForm({
+    resolver: zodResolver(AuthSchema.LoginSchema)
+  })
+
+  const formRef = useRef<HTMLFormElement | null>(null)
+  const { error, mutate: login, isPending } = useLogin()
+
+  const onSubmit = (data: AuthSchema.Login) => {
+    login(data, {
+      onSuccess: () => {
+        const hasOrders = orderStore.products.length >= 1
+        const target = hasOrders ? PAGES.ORDER : PAGES.ACCOUNT
+        window.location.href = target
+      }
+    })
+  }
 
   return (
     <section className={styles.form}>
@@ -27,10 +42,9 @@ const Form = () => {
       <form
         className={styles.form__form}
         onSubmit={(e) => {
-          void onSubmit(e)
+          void handleSubmit(onSubmit)(e)
         }}
         ref={formRef}
-        noValidate
       >
         <div className={styles.form__codeLogin}>
           <Button
@@ -46,28 +60,33 @@ const Form = () => {
           <Input
             placeholder='yourcompany@mail.com'
             label='Email'
-            value={email}
-            setValue={setEmail}
-            error={errors?.email?.[0]}
+            error={errors.email?.message}
+            inputMode='email'
+            preventSpaces
             required
-            trim
+            {...register('email')}
+            onChange={() => {
+              clearErrors('email')
+            }}
           />
           <PasswordInput
             placeholder='Пароль'
             label='Пароль'
-            value={password}
-            setValue={setPassword}
-            error={errors?.password?.[0]}
+            error={errors.password?.message}
+            {...register('password')}
+            onChange={() => {
+              clearErrors('password')
+            }}
           />
         </div>
         <Button
           type='submit'
           color='filled'
-          loading={isLoading}
+          loading={isPending}
         >
           Войти
         </Button>
-        {apiError && <p className={styles.form__error}>{apiError}</p>}
+        {error && <p className={styles.form__error}>{error.message}</p>}
       </form>
       <Link
         href={PAGES.REGISTRATION}
