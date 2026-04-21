@@ -30,6 +30,13 @@
     transition-duration: var(--transition-duration);
   }
 
+  &__body {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(10);
+    align-items: center;
+  }
+
   &__input {
     max-width: rem(300);
     background-color: var(--color-white);

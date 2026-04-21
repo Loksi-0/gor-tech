@@ -1,18 +1,12 @@
 'use client'
 
-import {
-  forwardRef,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type ChangeEvent
-} from 'react'
+import { forwardRef, useId, useState, type ChangeEvent } from 'react'
 import styles from './PasswordInput.module.scss'
 import Button from '@/components/Button'
 import EyeOpen from '@/icons/EyeOpen'
 import EyeClosed from '@/icons/EyeClosed'
 import cx from 'clsx'
+import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
 
 type PasswordInputProps = {
   placeholder: string
@@ -35,34 +29,11 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     } = props
 
     const id = useId()
+    const inputRef = useAutoAnimate<HTMLDivElement>(error)
     const [isShown, setIsShown] = useState(false)
     const toggleShow = () => {
       setIsShown((prev) => !prev)
     }
-
-    const inputRef = useRef<HTMLDivElement | null>(null)
-    const initialHeight = useRef<number | null>(null)
-
-    useEffect(() => {
-      if (!inputRef.current) {
-        return
-      }
-
-      const height = inputRef.current.clientHeight
-      inputRef.current.style.height = `${String(height)}px`
-      initialHeight.current = height
-    }, [])
-
-    useEffect(() => {
-      if (!inputRef.current || !initialHeight.current) {
-        return
-      }
-
-      const element = inputRef.current
-
-      const newHeight = error ? element.scrollHeight : initialHeight.current
-      element.style.height = `${String(newHeight)}px`
-    }, [error])
 
     return (
       <div
@@ -94,7 +65,7 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
           />
           <Button
             className={styles.passwordInput__button}
-            color='none'
+            color='icon'
             onClick={toggleShow}
           >
             {isShown ? <EyeOpen /> : <EyeClosed />}

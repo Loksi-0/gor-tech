@@ -9,7 +9,7 @@ import { useRef, type MouseEventHandler, type PropsWithChildren } from 'react'
 import useAnimate from '@/shared/hooks/useAnimate'
 
 type ButtonProps = PropsWithChildren<{
-  color: 'filled' | 'outlined' | 'roundedLight' | 'red' | 'none'
+  color: 'filled' | 'outlined' | 'roundedLight' | 'red' | 'icon' | 'none'
   type?: 'button' | 'submit' | 'reset'
   onClick?: MouseEventHandler<HTMLButtonElement>
   disabled?: boolean

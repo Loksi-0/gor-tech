@@ -20,7 +20,7 @@ const Testimonials = catchError(async () => {
         <header className={styles.testimonials__header}>
           <h2 className={styles.testimonials__title}>Отзывы</h2>
           <Button
-            color='none'
+            color='icon'
             className={styles.testimonials__button}
           >
             <Plus />

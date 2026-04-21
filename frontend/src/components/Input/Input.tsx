@@ -1,22 +1,16 @@
 'use client'
 
-import { forwardRef, useEffect, useId, useRef, type ChangeEvent } from 'react'
+import { forwardRef, useId, type ChangeEvent } from 'react'
 import styles from './Input.module.scss'
 import cx from 'clsx'
+import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
+import type { InputMode } from '@/types/globals'
 
 type InputProps = {
   placeholder: string
   label: string
   error?: string
-  inputMode?:
-    | 'email'
-    | 'none'
-    | 'text'
-    | 'decimal'
-    | 'numeric'
-    | 'tel'
-    | 'search'
-    | 'url'
+  inputMode?: InputMode
   preventSpaces?: boolean
   required?: boolean
   // eslint-disable-next-line no-unused-vars
@@ -35,29 +29,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
     ...rest
   } = props
   const id = useId()
-  const inputRef = useRef<HTMLDivElement | null>(null)
-  const initialHeight = useRef<number | null>(null)
-
-  useEffect(() => {
-    if (!inputRef.current) {
-      return
-    }
-
-    const height = inputRef.current.clientHeight
-    inputRef.current.style.height = `${String(height)}px`
-    initialHeight.current = height
-  }, [])
-
-  useEffect(() => {
-    if (!inputRef.current || !initialHeight.current) {
-      return
-    }
-
-    const element = inputRef.current
-
-    const newHeight = error ? element.scrollHeight : initialHeight.current
-    element.style.height = `${String(newHeight)}px`
-  }, [error])
+  const inputRef = useAutoAnimate<HTMLDivElement>(error)
 
   return (
     <div

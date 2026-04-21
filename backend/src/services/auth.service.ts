@@ -177,7 +177,7 @@ class AuthService {
       {
         password: hashPassword
       },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     )
 
     if (!user) {

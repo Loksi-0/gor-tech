@@ -1,19 +1,17 @@
 'use client'
 
-import useCustomContext from '@/shared/hooks/useCustomContext'
 import Form from './Form/Form'
 import Code from './Code/Code'
-import { CodeLoginContext } from '@/contexts/CodeLoginContext/CodeLoginContext'
+import { observer } from 'mobx-react-lite'
+import { codeLoginStore } from '@/stores/codeLogin.store'
 
-const Screens = () => {
-  const { screen } = useCustomContext(CodeLoginContext)
-
+const Screens = observer(() => {
   return (
     <>
-      {screen === 'FORM' && <Form />}
-      {screen === 'CODE' && <Code />}
+      {codeLoginStore.screen === 'FORM' && <Form />}
+      {codeLoginStore.screen === 'CODE' && <Code />}
     </>
   )
-}
+})
 
 export default Screens

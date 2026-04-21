@@ -46,11 +46,21 @@ export const LoginSchema = z.object({
 })
 export type Login = z.infer<typeof LoginSchema>
 
+export const CodeFormSchema = z.object({
+  code: codeSchema
+})
+export type CodeForm = z.infer<typeof CodeFormSchema>
+
 export const CodeLoginSchema = z.object({
   email: emailSchema,
   code: codeSchema
 })
 export type CodeLogin = z.infer<typeof CodeLoginSchema>
+
+export const CodeLoginFormSchema = z.object({
+  email: emailSchema
+})
+export type CodeLoginForm = z.infer<typeof CodeLoginFormSchema>
 
 export const ResetPasswordSchema = z.object({
   password: stringSchema('Введите пароль').min(6, 'Длина пароля от 6 символов')

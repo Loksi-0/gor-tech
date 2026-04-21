@@ -1,8 +1,10 @@
-import { useEffect, useId, useRef } from 'react'
+import { useId } from 'react'
 import styles from './MaskInput.module.scss'
 import cx from 'clsx'
 import { IMaskInput } from 'react-imask'
 import { Controller, useFormContext } from 'react-hook-form'
+import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
+import type { InputMode } from '@/types/globals'
 
 type MaskInputProps = {
   name: string
@@ -11,15 +13,8 @@ type MaskInputProps = {
   mask: string
   error?: string
   required?: boolean
-  inputMode?:
-    | 'email'
-    | 'none'
-    | 'text'
-    | 'decimal'
-    | 'numeric'
-    | 'tel'
-    | 'search'
-    | 'url'
+  inputMode?: InputMode
+  onChange?: () => void
 }
 
 const MaskInput = (props: MaskInputProps) => {
@@ -30,33 +25,13 @@ const MaskInput = (props: MaskInputProps) => {
     error,
     mask,
     inputMode = 'text',
-    required = false
+    required = false,
+    onChange: propsOnChange
   } = props
+
   const id = useId()
-  const inputRef = useRef<HTMLDivElement | null>(null)
-  const initialHeight = useRef<number | null>(null)
+  const inputRef = useAutoAnimate<HTMLDivElement>(error)
   const { control } = useFormContext()
-
-  useEffect(() => {
-    if (!inputRef.current) {
-      return
-    }
-
-    const height = inputRef.current.clientHeight
-    inputRef.current.style.height = `${String(height)}px`
-    initialHeight.current = height
-  }, [])
-
-  useEffect(() => {
-    if (!inputRef.current || !initialHeight.current) {
-      return
-    }
-
-    const element = inputRef.current
-
-    const newHeight = error ? element.scrollHeight : initialHeight.current
-    element.style.height = `${String(newHeight)}px`
-  }, [error])
 
   return (
     <div
@@ -87,6 +62,7 @@ const MaskInput = (props: MaskInputProps) => {
             inputMode={inputMode}
             onAccept={(val) => {
               onChange(val)
+              propsOnChange?.()
             }}
           />
         )}

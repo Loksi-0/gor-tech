@@ -1,19 +1,17 @@
 'use client'
 
-import { RegistrationContext } from '@/contexts/RegistrationContext/RegistrationContext'
-import useCustomContext from '@/shared/hooks/useCustomContext'
 import Form from './Form/Form'
 import Code from './Code/Code'
+import { registrationStore } from '@/stores/registration.store'
+import { observer } from 'mobx-react-lite'
 
-const Screens = () => {
-  const { screen } = useCustomContext(RegistrationContext)
-
+const Screens = observer(() => {
   return (
     <>
-      {screen === 'FORM' && <Form />}
-      {screen === 'CODE' && <Code />}
+      {registrationStore.screen === 'FORM' && <Form />}
+      {registrationStore.screen === 'CODE' && <Code />}
     </>
   )
-}
+})
 
 export default Screens

@@ -11,7 +11,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { AuthSchema } from '@/validation'
 import { useLogin } from '@/api/query/auth/useLogin'
 import { orderStore } from '@/stores/order.store'
-import { useRef } from 'react'
 
 const Form = () => {
   const {
@@ -23,7 +22,6 @@ const Form = () => {
     resolver: zodResolver(AuthSchema.LoginSchema)
   })
 
-  const formRef = useRef<HTMLFormElement | null>(null)
   const { error, mutate: login, isPending } = useLogin()
 
   const onSubmit = (data: AuthSchema.Login) => {
@@ -44,7 +42,6 @@ const Form = () => {
         onSubmit={(e) => {
           void handleSubmit(onSubmit)(e)
         }}
-        ref={formRef}
       >
         <div className={styles.form__codeLogin}>
           <Button

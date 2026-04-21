@@ -129,7 +129,7 @@ class OrderService {
             {
               $inc: { amount: -item.amount }
             },
-            { session, new: true }
+            { session, returnDocument: 'after' }
           ).lean()
 
           if (!product) {
@@ -245,7 +245,7 @@ class OrderService {
         $set: { status: nextStatus, managerId },
         $push: { statusHistory: statusObject }
       },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     )
 
     if (!order) {
@@ -299,7 +299,7 @@ class OrderService {
             $set: { status: nextStatus },
             $push: { statusHistory: statusObject }
           },
-          { session, new: true, runValidators: true }
+          { session, returnDocument: 'after', runValidators: true }
         )
 
         if (!order) {
@@ -317,7 +317,7 @@ class OrderService {
                 amount: item.amount
               }
             },
-            { session, new: true, runValidators: true }
+            { session, returnDocument: 'after', runValidators: true }
           ).lean()
 
           if (!product) {
@@ -383,7 +383,7 @@ class OrderService {
             $set: { status: nextStatus, workEndedAt: new Date() },
             $push: { statusHistory: statusObject }
           },
-          { session, new: true, runValidators: true }
+          { session, returnDocument: 'after', runValidators: true }
         )
 
         if (!order) {
@@ -401,7 +401,7 @@ class OrderService {
                 amount: item.amount
               }
             },
-            { session, new: true, runValidators: true }
+            { session, returnDocument: 'after', runValidators: true }
           ).lean()
 
           if (!product) {
@@ -493,7 +493,7 @@ class OrderService {
         $set: updates,
         $push: { statusHistory: statusObject }
       },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     )
 
     if (!order) {

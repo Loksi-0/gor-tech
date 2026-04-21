@@ -4,14 +4,20 @@ import cx from 'clsx'
 import Button from '@/components/Button'
 import ArrowLeft from '@/icons/ArrowLeft'
 
-const CenteredPageLayout = ({ children }: PropsWithChildren) => {
+type CenteredPageLayoutProps = PropsWithChildren<{
+  onBackButton: () => void
+}>
+
+const CenteredPageLayout = (props: CenteredPageLayoutProps) => {
+  const { children, onBackButton } = props
+
   return (
     <main className={cx(styles.main, 'container-small')}>
       <div className={styles.main__inner}>
         <Button
           className={styles.main__button}
           color='none'
-          navigate='back'
+          onClick={onBackButton}
         >
           <div className={styles.main__buttonArrow}>
             <ArrowLeft />

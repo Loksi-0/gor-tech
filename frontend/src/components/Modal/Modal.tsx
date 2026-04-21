@@ -48,7 +48,7 @@ const Modal = observer((props: ModalProps) => {
             </div>
             <Button
               className={styles.modal__headerButton}
-              color='none'
+              color='icon'
               onClick={closeModal}
             >
               <Cross />

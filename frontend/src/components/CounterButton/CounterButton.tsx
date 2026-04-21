@@ -18,7 +18,7 @@ const CounterButton = (props: CounterButtonProps) => {
     <div className={cx(styles.button, styles[color])}>
       <Button
         className={styles.button__button}
-        color='none'
+        color='icon'
         onClick={onDecrease}
       >
         <Minus />
@@ -26,7 +26,7 @@ const CounterButton = (props: CounterButtonProps) => {
       <p className={styles.button__counter}>{count}</p>
       <Button
         className={styles.button__button}
-        color='none'
+        color='icon'
         onClick={onIncrease}
       >
         <Plus />

@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef } from 'react'
+import { useId } from 'react'
 import styles from './NumberInput.module.scss'
 import cx from 'clsx'
 import { Controller, useFormContext } from 'react-hook-form'
+import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
 
 type NumberInputProps = {
   placeholder: string
@@ -27,31 +28,8 @@ const NumberInput = (props: NumberInputProps) => {
     ...rest
   } = props
   const id = useId()
-
-  const inputRef = useRef<HTMLDivElement | null>(null)
-  const initialHeight = useRef<number | null>(null)
+  const inputRef = useAutoAnimate<HTMLDivElement>(error)
   const { control } = useFormContext()
-
-  useEffect(() => {
-    if (!inputRef.current) {
-      return
-    }
-
-    const height = inputRef.current.clientHeight
-    inputRef.current.style.height = `${String(height)}px`
-    initialHeight.current = height
-  }, [])
-
-  useEffect(() => {
-    if (!inputRef.current || !initialHeight.current) {
-      return
-    }
-
-    const element = inputRef.current
-
-    const newHeight = error ? element.scrollHeight : initialHeight.current
-    element.style.height = `${String(newHeight)}px`
-  }, [error])
 
   return (
     <div

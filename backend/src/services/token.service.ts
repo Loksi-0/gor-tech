@@ -28,7 +28,7 @@ class TokenService {
         refreshToken,
         ...device
       },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     ).lean()
 
     return token

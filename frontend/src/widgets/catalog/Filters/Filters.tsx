@@ -30,7 +30,7 @@ const Filters = async ({ searchParams }: { searchParams: Promise<Params> }) => {
           className={cx(styles.filters__button, 'subtitle', [
             { [styles.active]: currentCategory === c.slug }
           ])}
-          color='none'
+          color='icon'
           navigate={`?category=${c.slug}`}
         >
           {c.name.toLowerCase()}

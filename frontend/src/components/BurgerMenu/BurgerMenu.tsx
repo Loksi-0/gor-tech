@@ -22,7 +22,7 @@ const BurgerMenu = ({ children }: PropsWithChildren) => {
   return (
     <>
       <Button
-        color='none'
+        color='icon'
         className={styles.button}
         onClick={toggleOpen}
       >
@@ -40,7 +40,7 @@ const BurgerMenu = ({ children }: PropsWithChildren) => {
       >
         <header className={styles.menu__header}>
           <Button
-            color='none'
+            color='icon'
             className={styles.button}
             onClick={toggleOpen}
           >

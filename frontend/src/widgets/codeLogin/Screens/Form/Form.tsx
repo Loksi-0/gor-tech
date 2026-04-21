@@ -3,16 +3,54 @@
 import styles from './Form.module.scss'
 import Input from '@/components/Input'
 import Button from '@/components/Button'
-import useCustomContext from '@/shared/hooks/useCustomContext'
-import { CodeLoginContext } from '@/contexts/CodeLoginContext/CodeLoginContext'
 import CenteredPageLayout from '@/layouts/CenteredPageLayout'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { AuthSchema } from '@/validation'
+import { useCodeMail } from '@/api/query/mail/useCodeMail'
+import { codeLoginStore } from '@/stores/codeLogin.store'
+import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 
 const Form = () => {
-  const { onSubmit, formRef, email, setEmail, errors, isLoading } =
-    useCustomContext(CodeLoginContext)
+  const {
+    formState: { errors },
+    register,
+    handleSubmit,
+    reset
+  } = useForm({
+    resolver: zodResolver(AuthSchema.CodeLoginFormSchema)
+  })
+
+  const { error, mutate: sendCode, isPending: isLoading } = useCodeMail()
+  const router = useRouter()
+
+  useEffect(() => {
+    const loginData = codeLoginStore.getTempData()
+
+    if (loginData) {
+      reset(loginData)
+    }
+  }, [])
+
+  const onSubmit = (data: AuthSchema.CodeLoginForm) => {
+    codeLoginStore.setTempData(data)
+    sendCode(
+      { email: data.email },
+      {
+        onSuccess: () => {
+          codeLoginStore.setScreen('CODE')
+        }
+      }
+    )
+  }
 
   return (
-    <CenteredPageLayout>
+    <CenteredPageLayout
+      onBackButton={() => {
+        router.back()
+      }}
+    >
       <section className={styles.form}>
         <div className={styles.form__title}>
           <h2>Вход по коду</h2>
@@ -21,20 +59,18 @@ const Form = () => {
         <form
           className={styles.form__form}
           onSubmit={(e) => {
-            void onSubmit(e)
+            void handleSubmit(onSubmit)(e)
           }}
-          ref={formRef}
           noValidate
         >
           <div className={styles.form__body}>
             <Input
               placeholder='yourcompany@mail.com'
               label='Email'
-              value={email}
-              setValue={setEmail}
-              error={errors?.email?.[0]}
+              error={errors.email?.message}
               required
-              trim
+              preventSpaces
+              {...register('email')}
             />
           </div>
           <Button
@@ -44,6 +80,7 @@ const Form = () => {
           >
             Продолжить
           </Button>
+          {error && <p className={styles.form__error}>{error.message}</p>}
         </form>
       </section>
     </CenteredPageLayout>

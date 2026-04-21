@@ -13,14 +13,14 @@ const Navigation = () => {
     <div className={styles.navigation}>
       <Button
         className={styles.navigation__button}
-        color='none'
+        color='icon'
         onClick={() => swiper.slidePrev()}
       >
         <ArrowLeft />
       </Button>
       <Button
         className={styles.navigation__button}
-        color='none'
+        color='icon'
         onClick={() => swiper.slideNext()}
       >
         <ArrowRight />
