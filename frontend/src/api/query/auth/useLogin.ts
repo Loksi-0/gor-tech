@@ -7,6 +7,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import generateFingerprint from '../../generateFingerprint'
 import authStore from '@/stores/auth.store'
 import { QUERY_KEYS } from '@/constants'
+import { setAccessToken } from '@/api/accessToken'
 
 export const useLogin = () => {
   const queryClient = useQueryClient()
@@ -16,8 +17,9 @@ export const useLogin = () => {
       const fingerprint = await generateFingerprint()
       return AuthService.login(data, fingerprint.thumbmark)
     },
-    onSuccess: async () => {
+    onSuccess: async (data) => {
       authStore.setAuth(true)
+      setAccessToken(data.accessToken)
       await queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.USER] })
     }
   })

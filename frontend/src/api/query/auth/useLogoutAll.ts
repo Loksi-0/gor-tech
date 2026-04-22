@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { AuthService } from '../../services'
 import authStore from '@/stores/auth.store'
+import { removeAccessToken } from '@/api/accessToken'
 
 export const useLogoutAll = () => {
   const queryClient = useQueryClient()
@@ -9,6 +10,7 @@ export const useLogoutAll = () => {
     mutationFn: AuthService.logoutAll,
     onSuccess: () => {
       authStore.setAuth(false)
+      removeAccessToken()
       queryClient.clear()
     }
   })

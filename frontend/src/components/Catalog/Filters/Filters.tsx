@@ -1,44 +1,17 @@
 import { CategoriesService } from '@/api/services'
 import styles from './Filters.module.scss'
-import Button from '@/components/Button'
-import cx from 'clsx'
 import catchError from '@/shared/functions/catchError'
-
-type Params = {
-  category?: string
-}
+import ClientFilters from './ClientFilters'
+import { Suspense } from 'react'
 
 const Filters = catchError(
-  async ({ searchParams }: { searchParams: Promise<Params> }) => {
+  async () => {
     const categories = await CategoriesService.getAll()
-    const params = await searchParams
-
-    const currentCategory = params.category || ''
 
     return (
-      <div className={styles.filters}>
-        <Button
-          className={cx(styles.filters__button, 'subtitle', [
-            { [styles.active]: currentCategory === '' }
-          ])}
-          color='none'
-          navigate='?'
-        >
-          все категории
-        </Button>
-        {categories.map((c, index) => (
-          <Button
-            key={index}
-            className={cx(styles.filters__button, 'subtitle', [
-              { [styles.active]: currentCategory === c.slug }
-            ])}
-            color='icon'
-            navigate={`?category=${c.slug}`}
-          >
-            {c.name.toLowerCase()}
-          </Button>
-        ))}
-      </div>
+      <Suspense fallback={<div className={styles.filters}>Загрузка...</div>}>
+        <ClientFilters categories={categories} />
+      </Suspense>
     )
   },
   () => <div className={styles.filters}>не удалось загрузить фильтры</div>

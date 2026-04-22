@@ -2,6 +2,7 @@ import fingerprintOptions from '@/api/fingerprintOptions'
 import generateFingerprint from '@/api/generateFingerprint'
 import isClient from '@/shared/functions/isClient'
 import api from './axios.config'
+import { setAccessToken } from './accessToken'
 
 type RefreshResponse = {
   accessToken: string
@@ -18,6 +19,7 @@ export const refreshToken = async () => {
       fingerprintOptions(fingerprint.thumbmark)
     )
     const accessToken = tokens.accessToken
+    setAccessToken(accessToken)
 
     return accessToken
   }
