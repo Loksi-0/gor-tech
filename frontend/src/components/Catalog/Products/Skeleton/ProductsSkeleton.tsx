@@ -1,6 +1,6 @@
 import Skeleton from '@/components/Skeleton'
 
-const CatalogSkeleton = () => {
+const ProductsSkeleton = () => {
   return (
     <>
       <Skeleton
@@ -35,4 +35,4 @@ const CatalogSkeleton = () => {
   )
 }
 
-export default CatalogSkeleton
+export default ProductsSkeleton

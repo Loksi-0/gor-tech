@@ -1,11 +1,11 @@
 import Button from '@/components/Button'
-import styles from './Card.module.scss'
+import styles from './CategoryCard.module.scss'
 
 import type { Category } from '@/types/entities'
 import Image from 'next/image'
 import { PAGES } from '@/constants'
 
-const Card = ({ content }: { content: Category }) => {
+const CategoryCard = ({ content }: { content: Category }) => {
   return (
     <div className={styles.card}>
       <div className={styles.card__inner}>
@@ -32,4 +32,4 @@ const Card = ({ content }: { content: Category }) => {
   )
 }
 
-export default Card
+export default CategoryCard

@@ -1,5 +1,4 @@
 import { makeAutoObservable } from 'mobx'
-import { inertStore } from './inert.store'
 import { closeModal, openModal } from '@/shared/functions/manageModal'
 
 type Options = { title: string; buttonText: string; subtitle?: string }

@@ -25,7 +25,9 @@ const ProductCard = observer(({ product }: { product: Product }) => {
       <Modal
         isOpen={isModalOpen}
         title='Подробная информация'
-        onClose={() => closeModal(setIsModalOpen)}
+        onClose={() => {
+          closeModal(setIsModalOpen)
+        }}
       >
         <ProductModal
           onOrderButtonClick={onOrderButtonClick}
@@ -63,7 +65,9 @@ const ProductCard = observer(({ product }: { product: Product }) => {
         <div className={styles.card__buttons}>
           <Button
             color='outlined'
-            onClick={() => openModal(setIsModalOpen)}
+            onClick={() => {
+              openModal(setIsModalOpen)
+            }}
             small
           >
             Подробнее
@@ -71,8 +75,12 @@ const ProductCard = observer(({ product }: { product: Product }) => {
           {productFromStore ? (
             <CounterButton
               color='filled'
-              onIncrease={() => orderStore.increase(productFromStore.id)}
-              onDecrease={() => orderStore.decrease(productFromStore.id)}
+              onIncrease={() => {
+                orderStore.increase(productFromStore.id)
+              }}
+              onDecrease={() => {
+                orderStore.decrease(productFromStore.id)
+              }}
               count={productFromStore.amount}
             />
           ) : (

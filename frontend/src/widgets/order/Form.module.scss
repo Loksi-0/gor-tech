@@ -1,0 +1,13 @@
+@use '@/app/styles/helpers' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(40, 30);
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(40, 30);
+  }
+}

@@ -20,7 +20,6 @@ const generateFingerprint = async () => {
   const fingerprint = await t.get()
 
   if (fingerprint.error) {
-    console.log(fingerprint.error)
     const error = fingerprint.error.reduce(
       (acc, element) => element.message,
       ''

@@ -1,11 +1,11 @@
 import { CategoriesService } from '@/api/services'
-import styles from './Catalog.module.scss'
+import styles from './CategoryCatalog.module.scss'
 import cx from 'clsx'
-import Card from './Card/Card'
+import CategoryCard from '@/components/CategoryCard'
 import catchError from '@/shared/functions/catchError'
 import CatalogError from './Error/CatalogError'
 
-const Catalog = catchError(async () => {
+const CategoryCatalog = catchError(async () => {
   const categories = await CategoriesService.getAll()
 
   return (
@@ -14,7 +14,7 @@ const Catalog = catchError(async () => {
         <h2>Каталог</h2>
         <div className={styles.catalog__body}>
           {categories.map((c, index) => (
-            <Card
+            <CategoryCard
               key={index}
               content={c}
             />
@@ -25,4 +25,4 @@ const Catalog = catchError(async () => {
   )
 }, CatalogError)
 
-export default Catalog
+export default CategoryCatalog

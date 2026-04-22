@@ -5,7 +5,7 @@ import { formatPrice } from '@/shared/functions/formatPrice'
 import Button from '@/components/Button'
 import cx from 'clsx'
 import { orderStore } from '@/stores/order.store'
-import CounterButton from '@/components/CounterButton/CounterButton'
+import CounterButton from '@/components/CounterButton'
 
 type ProductModalProps = {
   product: Product
@@ -52,8 +52,12 @@ const ProductModal = (props: ProductModalProps) => {
           {productFromStore ? (
             <CounterButton
               color='filled'
-              onIncrease={() => orderStore.increase(productFromStore.id)}
-              onDecrease={() => orderStore.decrease(productFromStore.id)}
+              onIncrease={() => {
+                orderStore.increase(productFromStore.id)
+              }}
+              onDecrease={() => {
+                orderStore.decrease(productFromStore.id)
+              }}
               count={productFromStore.amount}
             />
           ) : (

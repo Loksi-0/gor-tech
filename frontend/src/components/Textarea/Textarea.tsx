@@ -15,7 +15,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     const { label, placeholder, error, required = false, ...rest } = props
 
     const id = useId()
-    const inputRef = useAutoAnimate<HTMLDivElement>(error)
+    const inputRef = useAutoAnimate([error])
 
     return (
       <div

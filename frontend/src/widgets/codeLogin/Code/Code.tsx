@@ -6,54 +6,53 @@ import { IMaskInput } from 'react-imask'
 import cx from 'clsx'
 import Button from '@/components/Button'
 import ArrowRight from '@/icons/ArrowRight'
-import { useRegistration } from '@/api/query/auth/useRegistration'
+import { codeLoginStore } from '@/stores/codeLogin.store'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { AuthSchema } from '@/validation'
-import { registrationStore } from '@/stores/registration.store'
-import { orderStore } from '@/stores/order.store'
-import { PAGES } from '@/constants'
+import { useCodeLogin } from '@/api/query/auth/useCodeLogin'
 import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
 import { useCodeMail } from '@/api/query/mail/useCodeMail'
+import { orderStore } from '@/stores/order.store'
+import { PAGES } from '@/constants'
 
 const Code = () => {
   const {
     error,
-    mutate: registration,
+    mutate: codeLogin,
     isPending: isLoading,
     isIdle
-  } = useRegistration()
-  const { mutate: sendCode, isPending: isCodeSending } = useCodeMail()
-
+  } = useCodeLogin()
   const {
-    handleSubmit,
     control,
     formState: { errors },
+    handleSubmit,
     clearErrors
   } = useForm({
     resolver: zodResolver(AuthSchema.CodeFormSchema)
   })
-  const formRef = useAutoAnimate<HTMLFormElement>(error?.message)
+  const { mutate: sendCode, isPending: isCodeSending } = useCodeMail()
+  const formRef = useAutoAnimate<HTMLFormElement>([error?.message])
 
-  const registrationData = registrationStore.getTempData()
-  if (!registrationData && isIdle) {
-    registrationStore.setScreen('FORM')
+  const loginData = codeLoginStore.getTempData()
+  if (!loginData && isIdle) {
+    codeLoginStore.setScreen('FORM')
     return null
   }
 
   const onSubmit = (data: AuthSchema.CodeForm) => {
-    if (!registrationData) {
+    if (!loginData) {
       return
     }
 
-    registration(
+    codeLogin(
       {
-        ...registrationData,
+        ...loginData,
         code: data.code
       },
       {
         onSuccess: () => {
-          registrationStore.clearTempData()
+          codeLoginStore.clearTempData()
           const hasOrders = orderStore.products.length >= 1
           const target = hasOrders ? PAGES.ORDER : PAGES.ACCOUNT
           window.location.href = target
@@ -65,7 +64,7 @@ const Code = () => {
   return (
     <CenteredPageLayout
       onBackButton={() => {
-        registrationStore.setScreen('FORM')
+        codeLoginStore.setScreen('FORM')
       }}
     >
       <section className={styles.code}>
@@ -73,10 +72,8 @@ const Code = () => {
           <h1 className='h2'>Введите код из почты</h1>
           <p>
             Мы отправили код на{' '}
-            <span className={styles.code__email}>
-              {registrationData?.email}
-            </span>
-            . Пожалуйста, введите код из почты, чтобы подтвердить, что почта
+            <span className={styles.code__email}>{loginData?.email}</span>.
+            Пожалуйста, введите код из почты, чтобы подтвердить, что почта
             принадлежит именно вам
           </p>
         </div>
@@ -85,8 +82,8 @@ const Code = () => {
             void handleSubmit(onSubmit)(e)
           }}
           className={styles.code__form}
-          ref={formRef}
           noValidate
+          ref={formRef}
         >
           <div className={styles.code__body}>
             <Controller
@@ -114,11 +111,11 @@ const Code = () => {
               color='none'
               loading={isCodeSending}
               onClick={() => {
-                if (!registrationData) {
+                if (!loginData) {
                   return
                 }
 
-                sendCode({ email: registrationData.email })
+                sendCode({ email: loginData.email })
               }}
             >
               Отправить код еще раз

@@ -28,7 +28,7 @@ const NumberInput = (props: NumberInputProps) => {
     ...rest
   } = props
   const id = useId()
-  const inputRef = useAutoAnimate<HTMLDivElement>(error)
+  const inputRef = useAutoAnimate([error])
   const { control } = useFormContext()
 
   return (

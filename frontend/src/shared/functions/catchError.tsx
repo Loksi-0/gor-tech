@@ -1,12 +1,14 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { JSX } from 'react'
 
 const catchError = (
-  Component: () => Promise<JSX.Element>,
+  // eslint-disable-next-line no-unused-vars
+  Component: (...props: any) => Promise<JSX.Element>,
   ErrorComponent: () => JSX.Element
 ) => {
-  return async () => {
+  return async (props: any) => {
     try {
-      return await Component()
+      return await Component(props)
     } catch {
       return <ErrorComponent />
     }
