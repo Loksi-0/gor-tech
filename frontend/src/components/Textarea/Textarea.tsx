@@ -1,4 +1,4 @@
-import { forwardRef, useId } from 'react'
+import { forwardRef, useId, type ChangeEvent } from 'react'
 import styles from './Textarea.module.scss'
 import cx from 'clsx'
 import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
@@ -8,11 +8,20 @@ type TextareaProps = {
   placeholder: string
   error?: string
   required?: boolean
+  // eslint-disable-next-line no-unused-vars
+  onChange?: (e: ChangeEvent<HTMLTextAreaElement, HTMLTextAreaElement>) => void
 }
 
 const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   (props, ref) => {
-    const { label, placeholder, error, required = false, ...rest } = props
+    const {
+      label,
+      placeholder,
+      error,
+      required = false,
+      onChange,
+      ...rest
+    } = props
 
     const id = useId()
     const inputRef = useAutoAnimate([error])
@@ -38,6 +47,9 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             { [styles.invalid]: error }
           ])}
           placeholder={placeholder}
+          onChange={(e) => {
+            onChange?.(e)
+          }}
         />
         {error && <p className={styles.textarea__error}>{error}</p>}
       </div>

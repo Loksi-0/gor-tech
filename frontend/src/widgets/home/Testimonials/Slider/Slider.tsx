@@ -7,29 +7,25 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
 import Navigation from './Navigation/Navigation'
 import Pagination from './Pagination/Pagination'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import useMedia from '@/shared/hooks/useMedia'
 
 const Slider = ({ testimonials }: { testimonials: TestimonialType[] }) => {
+  const { isMounted, isTabletAbove, isMobileAbove, isMobileSmallAbove } =
+    useMedia()
   const [index, setIndex] = useState(0)
-  const [slidesPerView, setSlidesPerView] = useState(3)
 
-  useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth > 1024) {
-        setSlidesPerView(3)
-      } else if (window.innerWidth < 1024 && window.innerWidth > 767) {
-        setSlidesPerView(2)
-      } else if (window.innerWidth < 767) {
-        setSlidesPerView(1)
-      }
-    }
+  const sortedTestimonials = testimonials.sort((a, b) => a.createdAt > b.createdAt ? -1 : 1)
 
-    window.addEventListener('resize', onResize)
-
-    return () => {
-      window.removeEventListener('resize', onResize)
-    }
-  })
+  const slidesPerView = isMounted
+    ? isTabletAbove
+      ? 3
+      : isMobileAbove
+        ? 2
+        : isMobileSmallAbove
+          ? 2
+          : 1
+    : 1
 
   return (
     <Swiper
@@ -40,7 +36,7 @@ const Slider = ({ testimonials }: { testimonials: TestimonialType[] }) => {
       }}
     >
       <div>
-        {testimonials.map((t, index) => {
+        {sortedTestimonials.map((t, index) => {
           return (
             <SwiperSlide key={index}>
               <Testimonial content={t} />
@@ -51,7 +47,7 @@ const Slider = ({ testimonials }: { testimonials: TestimonialType[] }) => {
       <div className={styles.bottom}>
         <Pagination
           index={index}
-          length={testimonials.length}
+          length={sortedTestimonials.length}
           slidesPerView={slidesPerView}
         />
         <div className={styles.bottom__navigation}>

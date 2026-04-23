@@ -5,6 +5,7 @@
   flex-direction: column;
   row-gap: rem(10);
   transition-duration: var(--transition-duration);
+  user-select: none;
 
   &__body {
     display: flex;
@@ -26,11 +27,15 @@
     }
   }
 
-  &__label.required {
-    &::after {
-      content: '*';
-      color: var(--color-red);
-      padding-left: rem(5);
+  &__label {
+    user-select: auto;
+
+    &.required {
+      &::after {
+        content: '*';
+        color: var(--color-red);
+        padding-left: rem(5);
+      }
     }
   }
 

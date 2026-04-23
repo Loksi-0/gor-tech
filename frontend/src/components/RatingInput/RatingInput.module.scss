@@ -1,0 +1,28 @@
+@use '@/app/styles/helpers' as *;
+
+.rating {
+  display: flex;
+  flex-direction: column;
+  row-gap: rem(15);
+  align-items: center;
+  transition-duration: var(--transition-duration);
+
+  &__body {
+    display: flex;
+    flex-direction: row;
+    column-gap: rem(10);
+    align-items: center;
+  }
+
+  &__button {
+    @include square(40);
+
+    &.active path {
+      fill: var(--color-accent);
+    }
+  }
+
+  &__error {
+    color: var(--color-red);
+  }
+}

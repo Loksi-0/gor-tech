@@ -11,6 +11,8 @@ import Button from '../Button'
 import OrderLabel from '../OrderLabel'
 import { modalStore } from '@/stores/modal.store'
 import Cross from '@/icons/Cross'
+import isClient from '@/shared/functions/isClient'
+import useIsMounted from '@/shared/hooks/useIsMounted'
 
 type ModalProps = PropsWithChildren<{
   isOpen: boolean
@@ -22,10 +24,11 @@ type ModalProps = PropsWithChildren<{
 const Modal = observer((props: ModalProps) => {
   const { isOpen, children, onClose, title, inOrder = false } = props
   const { isClosing, closeModal, overlayRef } = useModal(onClose)
+  const { isMounted } = useIsMounted()
 
-  const modalRoot = document.getElementById('modal-root')
+  const modalRoot = isClient ? document.getElementById('modal-root') : null
 
-  if (!modalRoot || !isOpen) {
+  if (!modalRoot || !isOpen || !isMounted) {
     return null
   }
 

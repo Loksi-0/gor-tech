@@ -17,11 +17,4 @@
     align-items: center;
     margin-bottom: fluid(40, 30);
   }
-
-  &__button {
-    @include square(fluid(40, 30));
-
-    position: absolute;
-    right: 0;
-  }
 }

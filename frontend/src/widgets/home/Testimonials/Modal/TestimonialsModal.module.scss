@@ -1,0 +1,30 @@
+@use '@/app/styles/helpers' as *;
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(40, 30);
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(20);
+    padding-inline: rem(5);
+  }
+
+  &__button {
+    align-self: start;
+  }
+
+  &__error {
+    color: var(--color-red);
+    align-self: center;
+  }
+
+  &__openButton {
+    @include square(fluid(40, 30));
+
+    position: absolute;
+    right: 0;
+  }
+}

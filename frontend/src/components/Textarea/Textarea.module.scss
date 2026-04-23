@@ -5,6 +5,7 @@
   flex-direction: column;
   row-gap: rem(10);
   transition-duration: var(--transition-duration);
+  user-select: none;
 
   &__textarea {
     width: 100%;
@@ -13,6 +14,7 @@
     border: var(--border);
     resize: none;
     background-color: var(--color-white);
+    padding: fluid(20, 15) fluid(30, 20);
 
     &.invalid {
       border-color: var(--color-red);
@@ -20,11 +22,15 @@
     }
   }
 
-  &__label.required {
-    &::after {
-      content: '*';
-      color: var(--color-red);
-      padding-left: rem(5);
+  &__label {
+    user-select: auto;
+
+    &.required {
+      &::after {
+        content: '*';
+        color: var(--color-red);
+        padding-left: rem(5);
+      }
     }
   }
 

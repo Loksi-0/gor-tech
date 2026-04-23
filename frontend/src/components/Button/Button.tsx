@@ -7,6 +7,7 @@ import cx from 'clsx'
 import { useRouter } from 'next/navigation'
 import { useRef, type MouseEventHandler, type PropsWithChildren } from 'react'
 import useAnimate from '@/shared/hooks/useAnimate'
+import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
 
 type ButtonProps = PropsWithChildren<{
   color: 'filled' | 'outlined' | 'roundedLight' | 'red' | 'icon' | 'none'
@@ -35,8 +36,7 @@ const Button = (props: ButtonProps) => {
   } = props
   const router = useRouter()
 
-  const buttonRef = useRef(null)
-  const { onAction } = useAnimate(buttonRef)
+  const buttonRef = useAutoAnimate<HTMLButtonElement>([props])
   const onClickAction = navigate
     ? () => {
         if (navigate === 'back') {
@@ -49,21 +49,14 @@ const Button = (props: ButtonProps) => {
 
   return (
     <button
-      ref={buttonRef}
+      ref={animate ? buttonRef : null}
       type={type}
       className={cx(styles.button, styles[color], className, {
         [styles.disabled]: disabled,
         [styles.small]: small
       })}
       disabled={disabled || loading}
-      onClick={
-        animate
-          ? () => {
-              onAction(onClickAction)
-            }
-          : onClickAction
-      }
-    >
+      onClick={onClickAction}>
       {loading ? <Preloader size={30} /> : children}
     </button>
   )
