@@ -1,24 +1,28 @@
 import extendApi from '@/shared/functions/extendApi'
-import type { Category } from '@/types/entities'
+import type { apiResponse } from '@/types/apiData'
 
 const categories = extendApi('/categories')
+type CategoriesResponse = apiResponse['Category']
 
 export const getAll = () => {
-  return categories.get<Category[]>('')
+  return categories.get<CategoriesResponse['getAll']>('')
 }
 
 export const getOne = (id: string) => {
-  return categories.get<Category>(`/${id}`)
+  return categories.get<CategoriesResponse['getOne']>(`/${id}`)
 }
 
 export const create = (name: string) => {
-  return categories.post<Category>('', { name })
+  return categories.post<CategoriesResponse['create']>('', { name })
 }
 
 export const update = (categoryId: string, newName: string) => {
-  return categories.put<Category>('', { categoryId, newName })
+  return categories.put<CategoriesResponse['update']>('', {
+    categoryId,
+    newName
+  })
 }
 
 export const remove = (id: string) => {
-  return categories.delete<Category>(`/${id}`)
+  return categories.delete<CategoriesResponse['delete']>(`/${id}`)
 }

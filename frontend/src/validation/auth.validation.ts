@@ -2,6 +2,7 @@ import * as z from 'zod'
 import { codeSchema } from './zod-types/codeSchema'
 import { emailSchema } from './zod-types/emailSchema'
 import { stringSchema } from './zod-types/stringSchema'
+import { phoneSchema } from './zod-types/phoneSchema'
 
 export const RegistrationSchema = z
   .object({
@@ -11,7 +12,7 @@ export const RegistrationSchema = z
     ),
     name: stringSchema('Введите имя'),
     email: emailSchema,
-    phone: stringSchema('Введите телефон').min(17, 'Неверный формат телефона'),
+    phone: phoneSchema,
     password: stringSchema('Введите пароль').min(
       6,
       'Длина пароля от 6 символов'

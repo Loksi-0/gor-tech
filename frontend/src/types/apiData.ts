@@ -8,6 +8,8 @@ import ProductService from '../../../backend/src/services/product.service'
 import TariffService from '../../../backend/src/services/tariff.service'
 import TestimonialService from '../../../backend/src/services/testimonial.service'
 import UserService from '../../../backend/src/services/user.service'
+import CallService from '../../../backend/src/services/call.service'
+import CategoryService from '../../../backend/src/services/category.service'
 
 type ServiceReturnTypes<T> = {
   [K in keyof T]: T[K] extends (...args: any[]) => any
@@ -22,6 +24,8 @@ export type apiResponse = {
   Tariff: ServiceReturnTypes<typeof TariffService>
   Testimonial: ServiceReturnTypes<typeof TestimonialService>
   User: ServiceReturnTypes<typeof UserService>
+  Call: ServiceReturnTypes<typeof CallService>
+  Category: ServiceReturnTypes<typeof CategoryService>
 }
 
 export default validation

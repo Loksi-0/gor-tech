@@ -7,6 +7,7 @@ import Button from '../Button'
 import AccountButton from '../AccountButton'
 import BurgerMenu from '../BurgerMenu'
 import { PAGES } from '@/constants'
+import CallModal from './CallModal/CallModal'
 
 const Header = () => {
   return (
@@ -15,12 +16,7 @@ const Header = () => {
         <Logo color='dark' />
         <div className={cx('hidden-mobile', styles.header__body)}>
           <ContactPhone />
-          <Button
-            color='outlined'
-            small
-          >
-            Заказать звонок
-          </Button>
+          <CallModal />
           <Button
             navigate={PAGES.ORDER}
             color='filled'

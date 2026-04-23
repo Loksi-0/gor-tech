@@ -4,6 +4,7 @@ import OrderDto from '../../../backend/src/dtos/orderDto'
 import ProductDto from '../../../backend/src/dtos/productDto'
 import TariffDto from '../../../backend/src/dtos/tariffDto'
 import TestimonialDto from '../../../backend/src/dtos/testimonialDto'
+import CallDto from '../../../backend/src/dtos/callDto'
 
 export type User = UserDto
 export type Category = CategoryDto
@@ -12,3 +13,4 @@ export type PopulatedOrder = Awaited<ReturnType<typeof OrderDto.populate>>
 export type Product = ProductDto
 export type Tariff = TariffDto
 export type Testimonial = TestimonialDto
+export type Call = CallDto

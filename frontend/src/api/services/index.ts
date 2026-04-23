@@ -6,6 +6,7 @@ import * as ProductsService from './products.service'
 import * as TariffsService from './tariffs.service'
 import * as TestimonialsService from './testimonials.service'
 import * as UsersService from './users.service'
+import * as CallsService from './calls.service'
 
 export {
   CategoriesService,
@@ -15,5 +16,6 @@ export {
   ProductsService,
   TariffsService,
   TestimonialsService,
-  UsersService
+  UsersService,
+  CallsService
 }

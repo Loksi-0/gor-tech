@@ -6,6 +6,7 @@ import * as ProductSchema from './products.validation'
 import * as TariffSchema from './tariffs.validation'
 import * as TestimonialSchema from './testimonials.validation'
 import * as MailSchema from './mail.validation'
+import * as CallSchema from './calls.validaton'
 
 export {
   OrderSchema,
@@ -15,5 +16,6 @@ export {
   ProductSchema,
   TariffSchema,
   TestimonialSchema,
-  MailSchema
+  MailSchema,
+  CallSchema
 }

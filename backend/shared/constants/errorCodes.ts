@@ -131,6 +131,12 @@ const ERROR_CODES = {
       status: 500
     }
   },
+  CALL: {
+    NOT_FOUND: {
+      code: 'CALL_NOT_FOUND',
+      status: 404
+    }
+  },
   SERVER: {
     INTERNAL_ERROR: {
       code: 'SERVER_INTERNAL_ERROR',
