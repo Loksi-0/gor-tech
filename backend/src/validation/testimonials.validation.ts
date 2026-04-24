@@ -1,8 +1,9 @@
 import z from 'zod'
+import { stringSchema } from '../lib/zod-types/stringSchema.js'
 
 export const CreateSchema = z.object({
-  name: z.string('Имя не указано'),
-  content: z.string('Отзыв не указан'),
+  name: stringSchema('Имя не указано'),
+  content: stringSchema('Отзыв не указан'),
   rating: z
     .number('Рейтинг не указан')
     .int('Только целые числа')

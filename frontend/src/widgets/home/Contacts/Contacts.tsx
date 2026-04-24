@@ -1,21 +1,41 @@
+import { CmsService } from '@/api/services'
 import styles from './Contacts.module.scss'
 import cx from 'clsx'
+import catchError from '@/shared/functions/catchError'
+import ErrorMessage from '@/components/ErrorMessage'
 
-const Contacts = () => {
-  return (
-    <section className={cx(styles.contacts, 'container')}>
-      <div className={styles.contacts__text}>
-        <h3>Остались вопросы? Напишите нам</h3>
-        <p>по любым деловым вопросам</p>
-      </div>
-      <a
-        href='mailto:contact@gortex.com'
-        className={styles.contacts__body}
-      >
-        <h2>contact@gortex.com</h2>
-      </a>
-    </section>
-  )
-}
+const Contacts = catchError(
+  async () => {
+    const cms = await CmsService.get()
+
+    return (
+      <section className={cx(styles.contacts, 'container')}>
+        <div className={styles.contacts__text}>
+          <h3>Остались вопросы? Напишите нам</h3>
+          <p>по любым деловым вопросам</p>
+        </div>
+        <a
+          href={`mailto:${cms.email}`}
+          className={styles.contacts__body}
+        >
+          <h2>{cms.email}</h2>
+        </a>
+      </section>
+    )
+  },
+  () => {
+    return (
+      <section className={cx(styles.contacts, 'container')}>
+        <div className={styles.contacts__text}>
+          <h3>Остались вопросы? Напишите нам</h3>
+          <p>по любым деловым вопросам</p>
+        </div>
+        <p className={styles.contacts__body}>
+          <ErrorMessage name='email' />
+        </p>
+      </section>
+    )
+  }
+)
 
 export default Contacts

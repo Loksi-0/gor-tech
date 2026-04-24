@@ -1,11 +1,12 @@
 import z from 'zod'
 import objectIdSchema from '../lib/zod-types/objectIdSchema.js'
+import { stringSchema } from '../lib/zod-types/stringSchema.js'
 
 export const UpdateSchema = z.object({
   type: z.literal(['individual', 'legal']),
-  name: z.string(),
-  phone: z.string(),
-  inn: z.string().optional()
+  name: stringSchema(),
+  phone: stringSchema(),
+  inn: stringSchema().optional()
 })
 export type Update = z.infer<typeof UpdateSchema>
 

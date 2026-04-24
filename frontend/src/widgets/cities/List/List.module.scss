@@ -1,0 +1,12 @@
+@use '@/app/styles/helpers' as *;
+
+.list {
+  --cols: 3;
+
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+
+  @include mobile {
+    --cols: 2;
+  }
+}

@@ -1,11 +1,15 @@
 import styles from './Hero.module.scss'
 
 import Image from 'next/image'
-import image from '@/shared/assets/images/hero-image.jpg'
 import Button from '@/components/Button'
 import { PAGES } from '@/constants'
+import { CmsService } from '@/api/services'
+import catchError from '@/shared/functions/catchError'
+import Error from './Error'
 
-const Hero = () => {
+const Hero = catchError(async () => {
+  const cms = await CmsService.get()
+
   return (
     <section
       className={styles.hero}
@@ -13,7 +17,7 @@ const Hero = () => {
     >
       <Image
         className={styles.hero__image}
-        src={image}
+        src={cms.heroImage}
         width={860}
         height={573}
         alt=''
@@ -28,10 +32,14 @@ const Hero = () => {
           </p>
         </div>
         <ul className={styles.hero__list}>
-          <li className={styles.hero__item}>Работаем с 2016 года</li>
-          <li className={styles.hero__item}>27 единиц собственной техники</li>
-          <li className={styles.hero__item}>Выезд от 2 часов</li>
-          <li className={styles.hero__item}>Работаем с юрлицами по договору</li>
+          {cms.advantages.map((a, index) => (
+            <li
+              key={index}
+              className={styles.hero__item}
+            >
+              {a}
+            </li>
+          ))}
         </ul>
         <Button
           navigate={PAGES.ORDER}
@@ -42,6 +50,6 @@ const Hero = () => {
       </div>
     </section>
   )
-}
+}, Error)
 
 export default Hero

@@ -137,6 +137,20 @@ const ERROR_CODES = {
       status: 404
     }
   },
+  CMS: {
+    DOCUMENT_NOT_FOUND: {
+      code: 'CMS_DOCUMENT_NOT_FOUND',
+      status: 404
+    },
+    CONTENT_NOT_FOUND: {
+      code: 'CMS_CONTENT_NOT_FOUND',
+      status: 404
+    },
+    WRONG_TYPE: {
+      code: 'CMS_WRONG_TYPE',
+      status: 400
+    }
+  },
   SERVER: {
     INTERNAL_ERROR: {
       code: 'SERVER_INTERNAL_ERROR',

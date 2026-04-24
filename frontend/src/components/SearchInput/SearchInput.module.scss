@@ -1,0 +1,22 @@
+@use '@/app/styles/helpers' as *;
+
+.input {
+  position: relative;
+
+  &__input {
+    width: 100%;
+    background-color: var(--color-white);
+    border: var(--border);
+    border-radius: rem(100);
+    padding: rem(20) rem(30);
+  }
+
+  &__icon {
+    @include square(30);
+
+    position: absolute;
+    right: rem(30);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}

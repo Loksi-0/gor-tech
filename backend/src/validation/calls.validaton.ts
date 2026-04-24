@@ -1,8 +1,9 @@
 import z from 'zod'
 import objectIdSchema from '../lib/zod-types/objectIdSchema.js'
+import { stringSchema } from '../lib/zod-types/stringSchema.js'
 
 export const CreateSchema = z.object({
-  phone: z.string('Телефон не указан')
+  phone: stringSchema('Телефон не указан')
 })
 export type Create = z.infer<typeof CreateSchema>
 

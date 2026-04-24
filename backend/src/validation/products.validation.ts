@@ -3,23 +3,23 @@ import objectIdSchema from '../lib/zod-types/objectIdSchema.js'
 import fileSchema from '../lib/zod-types/fileSchema.js'
 import { jsonParse } from '../lib/zod-types/jsonParse.js'
 import validateImageName from '../lib/zod-types/validateImageName.js'
+import { stringSchema } from '../lib/zod-types/stringSchema.js'
 
 export const QuerySchema = z.object({
-  category: z
-    .string()
-    .regex(/[a-z0-9\-\_]+$/)
+  category: stringSchema()
+    .regex(/[a-z0-9\-_]+$/)
     .optional()
 })
 export type Query = z.infer<typeof QuerySchema>
 
 const CreateJSONSchema = z.object({
-  name: z.string('Название товара не указано'),
+  name: stringSchema('Название товара не указано'),
   category: objectIdSchema,
   value: z.number('Базовая стоимость не указана'),
   specs: z.array(
     z.object({
-      name: z.string('Навзание характеристики не указано'),
-      value: z.string('Значение характеристики не указано')
+      name: stringSchema('Название характеристики не указано'),
+      value: stringSchema('Значение характеристики не указано')
     })
   ),
   amount: z.number('Количество техники не указано')
@@ -27,9 +27,8 @@ const CreateJSONSchema = z.object({
 
 export const CreateFormSchema = z.object({
   image: fileSchema('image', 5_000_000),
-  imageName: z.string('Название изображения не указано'),
-  data: z
-    .string('Данные не указаны')
+  imageName: stringSchema('Название изображения не указано'),
+  data: stringSchema('Данные не указаны')
     .transform(jsonParse)
     .pipe(CreateJSONSchema)
 })
@@ -39,14 +38,14 @@ const UpdateJSONSchema = z.object({
   productId: objectIdSchema,
   updates: z
     .object({
-      name: z.string().optional(),
+      name: stringSchema().optional(),
       category: objectIdSchema.optional(),
       value: z.number().optional(),
       specs: z
         .array(
           z.object({
-            name: z.string('Навзание характеристики не указано'),
-            value: z.string('Значение характеристики не указано')
+            name: stringSchema('Название характеристики не указано'),
+            value: stringSchema('Значение характеристики не указано')
           })
         )
         .optional(),
@@ -58,9 +57,8 @@ const UpdateJSONSchema = z.object({
 export const UpdateFormSchema = z
   .object({
     image: fileSchema('image', 5_000_000).optional(),
-    imageName: z.string().optional(),
-    data: z
-      .string('Данные не указаны')
+    imageName: stringSchema().optional(),
+    data: stringSchema('Данные не указаны')
       .transform(jsonParse)
       .pipe(UpdateJSONSchema)
   })
