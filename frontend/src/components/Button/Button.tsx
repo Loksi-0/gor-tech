@@ -5,8 +5,12 @@ import styles from './Button.module.scss'
 
 import cx from 'clsx'
 import { useRouter } from 'next/navigation'
-import { useRef, type MouseEventHandler, type PropsWithChildren } from 'react'
-import useAnimate from '@/shared/hooks/useAnimate'
+import {
+  forwardRef,
+  useMemo,
+  type MouseEventHandler,
+  type PropsWithChildren
+} from 'react'
 import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
 
 type ButtonProps = PropsWithChildren<{
@@ -21,7 +25,7 @@ type ButtonProps = PropsWithChildren<{
   animate?: boolean
 }>
 
-const Button = (props: ButtonProps) => {
+const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
   const {
     color,
     children,
@@ -32,11 +36,12 @@ const Button = (props: ButtonProps) => {
     onClick,
     navigate,
     loading = false,
-    animate = false
+    animate = false,
+    ...rest
   } = props
   const router = useRouter()
 
-  const buttonRef = useAutoAnimate<HTMLButtonElement>([props])
+  const animationRef = useAutoAnimate<HTMLButtonElement>([props])
   const onClickAction = navigate
     ? () => {
         if (navigate === 'back') {
@@ -47,19 +52,34 @@ const Button = (props: ButtonProps) => {
       }
     : onClick
 
+  const combinedRef = useMemo(
+    () => (node: HTMLButtonElement) => {
+      animationRef.current = animate ? node : null
+
+      if (typeof ref === 'function') {
+        ref(node)
+      } else if (ref) {
+        ref.current = node
+      }
+    },
+    [ref, animationRef]
+  )
+
   return (
     <button
-      ref={animate ? buttonRef : null}
+      {...rest}
+      ref={combinedRef}
       type={type}
       className={cx(styles.button, styles[color], className, {
         [styles.disabled]: disabled,
         [styles.small]: small
       })}
       disabled={disabled || loading}
-      onClick={onClickAction}>
+      onClick={onClickAction}
+    >
       {loading ? <Preloader size={30} /> : children}
     </button>
   )
-}
+})
 
 export default Button

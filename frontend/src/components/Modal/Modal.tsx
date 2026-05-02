@@ -20,10 +20,19 @@ type ModalProps = PropsWithChildren<{
   title: string
   inOrder?: boolean
   className?: string
+  fixedHeight?: boolean
 }>
 
 const Modal = observer((props: ModalProps) => {
-  const { isOpen, children, onClose, title, inOrder = false, className } = props
+  const {
+    isOpen,
+    children,
+    onClose,
+    title,
+    inOrder = false,
+    className,
+    fixedHeight = false
+  } = props
   const { isClosing, closeModal, overlayRef, containerRef } = useModal(onClose)
   const { isMounted } = useIsMounted()
 
@@ -38,16 +47,25 @@ const Modal = observer((props: ModalProps) => {
       ref={overlayRef}
       className={cx(styles.modal, [{ [styles.closing]: isClosing }])}
       onClick={(e) => {
-        if (e.target === overlayRef?.current || e.target === containerRef?.current) {
+        if (
+          e.target === overlayRef?.current ||
+          e.target === containerRef?.current
+        ) {
           closeModal()
         }
       }}
     >
       <div
         ref={containerRef}
-        className={cx(styles.modal__container, 'container')}
+        className={cx(styles.modal__container, 'container', [
+          { [styles.fixedHeight]: fixedHeight }
+        ])}
       >
-        <div className={cx(styles.modal__inner, className)}>
+        <div
+          className={cx(styles.modal__inner, className, [
+            { [styles.fixedHeight]: fixedHeight }
+          ])}
+        >
           <header className={styles.modal__header}>
             <div className={styles.modal__headerBody}>
               {inOrder && <OrderLabel status={modalStore.orderStatus} />}

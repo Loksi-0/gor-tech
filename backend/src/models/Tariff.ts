@@ -21,7 +21,7 @@ const Tariff = new Schema(
   }
 )
 
-type ITariff = InferSchemaType<typeof Tariff>
+export type ITariff = InferSchemaType<typeof Tariff>
 export type TariffDocument = HydratedDocument<ITariff>
 
 export default model('Tariff', Tariff)

@@ -5,6 +5,7 @@
   flex-direction: row;
   column-gap: rem(10);
   align-items: center;
+  user-select: none;
 
   &__input {
     @include square(35);
@@ -15,6 +16,7 @@
     cursor: pointer;
     background-size: 0%;
     background-position: center;
+    background-color: var(--color-white);
 
     &:checked {
       background:

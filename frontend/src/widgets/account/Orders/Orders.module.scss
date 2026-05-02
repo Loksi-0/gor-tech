@@ -58,4 +58,9 @@
     align-items: center;
     justify-content: center;
   }
+
+  &__error {
+    width: fit-content;
+    align-self: center;
+  }
 }

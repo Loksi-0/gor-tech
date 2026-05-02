@@ -1,4 +1,5 @@
 import isClient from '@/shared/functions/isClient'
+import type { Tariff } from '@/types/entities'
 import { makeAutoObservable, observable } from 'mobx'
 import { makePersistable } from 'mobx-persist-store'
 
@@ -9,6 +10,7 @@ type OrderingProduct = {
 
 class OrderStore {
   products = observable.array<OrderingProduct>()
+  tariff: Tariff | null = null
 
   constructor() {
     if (!isClient) {
@@ -48,6 +50,10 @@ class OrderStore {
     }
   }
 
+  clearProducts = () => {
+    this.products.clear()
+  }
+
   increase = (productId: string) => {
     const product = this.getProduct(productId)
 
@@ -66,6 +72,14 @@ class OrderStore {
         product.amount--
       }
     }
+  }
+
+  setTariff = (tariff: Tariff) => {
+    this.tariff = tariff
+  }
+
+  getTariff = () => {
+    return this.tariff
   }
 }
 

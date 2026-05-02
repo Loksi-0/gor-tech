@@ -1,8 +1,8 @@
 import styles from './Skeleton.module.scss'
 
 type SkeletonProps = {
-  width: number
-  height: number
+  width: number | string
+  height: number | string
   borderRadius?: number
   style?: Record<string, string>
 }

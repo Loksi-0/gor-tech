@@ -1,4 +1,5 @@
 import './styles/index.scss'
+import 'leaflet/dist/leaflet.css'
 
 import type { Metadata } from 'next'
 import { Montserrat, Inter } from 'next/font/google'

@@ -28,7 +28,7 @@ const NumberInput = (props: NumberInputProps) => {
     ...rest
   } = props
   const id = useId()
-  const inputRef = useAutoAnimate([error])
+  const inputRef = useAutoAnimate([error], { width: false })
   const { control } = useFormContext()
 
   return (
@@ -45,7 +45,7 @@ const NumberInput = (props: NumberInputProps) => {
         {label}
       </label>
       <div className={styles.numberInput__body}>
-        <Controller
+        <Controller<Record<string, number>, string>
           name={name}
           control={control}
           render={({ field: { onChange, value, ref: controllerRef } }) => (

@@ -4,7 +4,6 @@ import type { Testimonial as TestimonialType } from '@/types/entities'
 import styles from './Testimonial.module.scss'
 import StarFilled from '@/icons/StarFilled'
 import StarOutlined from '@/icons/StarOutlined'
-import getDate from '@/shared/functions/getDate'
 import cx from 'clsx'
 import { useLayoutEffect, useRef, useState } from 'react'
 import useAnimate from '@/shared/hooks/useAnimate'
@@ -66,7 +65,7 @@ const Testimonial = ({ content }: { content: TestimonialType }) => {
       <header className={styles.testimonial__header}>
         <p className={styles.testimonial__name}>{content.name}</p>
         <p className={cx(styles.testimonial__date, 'subtitle')}>
-          {getDate(content.createdAt).toLocaleDateString('ru-RU')}
+          {new Date(content.createdAt).toLocaleDateString('ru-RU')}
         </p>
       </header>
       <p>{content.content}</p>

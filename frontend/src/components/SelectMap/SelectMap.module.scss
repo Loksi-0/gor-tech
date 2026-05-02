@@ -1,0 +1,35 @@
+@use '@/app/styles/helpers' as *;
+
+.map {
+  height: rem(600);
+  border-radius: rem(10);
+
+  &__error {
+    color: var(--color-red);
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(20, 10);
+    transition-duration: var(--transition-duration);
+  }
+}
+
+.marker {
+  @include fluid-text(16, 14);
+
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(10, 5);
+  padding: rem(5);
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__selected {
+    font-weight: 600;
+  }
+}

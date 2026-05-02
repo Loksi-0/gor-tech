@@ -8,16 +8,22 @@ import Button from '../Button'
 import cx from 'clsx'
 import Modal from '../Modal'
 import ProductModal from './ProductModal/ProductModal'
-import useProductCard from './useProductCard'
 import { closeModal, openModal } from '@/shared/functions/manageModal'
 import { observer } from 'mobx-react-lite'
 import { orderStore } from '@/stores/order.store'
-import CounterButton from '../CounterButton/CounterButton'
+import CounterButton from '../CounterButton'
+import { useState } from 'react'
 
-const ProductCard = observer(({ product }: { product: Product }) => {
-  const { isModalOpen, setIsModalOpen, onOrderButtonClick } =
-    useProductCard(product)
+type ProductCardProps = {
+  product: Product
+  onOrderButtonClick?: () => void
+  style?: 'default' | 'rounded'
+}
 
+const ProductCard = observer((props: ProductCardProps) => {
+  const { product, style = 'default', onOrderButtonClick } = props
+
+  const [isModalOpen, setIsModalOpen] = useState(false)
   const productFromStore = orderStore.getProduct(product.id)
 
   return (
@@ -34,7 +40,13 @@ const ProductCard = observer(({ product }: { product: Product }) => {
           product={product}
         />
       </Modal>
-      <div className={styles.card}>
+      <div
+        className={cx(styles.card, [
+          {
+            [styles.rounded]: style === 'rounded'
+          }
+        ])}
+      >
         <Image
           className={styles.card__image}
           src={product.image}
@@ -44,7 +56,7 @@ const ProductCard = observer(({ product }: { product: Product }) => {
           loading='lazy'
           draggable='false'
         />
-        <h2 className='h3'>{product.name}</h2>
+        <h2 className={cx('h3', styles.card__title)}>{product.name}</h2>
         <ul className={styles.card__list}>
           {product.specs.slice(0, 2).map((s, index) => (
             <li

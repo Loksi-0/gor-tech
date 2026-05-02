@@ -2,7 +2,7 @@ import Counter from '../models/Counter.js'
 
 export const getNextOrderNumber = async () => {
   const counter = await Counter.findOneAndUpdate(
-    { name: 'orderCounter' },
+    { name: 'order-counter' },
     { $inc: { seq: 1 } },
     { upsert: true, returnDocument: 'after' }
   )

@@ -29,7 +29,7 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
     } = props
 
     const id = useId()
-    const inputRef = useAutoAnimate([error])
+    const inputRef = useAutoAnimate([error], { width: false })
     const [isShown, setIsShown] = useState(false)
     const toggleShow = () => {
       setIsShown((prev) => !prev)

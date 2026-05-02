@@ -19,7 +19,7 @@ const RadioInput = (props: RadioInputProps) => {
   const { control } = useFormContext()
 
   return (
-    <Controller
+    <Controller<Record<string, string>, string>
       name={name}
       control={control}
       render={({ field: { onChange, value, ref: controllerRef } }) => (

@@ -7,6 +7,16 @@
   padding: fluid(40, 20) fluid(30, 15);
   background-color: var(--color-white);
   align-items: center;
+  align-self: start;
+
+  &.rounded {
+    border-radius: rem(10);
+    border: var(--border);
+  }
+
+  &__title {
+    text-align: center;
+  }
 
   &__image {
     width: 100%;

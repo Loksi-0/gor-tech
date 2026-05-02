@@ -15,6 +15,7 @@ type MaskInputProps = {
   required?: boolean
   inputMode?: InputMode
   onChange?: () => void
+  className?: string
 }
 
 const MaskInput = (props: MaskInputProps) => {
@@ -26,16 +27,17 @@ const MaskInput = (props: MaskInputProps) => {
     mask,
     inputMode = 'text',
     required = false,
-    onChange: propsOnChange
+    onChange: propsOnChange,
+    className
   } = props
 
   const id = useId()
-  const inputRef = useAutoAnimate([error])
+  const inputRef = useAutoAnimate([error], { width: false })
   const { control } = useFormContext()
 
   return (
     <div
-      className={styles.maskInput}
+      className={cx(styles.maskInput, className)}
       ref={inputRef}
     >
       <label
@@ -46,7 +48,7 @@ const MaskInput = (props: MaskInputProps) => {
       >
         {label}
       </label>
-      <Controller
+      <Controller<Record<string, string>, string>
         name={name}
         control={control}
         render={({ field: { onChange, value, ref: controllerRef } }) => (

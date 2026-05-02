@@ -1,6 +1,7 @@
 const Plus = () => {
   return (
     <svg
+      className='svg-icon'
       width='800px'
       height='800px'
       viewBox='0 0 24 24'

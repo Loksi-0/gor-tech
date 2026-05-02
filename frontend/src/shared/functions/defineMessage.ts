@@ -31,7 +31,8 @@ const apiMessages: Record<ErrorCode, string> = {
   ORDER_WRONG_STATUS_SEQUENCE:
     'Неправильная последовательность изменения статусов',
   ORDER_STATUS_FORBIDDEN: 'Данные статусы обновляются через другие методы',
-  ORDER_UNSUPPORTED_AREA: 'Мы пока что не работаем в этом районе',
+  ORDER_UNSUPPORTED_AREA:
+    'Мы пока что не работаем в этом районе. Пожалуйста, выберите другую локацию',
   ORDER_TARIFF_NOT_FOUND: 'Тариф заказа не найден',
   ORDER_RETURNING_PRODUCT_DOES_NOT_EXIST:
     'Невозможно выполнить возврат техники, так как возвращаемая техника не найдена',
@@ -39,6 +40,11 @@ const apiMessages: Record<ErrorCode, string> = {
   ORDER_CREATE_INTERNAL_ERROR: 'Не удалось создать заказ',
   ORDER_FINISH_INTERNAL_ERROR: 'Не удалось закрыть заказ',
   ORDER_INTERNAL_ERROR: 'Не удалось выполнить действие с заказом',
+
+  CALL_NOT_FOUND: 'Звонок не найден',
+  CMS_DOCUMENT_NOT_FOUND: 'Не удалось загрузить данные',
+  CMS_CONTENT_NOT_FOUND: 'Не удалось загрузить данные',
+  CMS_WRONG_TYPE: 'Не удалось загрузить данные',
 
   SERVER_INTERNAL_ERROR: 'Непредвиденная ошибка'
 }

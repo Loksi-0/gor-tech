@@ -5,6 +5,8 @@ import Contacts from '@/widgets/home/Contacts'
 import Hero from '@/widgets/home/Hero'
 import Testimonials from '@/widgets/home/Testimonials'
 
+export const dynamic = 'force-dynamic'
+
 const Home = () => {
   return (
     <PageLayout

@@ -105,3 +105,18 @@
     }
   }
 }
+
+svg.svg-icon {
+  [fill] {
+    fill: none;
+  }
+  [stroke] {
+    stroke: currentColor;
+  }
+  width: 100%;
+  height: 100%;
+
+  path[fill] {
+    fill: currentColor;
+  }
+}

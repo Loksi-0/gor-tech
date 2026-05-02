@@ -29,7 +29,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
     ...rest
   } = props
   const id = useId()
-  const inputRef = useAutoAnimate([error])
+  const inputRef = useAutoAnimate([error], { width: false })
 
   return (
     <div

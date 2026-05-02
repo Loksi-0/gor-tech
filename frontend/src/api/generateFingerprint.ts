@@ -11,7 +11,8 @@ const fingerprintConfig = {
     'touch_support',
     'canvas',
     'webgl'
-  ]
+  ],
+  stabilize: ['iframe']
 }
 
 const t = new Thumbmark(fingerprintConfig)

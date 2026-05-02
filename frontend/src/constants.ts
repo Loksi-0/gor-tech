@@ -21,5 +21,7 @@ export const QUERY_KEYS = {
   USER: 'user',
   ORDERS: 'orders',
   CATEGORIES: 'categories',
-  PRODUCTS: 'products'
+  PRODUCTS: 'products',
+  DISTRICTS: 'districts',
+  TARIFFS: 'tariffs'
 }

@@ -64,15 +64,21 @@ auth.get('/me', protectMiddleware, validatePayload, async (c) => {
 })
 
 auth.post('/refresh', parseHeaders, validateCookies, async (c) => {
-  const refreshToken = c.get('refreshToken')
-  const device = c.get('device')
+  try {
+    const refreshToken = c.get('refreshToken')
+    const device = c.get('device')
 
-  const response = await AuthService.refresh(refreshToken, device)
+    const response = await AuthService.refresh(refreshToken, device)
 
-  setAccessTokenCookie(c, response.accessToken)
-  setRefreshTokenCookie(c, response.refreshToken)
+    setAccessTokenCookie(c, response.accessToken)
+    setRefreshTokenCookie(c, response.refreshToken)
 
-  return c.json(response)
+    return c.json(response)
+  } catch (e) {
+    deleteAccessTokenCookie(c)
+    deleteRefreshTokenCookie(c)
+    throw e
+  }
 })
 
 auth.post('/logout-all', protectMiddleware, validatePayload, async (c) => {

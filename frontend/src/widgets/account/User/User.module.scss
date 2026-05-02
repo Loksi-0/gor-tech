@@ -37,4 +37,11 @@
   &__property {
     color: var(--color-dark-10);
   }
+
+  &__buttons {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(20, 10);
+    align-items: end;
+  }
 }

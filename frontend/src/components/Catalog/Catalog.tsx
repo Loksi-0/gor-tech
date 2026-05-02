@@ -1,13 +1,21 @@
 import { Suspense } from 'react'
-import Filters from './Filters/Filters'
 import Products from './Products/Products'
+import FetchClientFilters from './Filters/FetchClientFilters'
+import FetchServerFilters from './Filters/FetchServerFilters'
 
-const Catalog = () => {
+type CatalogProps = {
+  inModal?: boolean
+  client?: boolean
+}
+
+const Catalog = (props: CatalogProps) => {
+  const { client = false, inModal = false } = props
+
   return (
     <>
-      <Filters />
+      {client ? <FetchClientFilters /> : <FetchServerFilters />}
       <Suspense>
-        <Products />
+        <Products inModal={inModal} />
       </Suspense>
     </>
   )

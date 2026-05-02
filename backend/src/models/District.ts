@@ -7,7 +7,7 @@ import {
 
 const District = new Schema({
   name: { type: String, required: true },
-  osmId: String,
+  osmId: { type: String, required: true },
 
   location: {
     type: {
@@ -22,7 +22,7 @@ const District = new Schema({
   },
 
   region: { type: String, default: 'Свердловская область' },
-  fiasCode: String
+  fiasCode: { type: String, required: true }
 })
 
 District.index({ location: '2dsphere' })

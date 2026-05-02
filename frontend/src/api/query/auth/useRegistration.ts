@@ -19,7 +19,7 @@ export const useRegistration = () => {
     },
     onSuccess: async (data) => {
       authStore.setAuth(true)
-      setAccessToken(data)
+      setAccessToken(data.accessToken)
       await queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.USER] })
     }
   })

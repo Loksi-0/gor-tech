@@ -7,12 +7,17 @@ import UserSkeleton from './UserSkeleton/UserSkeleton'
 import { useMe } from '@/api/query/auth/useMe'
 import { toast } from 'sonner'
 import useMedia from '@/shared/hooks/useMedia'
+import { choiceStore } from '@/stores/choice.store'
+import { useLogoutCurrent } from '@/api/query/auth/useLogoutCurrent'
+import { useLogoutAll } from '@/api/query/auth/useLogoutAll'
 
 const User = observer(() => {
-  const { data: user, isLoading, error } = useMe()
+  const { data: user, error } = useMe()
   const { isMobile, isMobileSmall } = useMedia()
+  const { mutate: logoutCurrent } = useLogoutCurrent()
+  const { mutate: logoutAll } = useLogoutAll()
 
-  if (isLoading || !user) {
+  if (!user) {
     return <UserSkeleton />
   }
   if (error) {
@@ -46,9 +51,33 @@ const User = observer(() => {
           </p>
         </div>
       </div>
-      <Button color='filled'>
-        {isMobile || isMobileSmall ? 'Ред. профиль' : 'Редактировать профиль'}
-      </Button>
+      <div className={styles.user__buttons}>
+        <Button color='filled'>
+          {isMobile || isMobileSmall ? 'Ред. профиль' : 'Редактировать профиль'}
+        </Button>
+        <Button
+          color='outlined'
+          onClick={() => {
+            choiceStore.ask({
+              title: 'Выйти из аккаунта?',
+              options: [
+                {
+                  text: 'Выйти на этом устройстве',
+                  onClick: () => logoutCurrent(),
+                  color: 'filled'
+                },
+                {
+                  text: 'Выйти на всех устройствах',
+                  onClick: () => logoutAll(),
+                  color: 'outlined'
+                }
+              ]
+            })
+          }}
+        >
+          Выйти из аккаунта
+        </Button>
+      </div>
     </section>
   )
 })

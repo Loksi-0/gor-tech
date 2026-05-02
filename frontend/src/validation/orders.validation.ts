@@ -3,26 +3,44 @@ import objectIdSchema from './zod-types/objectIdSchema'
 import timestampSchema from './zod-types/timestampSchema'
 import fileSchema from './zod-types/fileSchema'
 import { stringSchema } from './zod-types/stringSchema'
+import { dateSchema } from './zod-types/dateSchema'
+import { timeSchema } from './zod-types/timeSchema'
 
 export const CreateSchema = z.object({
   address: stringSchema('Введите адрес'),
-  workDate: timestampSchema,
+  workDate: dateSchema,
+  workTime: timeSchema,
   workingTime: z
-    .number('Число не указано')
+    .number('Укажите время работы')
     .int('Только целые числа')
     .positive('Часы работы могут быть только положительными'),
   urgently: z.boolean(),
   comment: z.string().optional(),
-  location: z.tuple([z.number(), z.number()]),
-  products: z.array(
-    z.object({
-      id: objectIdSchema,
-      amount: z
-        .number('Количество техники не указано')
-        .int('Только целые числа')
-        .positive('Количество техники может быть только положительным')
-    })
-  )
+  location: z.object(
+    {
+      lat: z
+        .number()
+        .min(-90, 'Неверный формат координат')
+        .max(90, 'Неверный формат координат'),
+      lng: z
+        .number()
+        .min(-180, 'Неверный формат координат')
+        .max(180, 'Неверный формат координат')
+    },
+    'Укажите локацию работ'
+  ),
+  products: z
+    .array(
+      z.object({
+        id: objectIdSchema,
+        amount: z
+          .number('Количество техники не указано')
+          .int('Только целые числа')
+          .positive('Количество техники может быть только положительным')
+      }),
+      'Добавьте технику'
+    )
+    .min(1, 'Добавьте технику')
 })
 export type Create = z.infer<typeof CreateSchema>
 

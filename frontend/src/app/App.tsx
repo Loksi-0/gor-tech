@@ -6,6 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { useEffect, type PropsWithChildren } from 'react'
 import { Toaster } from 'sonner'
 import { inertStore } from '@/stores/inert.store'
+import ChoiceModal from '@/components/ChoiceModal'
 
 const App = observer(({ children }: PropsWithChildren) => {
   useEffect(() => {
@@ -33,6 +34,7 @@ const App = observer(({ children }: PropsWithChildren) => {
       </div>
       <div id='modal-root'>
         <ConfirmModal />
+        <ChoiceModal />
       </div>
     </>
   )

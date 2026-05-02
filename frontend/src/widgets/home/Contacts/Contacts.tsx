@@ -30,9 +30,9 @@ const Contacts = catchError(
           <h3>Остались вопросы? Напишите нам</h3>
           <p>по любым деловым вопросам</p>
         </div>
-        <p className={styles.contacts__body}>
+        <div className={styles.contacts__body}>
           <ErrorMessage name='email' />
-        </p>
+        </div>
       </section>
     )
   }

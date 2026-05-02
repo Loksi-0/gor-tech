@@ -9,7 +9,7 @@ import CounterButton from '@/components/CounterButton'
 
 type ProductModalProps = {
   product: Product
-  onOrderButtonClick: () => void
+  onOrderButtonClick?: () => void
 }
 
 const ProductModal = (props: ProductModalProps) => {

@@ -1,0 +1,61 @@
+@use '@/app/styles/helpers' as *;
+
+.dateInput {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  row-gap: rem(10);
+  transition-duration: var(--transition-duration);
+  user-select: none;
+
+  &__body {
+    position: relative;
+  }
+
+  &__input {
+    width: 100%;
+    padding: fluid(20, 15) fluid(30, 20);
+    border: var(--border);
+    border-radius: rem(10);
+    background-color: var(--color-white);
+
+    &.invalid {
+      border-color: var(--color-red);
+      background-color: var(--color-red-10);
+    }
+  }
+
+  &__button {
+    @include square(30);
+
+    position: absolute;
+    right: rem(30);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &__label {
+    user-select: auto;
+
+    &.required {
+      &::after {
+        content: '*';
+        color: var(--color-red);
+        padding-left: rem(5);
+      }
+    }
+  }
+
+  &__error {
+    color: var(--color-red);
+  }
+}
+
+.calendar {
+  --rdp-accent-color: var(--color-accent) !important;
+
+  background-color: var(--color-white);
+  padding: fluid(20, 10);
+  border-radius: fluid(20, 10);
+  border: var(--border);
+}

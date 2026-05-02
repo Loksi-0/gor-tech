@@ -1,6 +1,4 @@
 import Order, { type OrderDocument } from '../models/Order.js'
-import District from '../models/District.js'
-import Tariff from '../models/Tariff.js'
 import Product from '../models/Product.js'
 import User from '../models/User.js'
 import type { OrderSchema } from '../validation/index.js'
@@ -13,6 +11,7 @@ import { HTTPException } from 'hono/http-exception'
 import MailService from './mail.service.js'
 import { getNextOrderNumber } from '../helpers/orderCounter.js'
 import { saveFile } from '../helpers/saveFile.js'
+import tariffService from './tariff.service.js'
 
 class OrderService {
   STATUS_FLOW: Record<OrderDocument['status'], string[]> = {
@@ -82,37 +81,7 @@ class OrderService {
       comment
     } = data
 
-    const lon = location[1]
-    const lat = location[0]
-
-    const districtId = await District.findOne({
-      location: {
-        $geoIntersects: {
-          $geometry: {
-            type: 'Point',
-            coordinates: [lon, lat]
-          }
-        }
-      }
-    })
-      .select('_id')
-      .lean()
-
-    if (!districtId) {
-      return apiError(
-        ERROR_CODES.ORDER.UNSUPPORTED_AREA,
-        'Мы пока что не работаем в этом регионе'
-      )
-    }
-
-    const tariff = await Tariff.findOne({ districtId }).lean()
-
-    if (!tariff) {
-      return apiError(
-        ERROR_CODES.ORDER.TARIFF_NOT_FOUND,
-        'Не удалось найти тариф для этого района'
-      )
-    }
+    const tariff = await tariffService.getByLocation(location)
 
     const session = await startSession()
 
@@ -188,7 +157,7 @@ class OrderService {
               location,
               products: productsDto,
               tariff: {
-                tariffId: tariff._id,
+                tariffId: tariff.id,
                 coefficientAtCheckout: tariff.coefficient,
                 deliveryValueAtCheckout: tariff.deliveryValue,
                 urgentValueAtCheckout: tariff.urgentValue

@@ -12,8 +12,20 @@ export const CreateSchema = z.object({
     .int('Только положительные числа')
     .positive('Часы работы могут быть только положительными'),
   urgently: z.boolean(),
-  comment: stringSchema().optional(),
-  location: z.tuple([z.number(), z.number()]),
+  comment: z.string().optional(),
+  location: z.object(
+    {
+      lat: z
+        .number()
+        .min(-90, 'Неверный формат координат')
+        .max(90, 'Неверный формат координат'),
+      lng: z
+        .number()
+        .min(-180, 'Неверный формат координат')
+        .max(180, 'Неверный формат координат')
+    },
+    'Укажите локацию работ'
+  ),
   products: z.array(
     z.object({
       id: objectIdSchema,

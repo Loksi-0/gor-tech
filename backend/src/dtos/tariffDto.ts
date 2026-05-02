@@ -1,6 +1,8 @@
-import type { TariffDocument } from '../models/Tariff.js'
+import type { Types } from 'mongoose'
+import type { ITariff, TariffDocument } from '../models/Tariff.js'
 
 class TariffDto {
+  id: string
   districtId: string
   coefficient: number
   deliveryValue: number
@@ -8,8 +10,9 @@ class TariffDto {
   createdAt: Timestamp
   updatedAt: Timestamp
 
-  constructor(model: TariffDocument) {
-    this.districtId = model._id.toString()
+  constructor(model: TariffDocument | (ITariff & { _id: Types.ObjectId })) {
+    this.id = model._id.toString()
+    this.districtId = model.districtId.toString()
     this.coefficient = model.coefficient
     this.deliveryValue = model.deliveryValue
     this.urgentValue = model.urgentValue

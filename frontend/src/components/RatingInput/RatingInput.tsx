@@ -17,14 +17,14 @@ type RatingInputProps = {
 const RatingInput = (props: RatingInputProps) => {
   const { name, error, onChange: propsOnChange } = props
   const { control } = useFormContext()
-  const ref = useAutoAnimate([error])
+  const ref = useAutoAnimate([error], { width: false })
 
   return (
     <div
       className={styles.rating}
       ref={ref}
     >
-      <Controller
+      <Controller<Record<string, number | undefined>, string>
         name={name}
         control={control}
         render={({ field: { value, onChange } }) => (
@@ -32,7 +32,7 @@ const RatingInput = (props: RatingInputProps) => {
             {[1, 2, 3, 4, 5].map((star, i) => (
               <Button
                 className={cx(styles.rating__button, [
-                  { [styles.active]: star <= value || 0 }
+                  { [styles.active]: star <= (value || 0) }
                 ])}
                 key={i}
                 color='none'
@@ -41,7 +41,7 @@ const RatingInput = (props: RatingInputProps) => {
                   propsOnChange?.()
                 }}
               >
-                {star <= value || 0 ? <StarFilled /> : <StarOutlined />}
+                {star <= (value || 0) ? <StarFilled /> : <StarOutlined />}
               </Button>
             ))}
           </div>

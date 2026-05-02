@@ -11,6 +11,7 @@ import UserService from '../../../backend/src/services/user.service'
 import CallService from '../../../backend/src/services/call.service'
 import CategoryService from '../../../backend/src/services/category.service'
 import CmsService from '../../../backend/src/services/cms.service'
+import DistrictService from '../../../backend/src/services/district.service'
 
 type ServiceReturnTypes<T> = {
   [K in keyof T]: T[K] extends (...args: any[]) => any
@@ -28,6 +29,7 @@ export type apiResponse = {
   Call: ServiceReturnTypes<typeof CallService>
   Category: ServiceReturnTypes<typeof CategoryService>
   Cms: ServiceReturnTypes<typeof CmsService>
+  District: ServiceReturnTypes<typeof DistrictService>
 }
 
 export default validation

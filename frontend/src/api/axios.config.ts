@@ -47,6 +47,7 @@ api.interceptors.response.use(
     }
 
     if (originalRequest.url && originalRequest.url.includes('/refresh')) {
+      removeAccessToken()
       throw createError(error)
     }
 

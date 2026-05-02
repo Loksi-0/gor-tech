@@ -3,11 +3,17 @@
 import Button from '@/components/Button'
 import styles from './Filters.module.scss'
 import cx from 'clsx'
-import { useSearchParams } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
 import type { Category } from '@/types/entities'
+import useSetSearchParams from '@/shared/hooks/useSetSearchParams'
 
 const ClientFilters = ({ categories }: { categories: Category[] }) => {
   const searchParams = useSearchParams()
+  const pathname = usePathname()
+  const { setSearchParams, clearSearchParams } = useSetSearchParams(
+    searchParams,
+    pathname
+  )
 
   const currentCategory = searchParams.get('category') || ''
 
@@ -18,7 +24,9 @@ const ClientFilters = ({ categories }: { categories: Category[] }) => {
           { [styles.active]: currentCategory === '' }
         ])}
         color='none'
-        navigate='?'
+        onClick={() => {
+          clearSearchParams()
+        }}
       >
         все категории
       </Button>
@@ -29,7 +37,9 @@ const ClientFilters = ({ categories }: { categories: Category[] }) => {
             { [styles.active]: currentCategory === c.slug }
           ])}
           color='icon'
-          navigate={`?category=${c.slug}`}
+          onClick={() => {
+            setSearchParams('category', c.slug)
+          }}
         >
           {c.name.toLowerCase()}
         </Button>

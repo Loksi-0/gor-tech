@@ -55,6 +55,14 @@ const StatusHistory = new Schema(
   { _id: false }
 )
 
+const Location = new Schema(
+  {
+    lat: { type: Number, required: true },
+    lng: { type: Number, required: true }
+  },
+  { _id: false }
+)
+
 const Order = new Schema(
   {
     number: { type: String, required: true, unique: true, index: true },
@@ -68,7 +76,7 @@ const Order = new Schema(
     urgently: { type: Boolean, default: false },
     comment: { type: String, default: null },
     value: { type: Number, required: true },
-    location: { type: [Number], required: true },
+    location: { type: Location, required: true },
     tariff: { type: Tariff, required: true },
     products: {
       type: [Product],

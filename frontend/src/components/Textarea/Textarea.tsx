@@ -4,7 +4,7 @@ import cx from 'clsx'
 import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
 
 type TextareaProps = {
-  label: string
+  label?: string
   placeholder: string
   error?: string
   required?: boolean
@@ -24,21 +24,23 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     } = props
 
     const id = useId()
-    const inputRef = useAutoAnimate([error])
+    const inputRef = useAutoAnimate([error], { width: false })
 
     return (
       <div
         className={styles.textarea}
         ref={inputRef}
       >
-        <label
-          className={cx(styles.textarea__label, [
-            { [styles.required]: required }
-          ])}
-          htmlFor={id}
-        >
-          {label}
-        </label>
+        {label && (
+          <label
+            className={cx(styles.textarea__label, [
+              { [styles.required]: required }
+            ])}
+            htmlFor={id}
+          >
+            {label}
+          </label>
+        )}
         <textarea
           {...rest}
           ref={ref}

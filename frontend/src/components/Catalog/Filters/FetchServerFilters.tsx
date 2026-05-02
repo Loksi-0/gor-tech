@@ -4,7 +4,7 @@ import catchError from '@/shared/functions/catchError'
 import ClientFilters from './ClientFilters'
 import { Suspense } from 'react'
 
-const Filters = catchError(
+const FetchServerFilters = catchError(
   async () => {
     const categories = await CategoriesService.getAll()
 
@@ -17,4 +17,4 @@ const Filters = catchError(
   () => <div className={styles.filters}>не удалось загрузить фильтры</div>
 )
 
-export default Filters
+export default FetchServerFilters
