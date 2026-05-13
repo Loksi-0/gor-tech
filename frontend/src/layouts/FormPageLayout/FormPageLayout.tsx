@@ -4,10 +4,14 @@ import Header from '@/components/Header'
 import type { PropsWithChildren } from 'react'
 import cx from 'clsx'
 
-const FormPageLayout = ({ children }: PropsWithChildren) => {
+type FormPageLayoutProps = PropsWithChildren<{
+  client?: boolean
+}>
+
+const FormPageLayout = ({ children, client = false }: FormPageLayoutProps) => {
   return (
     <>
-      <Header />
+      <Header client={client} />
       <main className={cx(styles.main, 'container-small')}>{children}</main>
     </>
   )

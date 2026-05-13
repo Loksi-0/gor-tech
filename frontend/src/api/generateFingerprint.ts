@@ -1,7 +1,7 @@
-import { Thumbmark } from '@thumbmarkjs/thumbmarkjs'
+import { Thumbmark, type optionsInterface } from '@thumbmarkjs/thumbmarkjs'
 import { toast } from 'sonner'
 
-const fingerprintConfig = {
+const fingerprintConfig: optionsInterface = {
   include: [
     'architecture',
     'hardware_concurrency',
@@ -10,9 +10,10 @@ const fingerprintConfig = {
     'platform',
     'touch_support',
     'canvas',
-    'webgl'
+    'webgl',
+    'system.browser.name'
   ],
-  stabilize: ['iframe']
+  stabilize: []
 }
 
 const t = new Thumbmark(fingerprintConfig)

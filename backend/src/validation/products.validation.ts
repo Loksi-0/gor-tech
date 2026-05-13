@@ -8,6 +8,9 @@ import { stringSchema } from '../lib/zod-types/stringSchema.js'
 export const QuerySchema = z.object({
   category: stringSchema()
     .regex(/[a-z0-9\-_]+$/)
+    .optional(),
+  select: stringSchema()
+    .transform((val) => val.replace(' ', '').split(','))
     .optional()
 })
 export type Query = z.infer<typeof QuerySchema>

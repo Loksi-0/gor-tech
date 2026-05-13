@@ -8,7 +8,7 @@ import { deleteFile, saveFile } from '../helpers/saveFile.js'
 
 class ProductService {
   getAll = async (query: ProductSchema.Query) => {
-    const filter: Record<string, string> = {}
+    const filter: Record<string, unknown> = {}
 
     if (query.category) {
       const category = await Category.findOne({ slug: query.category })
@@ -17,6 +17,12 @@ class ProductService {
         return apiError(ERROR_CODES.CATEGORY.NOT_FOUND, 'Категория не найдена')
       }
       filter.category = category._id.toString()
+    }
+
+    if (query.select) {
+      filter._id = {
+        $in: query.select
+      }
     }
 
     const products = await Product.find(filter)

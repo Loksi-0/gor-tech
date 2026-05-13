@@ -2,17 +2,22 @@
 
 import styles from './OrderModal.module.scss'
 import { formatTimestamp } from '@/shared/functions/formatTimestamp'
-import { capitalize } from '@/shared/functions/capitalize'
 import { formatPrice } from '@/shared/functions/formatPrice'
 import Button from '@/components/Button'
 import useOrder from '@/api/query/order/useOrder'
 import { modalStore } from '@/stores/modal.store'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { defineLabelName } from '@/shared/functions/defineLabelName'
 import cx from 'clsx'
+import Modal from '@/components/Modal'
+import { closeModal, openModal } from '@/shared/functions/manageModal'
+import RepeatOrderModal from '../RepeatOrderModal/RepeatOrderModal'
+import { orderStore } from '@/stores/order.store'
+import ProductsWidget from '@/components/ProductsWidget'
 
 const OrderModal = ({ orderId }: { orderId: string }) => {
   const { data: order } = useOrder(orderId)
+  const [isRepeatOpen, setIsRepeatOpen] = useState(false)
 
   useEffect(() => {
     if (!order) {
@@ -26,8 +31,23 @@ const OrderModal = ({ orderId }: { orderId: string }) => {
     return null
   }
 
+  const filteredProducts = order.products.map((p) => ({
+    ...p,
+    value: p.valueAtCheckout
+  }))
+
   return (
     <div className={styles.modal}>
+      <Modal
+        isOpen={isRepeatOpen}
+        onClose={() => {
+          orderStore.clearProducts()
+          closeModal(setIsRepeatOpen)
+        }}
+        title='Повторить заявку'
+      >
+        <RepeatOrderModal />
+      </Modal>
       <section className={styles.modal__section}>
         <ul className={styles.modal__list}>
           <li className={styles.modal__item}>
@@ -77,39 +97,7 @@ const OrderModal = ({ orderId }: { orderId: string }) => {
           <div className={styles.modal__comment}>{order.comment}</div>
         </section>
       )}
-      <section className={styles.modal__section}>
-        <h2 className='h4'>Техника</h2>
-        {order.products.map((p, index) => (
-          <div
-            key={index}
-            className={styles.modal__product}
-          >
-            <div className={styles.modal__productHeader}>
-              <p>{p.name}</p>
-              <p className={styles.modal__value}>{p.amount} ед.</p>
-            </div>
-            <ul className={styles.modal__list}>
-              {p.specs.map((s, index) => (
-                <li
-                  key={index}
-                  className={styles.modal__item}
-                >
-                  <p className={styles.modal__spec}>{capitalize(s.name)}</p>
-                  <p className={cx(styles.modal__spec, styles.modal__value)}>
-                    {s.value}
-                  </p>
-                </li>
-              ))}
-              <li className={styles.modal__item}>
-                <p className={styles.modal__spec}>Базовая стоимость</p>
-                <p className={cx(styles.modal__spec, styles.modal__value)}>
-                  {formatPrice(p.valueAtCheckout)} / ч
-                </p>
-              </li>
-            </ul>
-          </div>
-        ))}
-      </section>
+      <ProductsWidget products={filteredProducts} />
       <section className={styles.modal__section}>
         <h2 className='h4'>Стоимость</h2>
         <ul className={styles.modal__priceList}>
@@ -196,6 +184,18 @@ const OrderModal = ({ orderId }: { orderId: string }) => {
           </table>
         </div>
       </section>
+      <footer className={styles.modal__footer}>
+        <Button
+          color='filled'
+          onClick={() => {
+            orderStore.setProducts(order.products)
+            orderStore.clearTariff()
+            openModal(setIsRepeatOpen)
+          }}
+        >
+          Повторить заявку
+        </Button>
+      </footer>
     </div>
   )
 }

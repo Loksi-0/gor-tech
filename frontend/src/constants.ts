@@ -23,5 +23,6 @@ export const QUERY_KEYS = {
   CATEGORIES: 'categories',
   PRODUCTS: 'products',
   DISTRICTS: 'districts',
-  TARIFFS: 'tariffs'
+  TARIFFS: 'tariffs',
+  CMS: 'cms'
 }

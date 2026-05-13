@@ -55,7 +55,7 @@ const Form = () => {
   }
 
   return (
-    <FormPageLayout>
+    <FormPageLayout client>
       <FormProvider {...methods}>
         <section className={styles.form}>
           <div className={styles.form__title}>

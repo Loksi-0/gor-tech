@@ -50,6 +50,10 @@ class OrderStore {
     }
   }
 
+  setProducts = (products: OrderingProduct[]) => {
+    this.products.replace(products)
+  }
+
   clearProducts = () => {
     this.products.clear()
   }
@@ -74,12 +78,16 @@ class OrderStore {
     }
   }
 
-  setTariff = (tariff: Tariff) => {
+  setTariff = (tariff: Tariff | null) => {
     this.tariff = tariff
   }
 
   getTariff = () => {
     return this.tariff
+  }
+
+  clearTariff = () => {
+    this.tariff = null
   }
 }
 

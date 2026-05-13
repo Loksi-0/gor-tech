@@ -1,0 +1,29 @@
+@use '@/app/styles/helpers' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(40, 30);
+  padding: rem(5);
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(20, 15);
+  }
+
+  &__error {
+    align-self: center;
+    color: var(--color-red);
+  }
+
+  &__dateTime {
+    display: flex;
+    flex-direction: row;
+    column-gap: rem(20);
+
+    &Field {
+      width: 100%;
+    }
+  }
+}

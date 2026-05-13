@@ -80,6 +80,7 @@ const DateInput = (props: DateInputProps) => {
             <Popover.Content
               sideOffset={5}
               collisionPadding={20}
+              className={styles.calendar__wrapper}
             >
               <DayPicker
                 disabled={{

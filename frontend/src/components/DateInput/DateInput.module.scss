@@ -58,4 +58,8 @@
   padding: fluid(20, 10);
   border-radius: fluid(20, 10);
   border: var(--border);
+
+  &__wrapper {
+    z-index: 5000;
+  }
 }
