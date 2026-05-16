@@ -57,15 +57,18 @@ class OrderDto {
     const populatedModel = await model.populate([
       { path: 'managerId' },
       { path: 'statusHistory.issuerId' },
-      { path: 'products.productId' }
+      { path: 'products.productId' },
+      { path: 'userId' }
     ])
 
     const managerData =
       populatedModel.managerId as unknown as UserDocument | null
+    const userData = populatedModel.userId as unknown as UserDocument | null
 
     return {
       ...base,
       manager: managerData ? new UserDto(managerData) : null,
+      user: userData ? new UserDto(userData) : null,
       statusHistory: populatedModel.statusHistory.map((s) => {
         const statusManagerData = s.issuerId as unknown as UserDocument | null
 

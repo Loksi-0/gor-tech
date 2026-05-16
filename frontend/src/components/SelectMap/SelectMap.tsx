@@ -7,6 +7,7 @@ import UserMarker from './UserMarker'
 import { Controller, useFormContext } from 'react-hook-form'
 import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
 import type { LatLng } from 'leaflet'
+import Map from '../Map/Map'
 
 type SelectMapProps = {
   name: string
@@ -28,24 +29,13 @@ const SelectMap = (props: SelectMapProps) => {
         name={name}
         control={control}
         render={({ field: { onChange, value, ref: controllerRef } }) => (
-          <MapContainer
-            ref={controllerRef}
-            maxBoundsViscosity={1.0}
-            maxBounds={[
-              [55, 50],
-              [65, 70]
-            ]}
-            className={styles.map}
-            center={[56.82917946288138, 60.62333377910795]}
-            zoom={8}
-          >
-            <TileLayer url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' />
+          <Map ref={controllerRef}>
             <Districts />
             <UserMarker
               position={value}
               setPosition={onChange}
             />
-          </MapContainer>
+          </Map>
         )}
       />
       {error && <p className={styles.map__error}>{error}</p>}

@@ -1,0 +1,89 @@
+@use '@/app/styles/helpers' as *;
+
+.layout {
+  display: flex;
+  flex-direction: row;
+  column-gap: fluid(20, 10);
+
+  &__aside {
+    position: sticky;
+    width: fluid(70, 50);
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(20, 10);
+    background-color: var(--color-white);
+    border-right: var(--border);
+    padding: fluid(10, 5);
+    transition-duration: var(--transition-duration);
+    overflow: hidden;
+    height: 100vh;
+
+    &.expanded {
+      width: fluid(300, 200);
+    }
+
+    @include mobile {
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+  }
+
+  &__margin {
+    display: none;
+    z-index: -50;
+
+    @include mobile {
+      display: block;
+      position: sticky;
+      height: 100vh;
+      width: fluid(70, 50);
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(2);
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: row;
+    column-gap: fluid(15, 10);
+    align-items: center;
+    padding: rem(5) rem(10);
+    border-radius: var(--border-radius-small);
+
+    svg {
+      @include square(fluid(30, 20));
+      flex-shrink: 0;
+    }
+
+    @include hover {
+      background-color: var(--color-light);
+      opacity: 1;
+    }
+  }
+
+  &__button {
+    @include square(fluid(50, 40));
+
+    padding: rem(5);
+  }
+
+  &__title {
+    opacity: 0;
+    transition-duration: var(--transition-duration);
+
+    &.expanded {
+      opacity: 1;
+    }
+  }
+
+  &__body {
+    padding-inline: var(--container-padding-x);
+    padding-block: var(--section-padding);
+    width: 100%;
+  }
+}

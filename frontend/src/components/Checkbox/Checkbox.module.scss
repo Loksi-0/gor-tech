@@ -20,7 +20,7 @@
 
     &:checked {
       background:
-        url('../../shared/assets/icons/check.svg') center / contain no-repeat,
+        url('/icons/check.svg') center / contain no-repeat,
         var(--color-accent);
       background-size: 75%;
       border: none;

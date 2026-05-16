@@ -14,7 +14,11 @@ export const getOneByUser = (id: string) => {
 }
 
 export const getAll = () => {
-  return orders.get<OrderResponse['getAll']>('/protected')
+  return orders.get<OrderResponse['getAll']>('/protected/')
+}
+
+export const getActive = () => {
+  return orders.get<OrderResponse['getActive']>('/protected/active')
 }
 
 export const getOne = (id: string) => {

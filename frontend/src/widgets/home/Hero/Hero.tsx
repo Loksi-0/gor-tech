@@ -22,6 +22,7 @@ const Hero = catchError(async () => {
         height={573}
         alt=''
         draggable={false}
+        priority
       />
       <div className={styles.hero__body}>
         <div className={styles.hero__title}>

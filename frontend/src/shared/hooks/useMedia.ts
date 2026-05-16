@@ -45,7 +45,7 @@ const useMedia = () => {
     }
 
     onMount()
-  }, [])
+  }, [screenSize])
 
   return {
     isMounted,

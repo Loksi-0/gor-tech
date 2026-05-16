@@ -36,17 +36,28 @@ orders.get(
   }
 )
 
-orders.get('/protected', protectMiddleware, passManagerAndAbove, async (c) => {
+orders.get('/protected/', protectMiddleware, passManagerAndAbove, async (c) => {
   const response = await OrderService.getAll()
 
   return c.json(response)
 })
 
 orders.get(
-  '/protected/:id',
+  '/protected/active',
   protectMiddleware,
   passManagerAndAbove,
+  async (c) => {
+    const response = await OrderService.getActive()
+
+    return c.json(response)
+  }
+)
+
+orders.get(
+  '/protected/:id',
   validate('param', idParamSchema),
+  protectMiddleware,
+  passManagerAndAbove,
   async (c) => {
     const { id } = c.req.valid('param')
 

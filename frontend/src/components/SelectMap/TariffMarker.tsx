@@ -6,9 +6,9 @@ import { Marker, Tooltip } from 'react-leaflet'
 import Preloader from '../Preloader'
 import { formatPrice } from '@/shared/functions/formatPrice'
 import styles from './SelectMap.module.scss'
-import L from 'leaflet'
 import { orderStore } from '@/stores/order.store'
 import { useEffect } from 'react'
+import CustomMarker from '../CustomMarker'
 
 type TariffMarkerProps = {
   position: LatLng
@@ -16,13 +16,6 @@ type TariffMarkerProps = {
 
 const TariffMarker = (props: TariffMarkerProps) => {
   const { position } = props
-
-  const customIcon = L.icon({
-    iconUrl: '/icons/map-marker.svg',
-    iconSize: [35, 45],
-    iconAnchor: [20, 30],
-    tooltipAnchor: [20, -10]
-  })
 
   const { data: tariff, error } = useTariffByLocation(position)
 
@@ -34,35 +27,26 @@ const TariffMarker = (props: TariffMarkerProps) => {
 
   if (error) {
     return (
-      <Marker
-        position={position}
-        icon={customIcon}
-      >
+      <CustomMarker position={position}>
         <Tooltip permanent>
           <div className={styles.marker}>{error.message}</div>
         </Tooltip>
-      </Marker>
+      </CustomMarker>
     )
   }
 
   if (!tariff) {
     return (
-      <Marker
-        position={position}
-        icon={customIcon}
-      >
+      <CustomMarker position={position}>
         <Tooltip permanent>
           <Preloader size={25} />
         </Tooltip>
-      </Marker>
+      </CustomMarker>
     )
   }
 
   return (
-    <Marker
-      position={position}
-      icon={customIcon}
-    >
+    <CustomMarker position={position}>
       <Tooltip permanent>
         <div className={styles.marker}>
           <h5>Тариф района</h5>
@@ -74,7 +58,7 @@ const TariffMarker = (props: TariffMarkerProps) => {
           <p className={styles.marker__selected}>Локация выбрана</p>
         </div>
       </Tooltip>
-    </Marker>
+    </CustomMarker>
   )
 }
 

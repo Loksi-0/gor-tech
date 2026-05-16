@@ -1,6 +1,4 @@
 import { PAGES } from '@/constants'
-import logoDark from '@/shared/assets/logo-dark.svg'
-import logoLight from '@/shared/assets/logo-light.svg'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -8,7 +6,7 @@ const Logo = ({ color }: { color: 'light' | 'dark' }) => {
   return (
     <Link href={PAGES.HOME}>
       <Image
-        src={color === 'light' ? logoLight : logoDark}
+        src={color === 'light' ? '/logo/logo-light.svg' : '/logo/logo-dark.svg'}
         alt=''
         width={83}
         height={29}

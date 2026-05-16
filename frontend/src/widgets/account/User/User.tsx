@@ -10,12 +10,20 @@ import useMedia from '@/shared/hooks/useMedia'
 import { choiceStore } from '@/stores/choice.store'
 import { useLogoutCurrent } from '@/api/query/auth/useLogoutCurrent'
 import { useLogoutAll } from '@/api/query/auth/useLogoutAll'
+import Modal from '@/components/Modal'
+import EditModal from './EditModal/EditModal'
+import { useState } from 'react'
+import { closeModal, openModal } from '@/shared/functions/manageModal'
+import { useRouter } from 'next/navigation'
+import { PAGES } from '@/constants'
 
 const User = observer(() => {
   const { data: user, error } = useMe()
   const { isMobile, isMobileSmall } = useMedia()
   const { mutate: logoutCurrent } = useLogoutCurrent()
   const { mutate: logoutAll } = useLogoutAll()
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const router = useRouter()
 
   if (!user) {
     return <UserSkeleton />
@@ -25,8 +33,21 @@ const User = observer(() => {
     return <UserSkeleton />
   }
 
+  if (user.role !== 'user') {
+    router.replace(PAGES.ADMIN)
+  }
+
   return (
     <section className={styles.user}>
+      <Modal
+        isOpen={isModalOpen}
+        title='Редактирование профиля'
+        onClose={() => {
+          closeModal(setIsModalOpen)
+        }}
+      >
+        <EditModal />
+      </Modal>
       <div className={styles.user__body}>
         <div className={styles.user__title}>
           <h1 className='h3'>{user.name}</h1>
@@ -52,7 +73,12 @@ const User = observer(() => {
         </div>
       </div>
       <div className={styles.user__buttons}>
-        <Button color='filled'>
+        <Button
+          color='filled'
+          onClick={() => {
+            openModal(setIsModalOpen)
+          }}
+        >
           {isMobile || isMobileSmall ? 'Ред. профиль' : 'Редактировать профиль'}
         </Button>
         <Button
@@ -63,12 +89,16 @@ const User = observer(() => {
               options: [
                 {
                   text: 'Выйти на этом устройстве',
-                  onClick: () => logoutCurrent(),
+                  onClick: () => {
+                    logoutCurrent()
+                  },
                   color: 'filled'
                 },
                 {
                   text: 'Выйти на всех устройствах',
-                  onClick: () => logoutAll(),
+                  onClick: () => {
+                    logoutAll()
+                  },
                   color: 'outlined'
                 }
               ]

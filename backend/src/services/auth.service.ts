@@ -184,7 +184,7 @@ class AuthService {
       return apiError(ERROR_CODES.USER.NOT_FOUND, 'Пользователь не найден')
     }
 
-    await TokenService.removeAllExceptCurrent(refreshToken, userId)
+    await TokenService.removeAllExceptCurrent(userId, refreshToken)
   }
 }
 

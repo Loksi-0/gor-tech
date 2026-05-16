@@ -1,0 +1,32 @@
+@use '@/app/styles/helpers' as *;
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(30, 20);
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    margin-left: rem(5);
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: row;
+    column-gap: rem(5);
+    align-items: center;
+
+    &.tile {
+      margin-block: rem(10);
+    }
+  }
+
+  &__name {
+    color: var(--color-dark-10);
+  }
+
+  &__button {
+    align-self: start;
+  }
+}

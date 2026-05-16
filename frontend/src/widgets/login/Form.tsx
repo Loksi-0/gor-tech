@@ -26,10 +26,15 @@ const Form = () => {
 
   const onSubmit = (data: AuthSchema.Login) => {
     login(data, {
-      onSuccess: () => {
-        const hasOrders = orderStore.products.length >= 1
-        const target = hasOrders ? PAGES.ORDER : PAGES.ACCOUNT
-        window.location.href = target
+      onSuccess: (d) => {
+        if (d.user.role === 'user') {
+          const hasOrders = orderStore.products.length >= 1
+          const target = hasOrders ? PAGES.ORDER : PAGES.ACCOUNT
+
+          window.location.href = target
+        } else {
+          window.location.href = PAGES.ADMIN
+        }
       }
     })
   }

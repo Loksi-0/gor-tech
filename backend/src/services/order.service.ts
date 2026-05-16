@@ -58,6 +58,18 @@ class OrderService {
     return ordersDto
   }
 
+  getActive = async () => {
+    const orders = await Order.find({
+      status: {
+        $in: ['new', 'confirmed', 'waiting-for-payment', 'paid', 'working']
+      }
+    })
+
+    const ordersDto = await Promise.all(orders.map((o) => OrderDto.populate(o)))
+
+    return ordersDto
+  }
+
   getOne = async (id: string) => {
     const order = await Order.findById(id)
 

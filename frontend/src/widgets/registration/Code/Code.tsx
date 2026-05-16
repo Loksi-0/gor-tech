@@ -52,11 +52,17 @@ const Code = () => {
         code: data.code
       },
       {
-        onSuccess: () => {
+        onSuccess: (d) => {
           registrationStore.clearTempData()
-          const hasOrders = orderStore.products.length >= 1
-          const target = hasOrders ? PAGES.ORDER : PAGES.ACCOUNT
-          window.location.href = target
+
+          if (d.user.role === 'user') {
+            const hasOrders = orderStore.products.length >= 1
+            const target = hasOrders ? PAGES.ORDER : PAGES.ACCOUNT
+
+            window.location.href = target
+          } else {
+            window.location.href = PAGES.ADMIN
+          }
         }
       }
     )

@@ -7,6 +7,7 @@ import { useEffect, type PropsWithChildren } from 'react'
 import { Toaster } from 'sonner'
 import { inertStore } from '@/stores/inert.store'
 import ChoiceModal from '@/components/ChoiceModal'
+import AskFieldModal from '@/components/AskFieldModal/AskFieldModal'
 
 const App = observer(({ children }: PropsWithChildren) => {
   useEffect(() => {
@@ -35,6 +36,7 @@ const App = observer(({ children }: PropsWithChildren) => {
       <div id='modal-root'>
         <ConfirmModal />
         <ChoiceModal />
+        <AskFieldModal />
       </div>
     </>
   )

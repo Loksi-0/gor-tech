@@ -1,6 +1,6 @@
 'use client'
 
-import { useOrders } from '@/api/query/order/useOrders'
+import { useUserOrders } from '@/api/query/order/useUserOrders'
 import { observer } from 'mobx-react-lite'
 import { useState } from 'react'
 import OrderCard from './OrderCard/OrderCard'
@@ -10,7 +10,7 @@ import Preloader from '@/components/Preloader'
 import ErrorMessage from '@/components/ErrorMessage'
 
 const Orders = observer(() => {
-  const { data: orders, error } = useOrders()
+  const { data: orders, error } = useUserOrders()
   const [page, setPage] = useState<'active' | 'history'>('active')
 
   if (!orders) {
