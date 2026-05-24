@@ -4,7 +4,8 @@ import type { ProductSchema } from '../validation/index.js'
 import apiError from '../helpers/apiError.js'
 import ERROR_CODES from '../../shared/constants/errorCodes.js'
 import ProductDto from '../dtos/productDto.js'
-import { deleteFile, saveFile } from '../helpers/saveFile.js'
+import { deleteFile } from '../helpers/saveFile.js'
+import { compressAndSaveImage } from '../helpers/compressAndSaveImage.js'
 
 class ProductService {
   getAll = async (query: ProductSchema.Query) => {
@@ -57,7 +58,7 @@ class ProductService {
       )
     }
 
-    const imageLink = await saveFile(image, imageName, 'products')
+    const imageLink = await compressAndSaveImage(image, imageName, 'products')
 
     const product = await Product.create({
       name,
@@ -98,7 +99,7 @@ class ProductService {
 
     if (image && imageName) {
       await deleteFile(product.image)
-      const imageLink = await saveFile(image, imageName, 'products')
+      const imageLink = await compressAndSaveImage(image, imageName, 'products')
 
       product.image = imageLink
     }

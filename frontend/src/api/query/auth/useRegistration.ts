@@ -8,9 +8,10 @@ import generateFingerprint from '../../generateFingerprint'
 import authStore from '@/stores/auth.store'
 import { QUERY_KEYS } from '@/constants'
 import { setAccessToken } from '@/api/accessToken'
+import { useInvalidateQueries } from '@/shared/hooks/useInvalidateQueries'
 
 export const useRegistration = () => {
-  const queryClient = useQueryClient()
+  const invalidateQueries = useInvalidateQueries(QUERY_KEYS.ME)
 
   const response = useMutation({
     mutationFn: async (data: validation.AuthSchema.Registration) => {
@@ -20,7 +21,7 @@ export const useRegistration = () => {
     onSuccess: async (data) => {
       authStore.setAuth(true)
       setAccessToken(data.accessToken)
-      await queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.USER] })
+      await invalidateQueries()
     }
   })
 

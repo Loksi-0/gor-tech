@@ -6,6 +6,7 @@ import Button from '@/components/Button'
 import cx from 'clsx'
 import { orderStore } from '@/stores/order.store'
 import CounterButton from '@/components/CounterButton'
+import List from '@/components/List'
 
 type ProductModalProps = {
   product: Product
@@ -30,17 +31,7 @@ const ProductModal = (props: ProductModalProps) => {
       <div className={styles.modal__body}>
         <div className={styles.modal__content}>
           <h3>{product.name}</h3>
-          <ul className={styles.modal__list}>
-            {product.specs.map((p, index) => (
-              <li
-                key={index}
-                className={styles.modal__item}
-              >
-                <p>{p.name}</p>
-                <p className={styles.modal__value}>{p.value}</p>
-              </li>
-            ))}
-          </ul>
+          <List items={product.specs} />
         </div>
         <div className={styles.modal__bottom}>
           <div className={styles.modal__cost}>

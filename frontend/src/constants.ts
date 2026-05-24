@@ -1,3 +1,5 @@
+import type { PlainOrder } from './types/entities'
+
 export const PAGES = {
   HOME: '/',
   CATALOG: '/catalog',
@@ -31,14 +33,36 @@ export const API = {
 }
 
 export const QUERY_KEYS = {
-  USER: 'user',
-  ORDERS: 'orders',
-  CATEGORIES: 'categories',
-  PRODUCTS: 'products',
-  DISTRICTS: 'districts',
-  TARIFFS: 'tariffs',
-  CMS: 'cms'
+  ME: ['me'],
+  USERS: ['users'],
+  MANAGERS: ['managers'],
+  ORDERS: ['orders'],
+  USER_ORDERS: ['orders', 'user'],
+  ACTIVE_ORDERS: ['orders', 'active'],
+  CATEGORIES: ['categories'],
+  PRODUCTS: ['products'],
+  DISTRICTS: ['districts'],
+  TARIFFS: ['tariffs'],
+  CALLS: ['calls'],
+  ACTIVE_CALLS: ['calls', 'active'],
+  CMS: ['cms'],
+
+  CATEGORY: (key: unknown) => ['categories', key],
+  ORDER: (key: unknown) => ['orders', key],
+  PRODUCT: (key: unknown) => ['products', key],
+  TARIFF: (key: unknown) => ['products', key]
 }
+
+export const STATUS_FLOW: Record<PlainOrder['status'], PlainOrder['status'][]> =
+  {
+    new: ['confirmed', 'canceled'],
+    confirmed: ['waiting-for-payment', 'canceled'],
+    'waiting-for-payment': ['paid', 'canceled'],
+    paid: ['working', 'canceled'],
+    working: ['finished'],
+    finished: [],
+    canceled: []
+  }
 
 export const CSS_VARIABLES = {
   COLOR: {
@@ -53,6 +77,7 @@ export const CSS_VARIABLES = {
     gray10: '#e1e1e1',
 
     accent: '#f5a623',
+    accent10: '#fffcf7',
 
     blue: '#1a3e5c',
     blue10: '#264864',

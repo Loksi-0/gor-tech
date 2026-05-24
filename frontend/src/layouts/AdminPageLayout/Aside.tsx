@@ -17,6 +17,7 @@ import Button from '@/components/Button'
 import Menu from '@/icons/Menu'
 import cx from 'clsx'
 import useMedia from '@/shared/hooks/useMedia'
+import LogoutButton from '@/components/LogoutButton'
 
 type AsideProps = {
   role: string
@@ -43,125 +44,135 @@ const Aside = (props: AsideProps) => {
           { [styles.expanded]: isExpanded }
         ])}
       >
-        <Button
-          className={styles.layout__button}
-          color='icon'
-          onClick={() => {
-            setIsExpanded((prev) => !prev)
-          }}
+        <div className={styles.layout__content}>
+          <Button
+            className={styles.layout__button}
+            color='icon'
+            onClick={() => {
+              setIsExpanded((prev) => !prev)
+            }}
+          >
+            <Menu />
+          </Button>
+          <nav className={styles.layout__nav}>
+            <Link
+              className={styles.layout__link}
+              href={ADMIN_PAGES.ORDERS}
+            >
+              <Marker />
+              <p
+                className={cx(styles.layout__title, [
+                  { [styles.expanded]: isExpanded }
+                ])}
+              >
+                Заявки
+              </p>
+            </Link>
+            <Link
+              className={styles.layout__link}
+              href={ADMIN_PAGES.CALLS}
+            >
+              <Phone />
+              <p
+                className={cx(styles.layout__title, [
+                  { [styles.expanded]: isExpanded }
+                ])}
+              >
+                Звонки
+              </p>
+            </Link>
+            <Link
+              className={styles.layout__link}
+              href={ADMIN_PAGES.CATEGORIES}
+            >
+              <Grid />
+              <p
+                className={cx(styles.layout__title, [
+                  { [styles.expanded]: isExpanded }
+                ])}
+              >
+                Категории
+              </p>
+            </Link>
+            <Link
+              className={styles.layout__link}
+              href={ADMIN_PAGES.PRODUCTS}
+            >
+              <Truck />
+              <p
+                className={cx(styles.layout__title, [
+                  { [styles.expanded]: isExpanded }
+                ])}
+              >
+                Техника
+              </p>
+            </Link>
+            <Link
+              className={styles.layout__link}
+              href={ADMIN_PAGES.TARIFFS}
+            >
+              <Tags />
+              <p
+                className={cx(styles.layout__title, [
+                  { [styles.expanded]: isExpanded }
+                ])}
+              >
+                Тарифы
+              </p>
+            </Link>
+            {role === 'admin' && (
+              <>
+                <Link
+                  className={styles.layout__link}
+                  href={ADMIN_PAGES.USERS}
+                >
+                  <Users />
+                  <p
+                    className={cx(styles.layout__title, [
+                      { [styles.expanded]: isExpanded }
+                    ])}
+                  >
+                    Пользователи
+                  </p>
+                </Link>
+                <Link
+                  className={styles.layout__link}
+                  href={ADMIN_PAGES.MANAGERS}
+                >
+                  <IdCard />
+                  <p
+                    className={cx(styles.layout__title, [
+                      { [styles.expanded]: isExpanded }
+                    ])}
+                  >
+                    Менеджеры
+                  </p>
+                </Link>
+              </>
+            )}
+            <Link
+              className={styles.layout__link}
+              href={ADMIN_PAGES.CMS}
+            >
+              <Picture />
+              <p
+                className={cx(styles.layout__title, [
+                  { [styles.expanded]: isExpanded }
+                ])}
+              >
+                CMS
+              </p>
+            </Link>
+          </nav>
+        </div>
+        <LogoutButton
+          className={cx(styles.layout__logout, [
+            { [styles.expanded]: isExpanded }
+          ])}
+          color='filled'
         >
-          <Menu />
-        </Button>
-        <nav className={styles.layout__nav}>
-          <Link
-            className={styles.layout__link}
-            href={ADMIN_PAGES.ORDERS}
-          >
-            <Marker />
-            <p
-              className={cx(styles.layout__title, [
-                { [styles.expanded]: isExpanded }
-              ])}
-            >
-              Заявки
-            </p>
-          </Link>
-          <Link
-            className={styles.layout__link}
-            href={ADMIN_PAGES.CALLS}
-          >
-            <Phone />
-            <p
-              className={cx(styles.layout__title, [
-                { [styles.expanded]: isExpanded }
-              ])}
-            >
-              Звонки
-            </p>
-          </Link>
-          <Link
-            className={styles.layout__link}
-            href={ADMIN_PAGES.CATEGORIES}
-          >
-            <Grid />
-            <p
-              className={cx(styles.layout__title, [
-                { [styles.expanded]: isExpanded }
-              ])}
-            >
-              Категории
-            </p>
-          </Link>
-          <Link
-            className={styles.layout__link}
-            href={ADMIN_PAGES.PRODUCTS}
-          >
-            <Truck />
-            <p
-              className={cx(styles.layout__title, [
-                { [styles.expanded]: isExpanded }
-              ])}
-            >
-              Техника
-            </p>
-          </Link>
-          <Link
-            className={styles.layout__link}
-            href={ADMIN_PAGES.TARIFFS}
-          >
-            <Tags />
-            <p
-              className={cx(styles.layout__title, [
-                { [styles.expanded]: isExpanded }
-              ])}
-            >
-              Тарифы
-            </p>
-          </Link>
-          {role === 'admin' && (
-            <>
-              <Link
-                className={styles.layout__link}
-                href={ADMIN_PAGES.USERS}
-              >
-                <Users />
-                <p
-                  className={cx(styles.layout__title, [
-                    { [styles.expanded]: isExpanded }
-                  ])}
-                >
-                  Пользователи
-                </p>
-              </Link>
-              <Link
-                className={styles.layout__link}
-                href={ADMIN_PAGES.MANAGERS}
-              >
-                <IdCard />
-                <p
-                  className={cx(styles.layout__title, [
-                    { [styles.expanded]: isExpanded }
-                  ])}
-                >
-                  Менеджеры
-                </p>
-              </Link>
-            </>
-          )}
-          <Link
-            className={styles.layout__link}
-            href={ADMIN_PAGES.CMS}
-          >
-            <Picture />
-            <p
-              className={cx(styles.layout__title, [
-                { [styles.expanded]: isExpanded }
-              ])}
-            >
-              CMS
-            </p>
-          </Link>
-        </nav>
+          Выйти
+        </LogoutButton>
       </aside>
       <div className={styles.layout__margin}></div>
     </>

@@ -14,7 +14,11 @@ export const getOne = (id: string) => {
 }
 
 export const getManagers = () => {
-  return users.get<UserResponse['getManagers']>('')
+  return users.get<UserResponse['getManagers']>('/managers')
+}
+
+export const getUsers = () => {
+  return users.get<UserResponse['getUsers']>('/users')
 }
 
 export const update = (data: validation.UserSchema.Update) => {

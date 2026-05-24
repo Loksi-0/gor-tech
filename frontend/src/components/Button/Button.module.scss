@@ -64,6 +64,18 @@
   color: var(--color-dark);
 }
 
+.redPale {
+  border: var(--border);
+  border-color: var(--color-red);
+  background-color: var(--color-red-10);
+}
+
+.green {
+  border: var(--border);
+  border-color: var(--color-green);
+  background-color: var(--color-green-10);
+}
+
 .icon {
   padding: 0;
   border-radius: rem(100);

@@ -2,7 +2,7 @@
 'use client'
 
 import styles from './Modal.module.scss'
-import type { PropsWithChildren } from 'react'
+import { createContext, type PropsWithChildren } from 'react'
 import { createPortal } from 'react-dom'
 import cx from 'clsx'
 import useModal from './useModal'
@@ -22,6 +22,8 @@ type ModalProps = PropsWithChildren<{
   className?: string
   fixedHeight?: boolean
 }>
+
+export const ModalContext = createContext<ModalProps | null>(null)
 
 const Modal = observer((props: ModalProps) => {
   const {
@@ -43,48 +45,50 @@ const Modal = observer((props: ModalProps) => {
   }
 
   return createPortal(
-    <div
-      ref={overlayRef}
-      className={cx(styles.modal, [{ [styles.closing]: isClosing }])}
-      onClick={(e) => {
-        if (
-          e.target === overlayRef?.current ||
-          e.target === containerRef?.current
-        ) {
-          closeModal()
-        }
-      }}
-    >
+    <ModalContext.Provider value={props}>
       <div
-        ref={containerRef}
-        className={cx(styles.modal__container, 'container', [
-          { [styles.fixedHeight]: fixedHeight }
-        ])}
+        ref={overlayRef}
+        className={cx(styles.modal, [{ [styles.closing]: isClosing }])}
+        onClick={(e) => {
+          if (
+            e.target === overlayRef?.current ||
+            e.target === containerRef?.current
+          ) {
+            closeModal()
+          }
+        }}
       >
         <div
-          className={cx(styles.modal__inner, className, [
+          ref={containerRef}
+          className={cx(styles.modal__container, 'container', [
             { [styles.fixedHeight]: fixedHeight }
           ])}
         >
-          <header className={styles.modal__header}>
-            <div className={styles.modal__headerBody}>
-              {inOrder && <OrderLabel status={modalStore.orderStatus} />}
-              <h1 className='h3'>{title}</h1>
+          <div
+            className={cx(styles.modal__inner, className, [
+              { [styles.fixedHeight]: fixedHeight }
+            ])}
+          >
+            <header className={styles.modal__header}>
+              <div className={styles.modal__headerBody}>
+                {inOrder && <OrderLabel status={modalStore.orderStatus} />}
+                <h1 className='h3'>{title}</h1>
+              </div>
+              <Button
+                className={styles.modal__headerButton}
+                color='icon'
+                onClick={closeModal}
+              >
+                <Cross />
+              </Button>
+            </header>
+            <div className={cx(styles.modal__body, 'hide-scrollbar')}>
+              {children}
             </div>
-            <Button
-              className={styles.modal__headerButton}
-              color='icon'
-              onClick={closeModal}
-            >
-              <Cross />
-            </Button>
-          </header>
-          <div className={cx(styles.modal__body, 'hide-scrollbar')}>
-            {children}
           </div>
         </div>
       </div>
-    </div>,
+    </ModalContext.Provider>,
     modalRoot
   )
 })

@@ -1,0 +1,57 @@
+@use '@/app/styles/helpers' as *;
+
+.container {
+  transition-duration: var(--transition-duration);
+}
+
+.list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border: var(--border);
+  border-radius: var(--border-radius-small);
+  background-color: var(--color-white);
+  transition-duration: var(--transition-duration);
+
+  &.error {
+    border-color: var(--color-red);
+    background-color: var(--color-red-10);
+  }
+
+  &__item {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    &:not(:last-child) {
+      border-bottom: var(--border);
+    }
+  }
+
+  &__name {
+    border-right: var(--border);
+    padding: fluid(10, 5) fluid(20, 15);
+    width: 35%;
+    outline: none;
+    overflow: hidden;
+  }
+
+  &__value {
+    border-right: var(--border);
+    padding: fluid(10, 5) fluid(20, 15);
+    width: 100%;
+    outline: none;
+  }
+
+  &__button {
+    @include square(fluid(35, 25));
+
+    margin: rem(5);
+    flex-shrink: 0;
+  }
+
+  &__error {
+    color: var(--color-red);
+  }
+}

@@ -32,7 +32,7 @@ export const CreateSchema = z.object({
   products: z
     .array(
       z.object({
-        id: objectIdSchema,
+        id: objectIdSchema(),
         amount: z
           .number('Количество техники не указано')
           .int('Только целые числа')
@@ -45,17 +45,17 @@ export const CreateSchema = z.object({
 export type Create = z.infer<typeof CreateSchema>
 
 export const ConfirmSchema = z.object({
-  orderId: objectIdSchema
+  orderId: objectIdSchema()
 })
 export type Confirm = z.infer<typeof ConfirmSchema>
 
 export const CancelSchema = z.object({
-  orderId: objectIdSchema
+  orderId: objectIdSchema()
 })
 export type Cancel = z.infer<typeof CancelSchema>
 
 export const ChangeSchema = z.object({
-  orderId: objectIdSchema,
+  orderId: objectIdSchema(),
   updates: z.object({
     address: z.string().optional(),
     workDate: timestampSchema.optional()
@@ -64,7 +64,7 @@ export const ChangeSchema = z.object({
 export type Change = z.infer<typeof ChangeSchema>
 
 export const ChangeStatusSchema = z.object({
-  orderId: objectIdSchema,
+  orderId: objectIdSchema(),
   status: z.literal([
     'new',
     'confirmed',
@@ -78,13 +78,13 @@ export const ChangeStatusSchema = z.object({
 export type ChangeStatus = z.infer<typeof ChangeStatusSchema>
 
 export const ChangeManagerSchema = z.object({
-  managerId: objectIdSchema,
-  orderId: objectIdSchema
+  managerId: objectIdSchema(),
+  orderId: objectIdSchema()
 })
 export type ChangeManager = z.infer<typeof ChangeManagerSchema>
 
 export const SetDocumentSchema = z.object({
-  orderId: objectIdSchema,
+  orderId: objectIdSchema(),
   file: fileSchema('pdf', 20_000_000),
   fileName: stringSchema('Введите название файла')
 })

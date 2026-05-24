@@ -1,7 +1,7 @@
 import ERROR_CODES from '../../shared/constants/errorCodes.js'
 import CmsDto from '../dtos/cmsDto.js'
 import apiError from '../helpers/apiError.js'
-import { saveFile } from '../helpers/saveFile.js'
+import { compressAndSaveImage } from '../helpers/compressAndSaveImage.js'
 import Cms from '../models/Cms.js'
 import type { CmsSchema } from '../validation/index.js'
 
@@ -130,7 +130,7 @@ class CmsService {
 
     const cms = await this.get()
 
-    const imageLink = await saveFile(image, imageName, 'cms')
+    const imageLink = await compressAndSaveImage(image, imageName, 'cms')
 
     cms.heroImage = imageLink
     await cms.save()

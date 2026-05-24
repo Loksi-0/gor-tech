@@ -2,15 +2,16 @@
 
 import { OrdersService } from '@/api/services'
 import { QUERY_KEYS } from '@/constants'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useInvalidateQueries } from '@/shared/hooks/useInvalidateQueries'
+import { useMutation } from '@tanstack/react-query'
 
 export const useCreateOrder = () => {
-  const queryClient = useQueryClient()
+  const invalidateQueries = useInvalidateQueries(QUERY_KEYS.ORDERS)
 
   const response = useMutation({
     mutationFn: OrdersService.create,
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.ORDERS] })
+      await invalidateQueries()
     }
   })
 

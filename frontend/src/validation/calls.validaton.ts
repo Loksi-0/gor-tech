@@ -8,7 +8,7 @@ export const CreateSchema = z.object({
 export type Create = z.infer<typeof CreateSchema>
 
 export const SetIsDoneSchema = z.object({
-  id: objectIdSchema,
+  id: objectIdSchema(),
   isDone: z.boolean('Значение не указано')
 })
 export type SetIsDone = z.infer<typeof SetIsDoneSchema>

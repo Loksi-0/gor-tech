@@ -7,7 +7,7 @@ import { OrdersService } from '../../services'
 
 export const useUserOrders = () => {
   const response = useQuery({
-    queryKey: [QUERY_KEYS.ORDERS, QUERY_KEYS.USER],
+    queryKey: QUERY_KEYS.USER_ORDERS,
     queryFn: OrdersService.getAllByUser,
     enabled: authStore.isAuth,
     retry: true,

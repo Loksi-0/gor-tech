@@ -1,0 +1,41 @@
+@use '@/app/styles/helpers' as *;
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(20, 10);
+  padding: fluid(10, 5);
+
+  p {
+    @include fluid-text(16, 14);
+
+    margin: 0;
+  }
+
+  &__status {
+    align-self: start;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(10);
+  }
+
+  &__item {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: row;
+    column-gap: fluid(15, 7);
+    justify-content: space-between;
+  }
+
+  &__name {
+    font-weight: 600;
+  }
+
+  &__value {
+    flex-shrink: 0;
+    text-align: end;
+  }
+}

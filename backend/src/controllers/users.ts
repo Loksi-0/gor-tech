@@ -18,6 +18,18 @@ users.get('/', protectMiddleware, passManagerAndAbove, async (c) => {
   return c.json(response)
 })
 
+users.get('/managers', protectMiddleware, passManagerAndAbove, async (c) => {
+  const response = await UserService.getManagers()
+
+  return c.json(response)
+})
+
+users.get('/users', protectMiddleware, passManagerAndAbove, async (c) => {
+  const response = await UserService.getUsers()
+
+  return c.json(response)
+})
+
 users.get(
   '/:id',
   protectMiddleware,
@@ -31,12 +43,6 @@ users.get(
     return c.json(response)
   }
 )
-
-users.get('/managers', protectMiddleware, passManagerAndAbove, async (c) => {
-  const response = await UserService.getManagers()
-
-  return c.json(response)
-})
 
 users.put(
   '/update',

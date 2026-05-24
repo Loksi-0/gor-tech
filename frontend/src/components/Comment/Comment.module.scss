@@ -1,0 +1,12 @@
+@use '@/app/styles/helpers' as *;
+
+.comment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  padding: fluid(15, 10) fluid(30, 20);
+  background-color: var(--color-light);
+  border: var(--border);
+  border-radius: rem(10);
+}

@@ -13,18 +13,42 @@ import { observer } from 'mobx-react-lite'
 import { orderStore } from '@/stores/order.store'
 import CounterButton from '../CounterButton'
 import { useState } from 'react'
+import EditProductModal from './EditProductModal/EditProductModal'
+import { confirmStore } from '@/stores/confirm.store'
+import { useRemoveProduct } from '@/api/query/product/useRemoveProduct'
 
 type ProductCardProps = {
   product: Product
   onOrderButtonClick?: () => void
+  editable?: boolean
   style?: 'default' | 'rounded'
 }
 
 const ProductCard = observer((props: ProductCardProps) => {
-  const { product, style = 'default', onOrderButtonClick } = props
+  const {
+    product,
+    style = 'default',
+    editable = false,
+    onOrderButtonClick
+  } = props
 
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const productFromStore = orderStore.getProduct(product.id)
+  const { mutate: remove, isPending: isRemovePending } = useRemoveProduct()
+
+  const onRemove = async () => {
+    const isConfirmed = await confirmStore.ask({
+      title: 'Удалить технику?',
+      buttonText: 'Удалить'
+    })
+
+    if (!isConfirmed) {
+      return
+    }
+
+    remove(product.id)
+  }
 
   return (
     <>
@@ -39,6 +63,15 @@ const ProductCard = observer((props: ProductCardProps) => {
           onOrderButtonClick={onOrderButtonClick}
           product={product}
         />
+      </Modal>
+      <Modal
+        isOpen={isEditModalOpen}
+        title='Изменение товара'
+        onClose={() => {
+          closeModal(setIsEditModalOpen)
+        }}
+      >
+        <EditProductModal product={product} />
       </Modal>
       <div
         className={cx(styles.card, [
@@ -75,34 +108,69 @@ const ProductCard = observer((props: ProductCardProps) => {
           </li>
         </ul>
         <div className={styles.card__buttons}>
-          <Button
-            color='outlined'
-            onClick={() => {
-              openModal(setIsModalOpen)
-            }}
-            small
-          >
-            Подробнее
-          </Button>
-          {productFromStore ? (
-            <CounterButton
-              color='filled'
-              onIncrease={() => {
-                orderStore.increase(productFromStore.id)
-              }}
-              onDecrease={() => {
-                orderStore.decrease(productFromStore.id)
-              }}
-              count={productFromStore.amount}
-            />
+          {editable ? (
+            <>
+              <Button
+                color='outlined'
+                onClick={() => {
+                  openModal(setIsModalOpen)
+                }}
+                small
+              >
+                Подробнее
+              </Button>
+              <Button
+                color='filled'
+                onClick={() => {
+                  openModal(setIsEditModalOpen)
+                }}
+                small
+              >
+                Изменить
+              </Button>
+              <Button
+                color='redPale'
+                loading={isRemovePending}
+                onClick={() => {
+                  void onRemove()
+                }}
+                small
+              >
+                Удалить
+              </Button>
+            </>
           ) : (
-            <Button
-              color='filled'
-              onClick={onOrderButtonClick}
-              small
-            >
-              Заказать
-            </Button>
+            <>
+              <Button
+                color='outlined'
+                onClick={() => {
+                  openModal(setIsModalOpen)
+                }}
+                small
+              >
+                Подробнее
+              </Button>
+              {productFromStore ? (
+                <CounterButton
+                  color='filled'
+                  onIncrease={() => {
+                    orderStore.increase(productFromStore.id)
+                  }}
+                  onDecrease={() => {
+                    orderStore.decrease(productFromStore.id)
+                  }}
+                  count={productFromStore.amount}
+                />
+              ) : (
+                <Button
+                  color='filled'
+                  onClick={onOrderButtonClick}
+                  small
+                >
+                  Заказать
+                </Button>
+              )}
+            </>
           )}
         </div>
       </div>

@@ -33,6 +33,14 @@ class UserService {
     return managersDto
   }
 
+  getUsers = async () => {
+    const managers = await User.find({ role: 'user' })
+
+    const managersDto = managers.map((m) => new UserDto(m))
+
+    return managersDto
+  }
+
   update = async (userId: string, updates: UserSchema.Update) => {
     const user = await User.findByIdAndUpdate(userId, updates, {
       returnDocument: 'after',

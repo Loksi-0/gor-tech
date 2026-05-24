@@ -1,0 +1,55 @@
+@use '@/app/styles/helpers' as *;
+
+.search {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(20, 10);
+
+  &__header {
+    position: relative;
+    height: fluid(60, 40);
+  }
+
+  &__input {
+    border: var(--border);
+    border-radius: var(--border-radius);
+    background-color: var(--color-white);
+    width: 100%;
+    height: 100%;
+    padding: rem(10) rem(20);
+  }
+
+  &__icon {
+    @include square(fluid(35, 25));
+
+    position: absolute;
+    right: fluid(20, 15);
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(5);
+    width: 100%;
+
+    &.empty {
+      height: rem(300);
+      border: var(--border);
+      border-radius: var(--border-radius);
+      position: relative;
+      user-select: none;
+
+      &::after {
+        position: absolute;
+        content: 'По вашим параметрам ничего не найдено';
+        color: var(--color-dark-10);
+        top: 50%;
+        left: 50%;
+        translate: -50% -50%;
+      }
+    }
+  }
+}

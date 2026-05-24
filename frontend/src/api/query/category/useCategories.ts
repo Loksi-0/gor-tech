@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 
 export const useCategories = () => {
   const response = useQuery({
-    queryKey: [QUERY_KEYS.CATEGORIES],
+    queryKey: QUERY_KEYS.CATEGORIES,
     queryFn: CategoriesService.getAll,
     retry: true,
     staleTime: Infinity

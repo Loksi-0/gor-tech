@@ -56,28 +56,30 @@ class MailService {
     status: OrderDocument['status'],
     orderNumber: string
   ) => {
-    const user = await User.findById(userId)
+    try {
+      const user = await User.findById(userId)
 
-    if (!user) {
-      return apiError(
-        ERROR_CODES.USER.NOT_FOUND,
-        'Пользователь заказа не найден'
-      )
-    }
+      if (!user) {
+        return apiError(
+          ERROR_CODES.USER.NOT_FOUND,
+          'Пользователь заказа не найден'
+        )
+      }
 
-    const html = NewStatusMail({ status, number: orderNumber }).toString()
+      const html = NewStatusMail({ status, number: orderNumber }).toString()
 
-    const mail = (await this.transporter.sendMail({
-      from: getEnv('SMTP_USER'),
-      to: user.email,
-      subject: `Заказ №${orderNumber} сменил статус на "${statusData[status].title}"`,
-      text: '',
-      html
-    })) as SMTPTransport.SentMessageInfo
+      const mail = (await this.transporter.sendMail({
+        from: getEnv('SMTP_USER'),
+        to: user.email,
+        subject: `Заказ №${orderNumber} сменил статус на "${statusData[status].title}"`,
+        text: '',
+        html
+      })) as SMTPTransport.SentMessageInfo
 
-    if (getEnv('SMTP_HOST').includes('ethereal')) {
-      console.log('Preview URL: %s', nodemailer.getTestMessageUrl(mail))
-    }
+      if (getEnv('SMTP_HOST').includes('ethereal')) {
+        console.log('Preview URL: %s', nodemailer.getTestMessageUrl(mail))
+      }
+    } catch {}
   }
 }
 

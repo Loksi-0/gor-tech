@@ -7,21 +7,17 @@ import UserSkeleton from './UserSkeleton/UserSkeleton'
 import { useMe } from '@/api/query/auth/useMe'
 import { toast } from 'sonner'
 import useMedia from '@/shared/hooks/useMedia'
-import { choiceStore } from '@/stores/choice.store'
-import { useLogoutCurrent } from '@/api/query/auth/useLogoutCurrent'
-import { useLogoutAll } from '@/api/query/auth/useLogoutAll'
 import Modal from '@/components/Modal'
 import EditModal from './EditModal/EditModal'
 import { useState } from 'react'
 import { closeModal, openModal } from '@/shared/functions/manageModal'
 import { useRouter } from 'next/navigation'
 import { PAGES } from '@/constants'
+import LogoutButton from '@/components/LogoutButton'
 
 const User = observer(() => {
   const { data: user, error } = useMe()
   const { isMobile, isMobileSmall } = useMedia()
-  const { mutate: logoutCurrent } = useLogoutCurrent()
-  const { mutate: logoutAll } = useLogoutAll()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const router = useRouter()
 
@@ -81,32 +77,7 @@ const User = observer(() => {
         >
           {isMobile || isMobileSmall ? 'Ред. профиль' : 'Редактировать профиль'}
         </Button>
-        <Button
-          color='outlined'
-          onClick={() => {
-            choiceStore.ask({
-              title: 'Выйти из аккаунта?',
-              options: [
-                {
-                  text: 'Выйти на этом устройстве',
-                  onClick: () => {
-                    logoutCurrent()
-                  },
-                  color: 'filled'
-                },
-                {
-                  text: 'Выйти на всех устройствах',
-                  onClick: () => {
-                    logoutAll()
-                  },
-                  color: 'outlined'
-                }
-              ]
-            })
-          }}
-        >
-          Выйти из аккаунта
-        </Button>
+        <LogoutButton color='outlined'>Выйти из аккаунта</LogoutButton>
       </div>
     </section>
   )

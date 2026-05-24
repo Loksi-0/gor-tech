@@ -2,7 +2,7 @@ export const formatTimestamp = (ms: number) => {
   const date = new Date(ms)
   const formattedDate = date
     .toLocaleString('ru-RU')
-    .replace(',', '')
+    .replaceAll(',', '')
     .slice(0, -3)
 
   return formattedDate

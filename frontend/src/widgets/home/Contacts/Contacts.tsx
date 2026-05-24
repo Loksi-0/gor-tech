@@ -18,7 +18,7 @@ const Contacts = catchError(
           href={`mailto:${cms.email}`}
           className={styles.contacts__body}
         >
-          <h2>{cms.email}</h2>
+          <h2 className={styles.contacts__email}>{cms.email}</h2>
         </a>
       </section>
     )

@@ -13,6 +13,10 @@ export const getOne = (id: string) => {
   return calls.get<CallsResponse['getOne']>(`/${id}`)
 }
 
+export const getActive = () => {
+  return calls.get<CallsResponse['getActive']>('/active')
+}
+
 export const create = (data: CallSchema.Create) => {
   return calls.post<CallsResponse['create']>('', data)
 }

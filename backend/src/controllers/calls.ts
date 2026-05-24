@@ -15,6 +15,12 @@ calls.get('/', protectMiddleware, passManagerAndAbove, async (c) => {
   return c.json(calls)
 })
 
+calls.get('/active', protectMiddleware, passManagerAndAbove, async (c) => {
+  const calls = await callService.getActive()
+
+  return c.json(calls)
+})
+
 calls.get(
   '/:id',
   protectMiddleware,
@@ -29,13 +35,18 @@ calls.get(
   }
 )
 
-calls.post('/', rateLimit(1, 2), validate('json', CallSchema.CreateSchema), async (c) => {
-  const data = c.req.valid('json')
+calls.post(
+  '/',
+  rateLimit(1, 2),
+  validate('json', CallSchema.CreateSchema),
+  async (c) => {
+    const data = c.req.valid('json')
 
-  const response = await callService.create(data)
+    const response = await callService.create(data)
 
-  return c.json(response)
-})
+    return c.json(response)
+  }
+)
 
 calls.put('/', validate('json', CallSchema.SetIsDoneSchema), async (c) => {
   const data = c.req.valid('json')

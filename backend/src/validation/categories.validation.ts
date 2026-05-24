@@ -10,7 +10,7 @@ const CreateJSONSchema = z.object({
 })
 
 export const CreateFormSchema = z.object({
-  image: fileSchema('image', 5_000_000),
+  image: fileSchema('image', 10_000_000),
   imageName: stringSchema('Название изображения не указано'),
   data: stringSchema('Данные не указаны')
     .transform(jsonParse)
@@ -25,7 +25,7 @@ const UpdateJSONSchema = z.object({
 
 export const UpdateFormSchema = z
   .object({
-    image: fileSchema('image', 5_000_000).optional(),
+    image: fileSchema('image', 10_000_000).optional(),
     imageName: stringSchema().optional(),
     data: stringSchema('Данные не указаны')
       .transform(jsonParse)

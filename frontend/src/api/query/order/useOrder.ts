@@ -5,18 +5,23 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { OrdersService } from '../../services'
 import type { PopulatedOrder } from '@/types/entities'
 
-const useOrder = (orderId: string) => {
+export const useOrder = (orderId: string) => {
   const queryClient = useQueryClient()
 
   const response = useQuery({
-    queryKey: [QUERY_KEYS.ORDERS, orderId],
-    queryFn: () => OrdersService.getOneByUser(orderId),
+    queryKey: QUERY_KEYS.ORDER(orderId),
+    queryFn: () => OrdersService.getOne(orderId),
 
     initialData: () => {
-      const orders = queryClient.getQueryData<PopulatedOrder[]>([
+      const orders = queryClient.getQueryData<PopulatedOrder[]>(
         QUERY_KEYS.ORDERS
-      ])
-      return orders?.find((o) => o.id === orderId)
+      )
+      const activeOrders = queryClient.getQueryData<PopulatedOrder[]>(
+        QUERY_KEYS.ACTIVE_ORDERS
+      )
+      return orders
+        ? orders.find((o) => o.id === orderId)
+        : activeOrders?.find((o) => o.id === orderId)
     },
 
     initialDataUpdatedAt: 0
@@ -24,5 +29,3 @@ const useOrder = (orderId: string) => {
 
   return response
 }
-
-export default useOrder

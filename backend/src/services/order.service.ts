@@ -236,7 +236,7 @@ class OrderService {
       )
     }
 
-    await MailService.newStatus(order.userId, nextStatus, order.number)
+    void MailService.newStatus(order.userId, nextStatus, order.number)
     const orderDto = OrderDto.plain(order)
 
     return orderDto
@@ -261,8 +261,6 @@ class OrderService {
 
         if (role === 'user') {
           accessFilter.userId = userId
-        } else if (role === 'manager') {
-          accessFilter.managerId = userId
         }
 
         const statusObject = {
@@ -308,6 +306,9 @@ class OrderService {
             )
           }
         }
+
+        void MailService.newStatus(order.userId, nextStatus, order.number)
+
         return order
       })
 
@@ -392,6 +393,9 @@ class OrderService {
             )
           }
         }
+
+        void MailService.newStatus(order.userId, nextStatus, order.number)
+
         return order
       })
 
@@ -484,6 +488,7 @@ class OrderService {
       )
     }
 
+    void MailService.newStatus(order.userId, status, order.number)
     const orderDto = OrderDto.plain(order)
 
     return orderDto

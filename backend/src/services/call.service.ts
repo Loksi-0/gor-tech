@@ -24,6 +24,14 @@ class CallService {
     return callDto
   }
 
+  getActive = async () => {
+    const calls = await Call.find({ isDone: false })
+
+    const callsDto = calls.map((c) => new CallDto(c))
+
+    return callsDto
+  }
+
   create = async (data: CallSchema.Create) => {
     const { phone } = data
 

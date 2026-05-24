@@ -11,6 +11,7 @@ type NumberInputProps = {
   name: string
   error?: string
   required?: boolean
+  maxWidth?: number
   max?: number
   min?: number
 }
@@ -23,6 +24,7 @@ const NumberInput = (props: NumberInputProps) => {
     error,
     name,
     required = false,
+    maxWidth,
     max,
     min,
     ...rest
@@ -68,12 +70,16 @@ const NumberInput = (props: NumberInputProps) => {
                 }
 
                 const intVal = Number(val)
-                if ((max && intVal > max) || (min && intVal < min)) {
+                if (
+                  (typeof max === 'number' && intVal > max) ||
+                  (typeof min === 'number' && intVal < min)
+                ) {
                   return
                 }
 
                 onChange(intVal)
               }}
+              style={maxWidth ? { maxWidth } : undefined}
             />
           )}
         />

@@ -3,14 +3,14 @@
 import { useMutation } from '@tanstack/react-query'
 import { AuthService } from '../../services'
 import type validation from '@/types/apiData'
-import { useQueryClient } from '@tanstack/react-query'
 import generateFingerprint from '../../generateFingerprint'
 import authStore from '@/stores/auth.store'
 import { QUERY_KEYS } from '@/constants'
 import { setAccessToken } from '@/api/accessToken'
+import { useInvalidateQueries } from '@/shared/hooks/useInvalidateQueries'
 
 export const useCodeLogin = () => {
-  const queryClient = useQueryClient()
+  const invalidateQueries = useInvalidateQueries(QUERY_KEYS.ME)
 
   const response = useMutation({
     mutationFn: async (data: validation.AuthSchema.CodeLogin) => {
@@ -20,7 +20,7 @@ export const useCodeLogin = () => {
     onSuccess: async (data) => {
       authStore.setAuth(true)
       setAccessToken(data.accessToken)
-      await queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.USER] })
+      await invalidateQueries()
     }
   })
 

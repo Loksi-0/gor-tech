@@ -6,20 +6,17 @@ import type { PopulatedOrder } from '@/types/entities'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
-const useCancelOrder = (orderId: string, successMessage: string) => {
+const useCancelOrder = (orderId: string, successMessage?: string) => {
   const queryClient = useQueryClient()
 
   const response = useMutation({
     mutationFn: () => OrdersService.cancel({ orderId }),
 
     onSuccess: (updatedOrder) => {
-      queryClient.setQueryData(
-        [QUERY_KEYS.ORDERS, updatedOrder.id],
-        updatedOrder
-      )
+      queryClient.setQueryData(QUERY_KEYS.ORDER(updatedOrder.id), updatedOrder)
 
       queryClient.setQueryData(
-        [QUERY_KEYS.ORDERS],
+        QUERY_KEYS.USER_ORDERS,
         (oldOrders: PopulatedOrder[] | undefined) => {
           return oldOrders?.map((o) => {
             return o.id === updatedOrder.id ? updatedOrder : o
@@ -27,7 +24,7 @@ const useCancelOrder = (orderId: string, successMessage: string) => {
         }
       )
 
-      toast.success(successMessage)
+      toast.success(successMessage || 'Заявка отменена')
     },
 
     onError: (e) => {

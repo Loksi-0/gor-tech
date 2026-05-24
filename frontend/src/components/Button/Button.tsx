@@ -14,7 +14,15 @@ import {
 import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
 
 type ButtonProps = PropsWithChildren<{
-  color: 'filled' | 'outlined' | 'roundedLight' | 'red' | 'icon' | 'none'
+  color:
+    | 'filled'
+    | 'outlined'
+    | 'roundedLight'
+    | 'red'
+    | 'redPale'
+    | 'green'
+    | 'icon'
+    | 'none'
   type?: 'button' | 'submit' | 'reset'
   onClick?: MouseEventHandler<HTMLButtonElement>
   disabled?: boolean
@@ -41,7 +49,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
   } = props
   const router = useRouter()
 
-  const animationRef = useAutoAnimate<HTMLButtonElement>([props])
+  const animationRef = useAutoAnimate<HTMLButtonElement>([props], {
+    height: false
+  })
   const onClickAction = navigate
     ? () => {
         if (navigate === 'back') {

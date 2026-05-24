@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query'
 
 export const useCms = () => {
   const response = useQuery({
-    queryKey: [QUERY_KEYS.CMS],
+    queryKey: QUERY_KEYS.CMS,
     queryFn: CmsService.get
   })
 

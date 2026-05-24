@@ -1,0 +1,30 @@
+@use '@/app/styles/helpers' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(40, 30);
+
+  &__header {
+    padding-bottom: fluid(40, 30);
+    border-bottom: var(--border);
+  }
+
+  &__body {
+    --cols: 4;
+
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    gap: fluid(20, 10);
+
+    @include laptop {
+      --cols: 3;
+    }
+    @include tablet {
+      --cols: 2;
+    }
+    @include mobile-s {
+      --cols: 1;
+    }
+  }
+}

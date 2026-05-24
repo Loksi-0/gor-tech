@@ -18,7 +18,7 @@ class ConfirmStore {
     this.options = options
     openModal()
 
-    return new Promise((res) => {
+    return new Promise<boolean>((res) => {
       this.resolve = res
     })
   }

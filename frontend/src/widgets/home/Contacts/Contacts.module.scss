@@ -19,4 +19,8 @@
     text-align: center;
     color: var(--color-blue);
   }
+
+  &__email {
+    @include fluid-text(40, 22);
+  }
 }

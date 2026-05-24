@@ -2,7 +2,7 @@ import z from 'zod'
 import objectIdSchema from './zod-types/objectIdSchema'
 
 export const UpdateSchema = z.object({
-  tariffId: objectIdSchema,
+  tariffId: objectIdSchema(),
   updates: z.object(
     {
       coefficient: z.number().optional(),

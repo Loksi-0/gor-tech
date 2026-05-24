@@ -1,0 +1,20 @@
+@use '@/app/styles/helpers' as *;
+
+.card {
+  &__header {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(15, 10);
+    align-items: start;
+  }
+
+  &__buttons {
+    display: flex;
+    flex-direction: row;
+    gap: rem(10);
+
+    @include mobile {
+      flex-direction: column;
+    }
+  }
+}

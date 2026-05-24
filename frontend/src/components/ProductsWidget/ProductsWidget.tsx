@@ -3,6 +3,7 @@ import styles from './ProductsWidget.module.scss'
 import cx from 'clsx'
 import { capitalize } from '@/shared/functions/capitalize'
 import type { Product } from '@/types/entities'
+import List from '../List'
 
 type ProductsWidgetProps = {
   products: {
@@ -26,27 +27,18 @@ const ProductsWidget = ({ products }: ProductsWidgetProps) => {
             <p>{p.name}</p>
             <p className={styles.products__value}>{p.amount} ед.</p>
           </div>
-          <ul className={styles.products__list}>
-            {p.specs.map((s, index) => (
-              <li
-                key={index}
-                className={styles.products__item}
-              >
-                <p className={styles.products__spec}>{capitalize(s.name)}</p>
-                <p
-                  className={cx(styles.products__spec, styles.products__value)}
-                >
-                  {s.value}
-                </p>
-              </li>
-            ))}
-            <li className={styles.products__item}>
-              <p className={styles.products__spec}>Базовая стоимость</p>
-              <p className={cx(styles.products__spec, styles.products__value)}>
-                {formatPrice(p.value)} / ч
-              </p>
-            </li>
-          </ul>
+          <List
+            items={[
+              ...p.specs.map((s) => ({
+                name: capitalize(s.name),
+                value: s.value
+              })),
+              {
+                name: 'Базовая стоимость',
+                value: formatPrice(p.value)
+              }
+            ]}
+          />
         </div>
       ))}
     </section>

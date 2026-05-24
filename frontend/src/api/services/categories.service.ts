@@ -12,15 +12,12 @@ export const getOne = (id: string) => {
   return categories.get<CategoriesResponse['getOne']>(`/${id}`)
 }
 
-export const create = (name: string) => {
-  return categories.post<CategoriesResponse['create']>('', { name })
+export const create = (data: FormData) => {
+  return categories.post<CategoriesResponse['create']>('', data)
 }
 
-export const update = (categoryId: string, newName: string) => {
-  return categories.put<CategoriesResponse['update']>('', {
-    categoryId,
-    newName
-  })
+export const update = (data: FormData) => {
+  return categories.put<CategoriesResponse['update']>('', data)
 }
 
 export const remove = (id: string) => {

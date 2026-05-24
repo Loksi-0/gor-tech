@@ -3,11 +3,12 @@
 import { useUserOrders } from '@/api/query/order/useUserOrders'
 import { observer } from 'mobx-react-lite'
 import { useState } from 'react'
-import OrderCard from './OrderCard/OrderCard'
 import cx from 'clsx'
 import styles from './Orders.module.scss'
 import Preloader from '@/components/Preloader'
 import ErrorMessage from '@/components/ErrorMessage'
+import OrderCard from '@/components/OrderCard'
+import { sortByLastOrderChange } from '@/shared/functions/sortByLastOrderChange'
 
 const Orders = observer(() => {
   const { data: orders, error } = useUserOrders()
@@ -62,18 +63,8 @@ const Orders = observer(() => {
     (o) => o.status === 'finished' || o.status === 'canceled'
   )
 
-  const activeSortedOrders = activeOrders.sort((o1, o2) => {
-    const lastChange1 = o1.statusHistory[o1.statusHistory.length - 1].setAt
-    const lastChange2 = o2.statusHistory[o2.statusHistory.length - 1].setAt
-
-    return lastChange1 < lastChange2 ? 1 : -1
-  })
-  const historySortedOrders = historyOrders.sort((o1, o2) => {
-    const lastChange1 = o1.statusHistory[o1.statusHistory.length - 1].setAt
-    const lastChange2 = o2.statusHistory[o2.statusHistory.length - 1].setAt
-
-    return lastChange1 < lastChange2 ? 1 : -1
-  })
+  const activeSortedOrders = sortByLastOrderChange(activeOrders)
+  const historySortedOrders = sortByLastOrderChange(historyOrders)
 
   return (
     <section className={styles.orders}>
@@ -107,7 +98,7 @@ const Orders = observer(() => {
                 key={index}
                 order={o}
                 active
-              />
+              ></OrderCard>
             ))
           ) : (
             <div className={styles.orders__notFound}>
@@ -119,7 +110,7 @@ const Orders = observer(() => {
             <OrderCard
               key={index}
               order={o}
-            />
+            ></OrderCard>
           ))
         ) : (
           <div className={styles.orders__notFound}>

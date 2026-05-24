@@ -7,7 +7,7 @@ import { QUERY_KEYS } from '@/constants'
 
 export const useMe = () => {
   const response = useQuery({
-    queryKey: [QUERY_KEYS.USER],
+    queryKey: QUERY_KEYS.ME,
     queryFn: AuthService.me,
     enabled: authStore.isAuth,
     retry: false,

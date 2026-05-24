@@ -3,8 +3,9 @@ import type { CategorySchema } from '../validation/index.js'
 import apiError from '../helpers/apiError.js'
 import ERROR_CODES from '../../shared/constants/errorCodes.js'
 import CategoryDto from '../dtos/categoryDto.js'
-import { saveFile, deleteFile } from '../helpers/saveFile.js'
+import { deleteFile } from '../helpers/saveFile.js'
 import { slugy } from '../helpers/slugy.js'
+import { compressAndSaveImage } from '../helpers/compressAndSaveImage.js'
 
 class CategoryService {
   getAll = async () => {
@@ -31,7 +32,15 @@ class CategoryService {
     const { image, imageName } = data
     const { name } = data.data
 
-    const candidate = await Category.findOne({ name })
+    const slug = slugy(name).toLowerCase()
+    const candidate = await Category.findOne({
+      $or: [
+        {
+          slug
+        },
+        { name }
+      ]
+    })
 
     if (candidate) {
       return apiError(
@@ -40,8 +49,7 @@ class CategoryService {
       )
     }
 
-    const imageLink = await saveFile(image, imageName, 'categories')
-    const slug = slugy(name)
+    const imageLink = await compressAndSaveImage(image, imageName, 'categories')
 
     const category = await Category.create({ name, image: imageLink, slug })
     const categoryDto = new CategoryDto(category)
@@ -61,7 +69,11 @@ class CategoryService {
 
     if (image && imageName) {
       await deleteFile(category.image)
-      const imageLink = await saveFile(image, imageName, 'categories')
+      const imageLink = await compressAndSaveImage(
+        image,
+        imageName,
+        'categories'
+      )
 
       category.image = imageLink
     }
