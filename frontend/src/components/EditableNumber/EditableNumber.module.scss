@@ -1,0 +1,75 @@
+@use '@/app/styles/helpers' as *;
+
+.text {
+  display: flex;
+  flex-direction: row;
+  column-gap: rem(2);
+  transition-duration: var(--transition-duration);
+  align-items: center;
+
+  &__value {
+    cursor: pointer;
+    padding: rem(5) rem(10);
+    border-top-left-radius: var(--border-radius-small);
+    border-bottom-left-radius: var(--border-radius-small);
+    transition-duration: var(--transition-duration);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    vertical-align: middle;
+
+    @include hover {
+      background-color: var(--color-light);
+    }
+  }
+
+  &__input {
+    background-color: transparent;
+    border: none;
+    transition-duration: var(--transition-duration);
+    padding: rem(5) rem(10);
+    width: rem(100);
+
+    &:focus {
+      outline: none;
+      border: var(--border);
+      border-radius: var(--border-radius-small);
+    }
+  }
+
+  &__button {
+    padding: rem(5);
+    border-top-right-radius: var(--border-radius-small);
+    border-bottom-right-radius: var(--border-radius-small);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include hover {
+      background-color: var(--color-light);
+    }
+
+    & svg {
+      @include square(fluid(30, 20));
+    }
+  }
+
+  &__confirm {
+    padding: rem(5);
+    flex-shrink: 0;
+    border-radius: var(--border-radius-small);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include hover {
+      background-color: var(--color-light);
+    }
+
+    & svg {
+      @include square(fluid(30, 20));
+    }
+  }
+}

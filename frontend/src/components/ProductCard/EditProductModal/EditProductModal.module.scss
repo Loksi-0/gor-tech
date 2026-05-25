@@ -1,0 +1,26 @@
+@use '@/app/styles/helpers' as *;
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(20, 10);
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(15, 10);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(5);
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: row;
+    column-gap: rem(10);
+    align-items: center;
+  }
+}
