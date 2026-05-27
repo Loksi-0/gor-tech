@@ -9,7 +9,7 @@ import EditableText from '@/components/EditableText'
 import EditableNumber from '@/components/EditableNumber'
 import EditableTile from '@/components/EditableTile'
 import { useCategories } from '@/api/query/category/useCategories'
-import EditableList from '@/components/EditableList'
+import EditableSpecsList from '@/components/EditableSpecsList'
 
 const EditProductModal = ({ product }: { product: Product }) => {
   const { data: categories } = useCategories()
@@ -74,7 +74,7 @@ const EditProductModal = ({ product }: { product: Product }) => {
       </ul>
       <div className={styles.modal__section}>
         <h4>Характеристики</h4>
-        <EditableList
+        <EditableSpecsList
           error={listError || undefined}
           onChange={(data) => {
             if (!data[0]) {

@@ -3,7 +3,7 @@ import styles from './List.module.scss'
 type ListProps = {
   items: {
     name: string
-    value: string
+    value: string | number
   }[]
 }
 

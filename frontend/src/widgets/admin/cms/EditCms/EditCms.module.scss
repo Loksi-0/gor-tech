@@ -1,0 +1,19 @@
+@use '@/app/styles/helpers' as *;
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(30, 20);
+}
+
+.edit {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(30, 20);
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(10);
+  }
+}

@@ -15,7 +15,7 @@ const OrdersList = () => {
       items={sortedOrders}
       render={(order) => <OrderItem order={order} />}
       placeholder='Поиск по номеру, адресу, имени пользователя или менеджера'
-      searchFields={['number', 'user.name', 'manager.name', 'address', 'id']}
+      searchFields={['number', 'user.name', 'manager.name', 'address']}
     />
   )
 }

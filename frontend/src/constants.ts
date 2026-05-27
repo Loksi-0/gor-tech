@@ -50,7 +50,7 @@ export const QUERY_KEYS = {
   CATEGORY: (key: unknown) => ['categories', key],
   ORDER: (key: unknown) => ['orders', key],
   PRODUCT: (key: unknown) => ['products', key],
-  TARIFF: (key: unknown) => ['products', key]
+  TARIFF: (key: unknown) => ['tariffs', key]
 }
 
 export const STATUS_FLOW: Record<PlainOrder['status'], PlainOrder['status'][]> =

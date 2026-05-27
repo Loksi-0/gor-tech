@@ -1,0 +1,14 @@
+@use '@/app/styles/helpers' as *;
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(30, 20);
+
+  &__iframe {
+    width: 100%;
+    height: rem(800);
+    border-radius: var(--border-radius);
+    border: var(--border);
+  }
+}

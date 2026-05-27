@@ -32,16 +32,9 @@
   &__name {
     border-right: var(--border);
     padding: fluid(10, 5) fluid(20, 15);
-    width: 35%;
-    outline: none;
-    overflow: hidden;
-  }
-
-  &__value {
-    border-right: var(--border);
-    padding: fluid(10, 5) fluid(20, 15);
     width: 100%;
     outline: none;
+    overflow: hidden;
   }
 
   &__button {

@@ -13,10 +13,11 @@ type EditableNumberProps = {
   className?: string
   min?: number
   max?: number
+  float?: boolean
 }
 
 const EditableNumber = (props: EditableNumberProps) => {
-  const { onSubmit, defaultValue, className, min, max } = props
+  const { onSubmit, defaultValue, className, min, max, float = false } = props
 
   const [value, setValue] = useState(String(defaultValue))
   const [isEditing, setIsEditing] = useState(false)
@@ -46,7 +47,7 @@ const EditableNumber = (props: EditableNumberProps) => {
           onChange={(e) => {
             const val = e.target.value
 
-            if (!/^[0-9]*$/.test(val)) {
+            if (!/^[0-9]*$/.test(val) && !float) {
               return
             }
 

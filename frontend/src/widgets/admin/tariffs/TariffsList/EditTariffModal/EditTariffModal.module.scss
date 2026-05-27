@@ -1,0 +1,14 @@
+@use '@/app/styles/helpers' as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(20, 10);
+
+  &__item {
+    display: flex;
+    flex-direction: row;
+    column-gap: rem(5);
+    align-items: center;
+  }
+}

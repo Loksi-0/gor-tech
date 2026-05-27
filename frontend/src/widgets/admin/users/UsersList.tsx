@@ -11,7 +11,7 @@ const UsersList = () => {
     <SearchList
       items={users}
       placeholder='Поиск по имени пользователя, почте, ИНН или телефону'
-      searchFields={['name', 'phone', 'email', 'inn', 'id']}
+      searchFields={['name', 'phone', 'email', 'inn']}
       render={(user) => <UserCard user={user} />}
     />
   )

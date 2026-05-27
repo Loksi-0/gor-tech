@@ -12,7 +12,7 @@ const CallsList = observer(() => {
     <SearchList
       items={calls}
       placeholder='Поиск по номеру телефона'
-      searchFields={['phone', 'id']}
+      searchFields={['phone']}
       render={(call) => <CallItem call={call} />}
     />
   )

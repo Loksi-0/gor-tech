@@ -1,0 +1,13 @@
+@use '@/app/styles/helpers' as *;
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(20, 10);
+
+  p {
+    @include fluid-text(16, 14);
+
+    margin: 0;
+  }
+}

@@ -1,4 +1,4 @@
-import type { ICms } from '../models/Cms.js'
+import type { CmsDocument, ICms } from '../models/Cms.js'
 
 class CmsDto {
   name: string
@@ -8,7 +8,7 @@ class CmsDto {
   advantages: string[]
   heroImage: string
 
-  constructor(model: ICms) {
+  constructor(model: CmsDocument | ICms) {
     this.name = model.name
     this.cities = model.cities
     this.phone = model.phone

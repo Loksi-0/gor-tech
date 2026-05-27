@@ -80,7 +80,7 @@ const SearchList = <T = typeof items,>(props: SearchListProps<T>) => {
       }
 
       const cleanQuery = searchQuery.toLowerCase().trim().replaceAll('№', '')
-      const cleanValue = value.toLowerCase()
+      const cleanValue = String(value).toLowerCase()
 
       return acc || cleanValue.includes(cleanQuery)
     }, false)

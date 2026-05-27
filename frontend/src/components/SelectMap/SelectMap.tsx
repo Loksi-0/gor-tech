@@ -1,13 +1,12 @@
 'use client'
 
-import Districts from './Districts'
 import styles from './SelectMap.module.scss'
-import { MapContainer, TileLayer } from 'react-leaflet'
 import UserMarker from './UserMarker'
 import { Controller, useFormContext } from 'react-hook-form'
 import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
 import type { LatLng } from 'leaflet'
-import Map from '../Map/Map'
+import Map from '../Map'
+import MapDistricts from '../MapDistricts'
 
 type SelectMapProps = {
   name: string
@@ -30,7 +29,7 @@ const SelectMap = (props: SelectMapProps) => {
         control={control}
         render={({ field: { onChange, value, ref: controllerRef } }) => (
           <Map ref={controllerRef}>
-            <Districts />
+            <MapDistricts />
             <UserMarker
               position={value}
               setPosition={onChange}

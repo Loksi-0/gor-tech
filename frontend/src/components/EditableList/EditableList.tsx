@@ -8,32 +8,29 @@ import { useState } from 'react'
 import cx from 'clsx'
 import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
 
-type Value = { name: string; value: string }
-
 type EditableListProps = {
   error?: string
-  onChange: (data: Value[]) => void
-  defaultValue: Value[]
+  onChange: (data: string[]) => void
+  defaultValue: string[]
+  placeholder?: string
 }
 
 const EditableList = (props: EditableListProps) => {
-  const { error, onChange, defaultValue } = props
+  const { error, onChange, defaultValue, placeholder } = props
 
-  const [value, setValue] = useState(defaultValue)
-  const [firstValue, setFirstValue] = useState('')
-  const [secondValue, setSecondValue] = useState('')
-  const containerRef = useAutoAnimate([error, value], { width: false })
+  const [listValue, setListValue] = useState(defaultValue)
+  const [inputValue, setInputValue] = useState('')
+  const containerRef = useAutoAnimate([error, listValue], { width: false })
 
   const append = () => {
-    if (!firstValue.trim() || !secondValue.trim()) {
+    if (!inputValue.trim()) {
       return
     }
 
-    setValue([...value, { name: firstValue, value: secondValue }])
-    onChange([...value, { name: firstValue, value: secondValue }])
+    setListValue([...listValue, inputValue])
+    onChange([...listValue, inputValue])
 
-    setFirstValue('')
-    setSecondValue('')
+    setInputValue('')
   }
 
   return (
@@ -42,19 +39,18 @@ const EditableList = (props: EditableListProps) => {
       ref={containerRef}
     >
       <ul className={cx(styles.list, [{ [styles.error]: error }])}>
-        {value.map((spec, index) => (
+        {listValue.map((data, index) => (
           <li
             className={styles.list__item}
             key={index}
           >
-            <div className={styles.list__name}>{spec.name}</div>
-            <div className={styles.list__value}>{spec.value}</div>
+            <div className={styles.list__name}>{data}</div>
             <Button
               className={styles.list__button}
               color='none'
               onClick={() => {
-                setValue(value.toSpliced(index, 1))
-                onChange(value.toSpliced(index, 1))
+                setListValue(listValue.toSpliced(index, 1))
+                onChange(listValue.toSpliced(index, 1))
               }}
             >
               <Bin />
@@ -64,18 +60,10 @@ const EditableList = (props: EditableListProps) => {
         <li className={styles.list__item}>
           <input
             className={styles.list__name}
-            placeholder='название'
-            value={firstValue}
+            placeholder={placeholder || 'название'}
+            value={inputValue}
             onChange={(e) => {
-              setFirstValue(e.target.value)
-            }}
-          />
-          <input
-            className={styles.list__value}
-            placeholder='значение'
-            value={secondValue}
-            onChange={(e) => {
-              setSecondValue(e.target.value)
+              setInputValue(e.target.value)
             }}
           />
           <Button

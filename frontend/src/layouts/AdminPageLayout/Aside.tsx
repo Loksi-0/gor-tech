@@ -18,6 +18,7 @@ import Menu from '@/icons/Menu'
 import cx from 'clsx'
 import useMedia from '@/shared/hooks/useMedia'
 import LogoutButton from '@/components/LogoutButton'
+import { usePathname } from 'next/navigation'
 
 type AsideProps = {
   role: string
@@ -28,6 +29,7 @@ const Aside = (props: AsideProps) => {
 
   const { isMobile, isMobileSmall } = useMedia()
   const [isExpanded, setIsExpanded] = useState(true)
+  const pathname = usePathname()
 
   useEffect(() => {
     const onMount = () => {
@@ -56,7 +58,9 @@ const Aside = (props: AsideProps) => {
           </Button>
           <nav className={styles.layout__nav}>
             <Link
-              className={styles.layout__link}
+              className={cx(styles.layout__link, [
+                { [styles.active]: ADMIN_PAGES.ORDERS === pathname }
+              ])}
               href={ADMIN_PAGES.ORDERS}
             >
               <Marker />
@@ -69,7 +73,9 @@ const Aside = (props: AsideProps) => {
               </p>
             </Link>
             <Link
-              className={styles.layout__link}
+              className={cx(styles.layout__link, [
+                { [styles.active]: ADMIN_PAGES.CALLS === pathname }
+              ])}
               href={ADMIN_PAGES.CALLS}
             >
               <Phone />
@@ -82,7 +88,9 @@ const Aside = (props: AsideProps) => {
               </p>
             </Link>
             <Link
-              className={styles.layout__link}
+              className={cx(styles.layout__link, [
+                { [styles.active]: ADMIN_PAGES.CATEGORIES === pathname }
+              ])}
               href={ADMIN_PAGES.CATEGORIES}
             >
               <Grid />
@@ -95,7 +103,9 @@ const Aside = (props: AsideProps) => {
               </p>
             </Link>
             <Link
-              className={styles.layout__link}
+              className={cx(styles.layout__link, [
+                { [styles.active]: ADMIN_PAGES.PRODUCTS === pathname }
+              ])}
               href={ADMIN_PAGES.PRODUCTS}
             >
               <Truck />
@@ -108,7 +118,9 @@ const Aside = (props: AsideProps) => {
               </p>
             </Link>
             <Link
-              className={styles.layout__link}
+              className={cx(styles.layout__link, [
+                { [styles.active]: ADMIN_PAGES.TARIFFS === pathname }
+              ])}
               href={ADMIN_PAGES.TARIFFS}
             >
               <Tags />
@@ -123,7 +135,9 @@ const Aside = (props: AsideProps) => {
             {role === 'admin' && (
               <>
                 <Link
-                  className={styles.layout__link}
+                  className={cx(styles.layout__link, [
+                    { [styles.active]: ADMIN_PAGES.USERS === pathname }
+                  ])}
                   href={ADMIN_PAGES.USERS}
                 >
                   <Users />
@@ -136,7 +150,9 @@ const Aside = (props: AsideProps) => {
                   </p>
                 </Link>
                 <Link
-                  className={styles.layout__link}
+                  className={cx(styles.layout__link, [
+                    { [styles.active]: ADMIN_PAGES.MANAGERS === pathname }
+                  ])}
                   href={ADMIN_PAGES.MANAGERS}
                 >
                   <IdCard />
@@ -151,7 +167,9 @@ const Aside = (props: AsideProps) => {
               </>
             )}
             <Link
-              className={styles.layout__link}
+              className={cx(styles.layout__link, [
+                { [styles.active]: ADMIN_PAGES.CMS === pathname }
+              ])}
               href={ADMIN_PAGES.CMS}
             >
               <Picture />

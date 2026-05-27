@@ -6,6 +6,7 @@ import TariffDto from '../../../backend/src/dtos/tariffDto'
 import TestimonialDto from '../../../backend/src/dtos/testimonialDto'
 import CallDto from '../../../backend/src/dtos/callDto'
 import DistrictDto from '../../../backend/src/dtos/districtDto'
+import CmsDto from '../../../backend/src/dtos/cmsDto'
 
 export type User = UserDto
 export type Category = CategoryDto
@@ -16,3 +17,4 @@ export type Tariff = TariffDto
 export type Testimonial = TestimonialDto
 export type Call = CallDto
 export type District = DistrictDto
+export type Cms = CmsDto

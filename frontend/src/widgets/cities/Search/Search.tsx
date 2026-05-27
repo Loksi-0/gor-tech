@@ -8,7 +8,7 @@ import cx from 'clsx'
 
 const Search = observer(() => {
   return (
-    <header className={cx(styles.search, 'container')}>
+    <header className={styles.search}>
       <h1 className='h2'>Доступные нас. пункты</h1>
       <div className={cx(styles.search__field, 'no-shrink')}>
         <SearchInput

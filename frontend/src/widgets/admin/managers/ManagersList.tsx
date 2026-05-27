@@ -11,7 +11,7 @@ const ManagersList = () => {
     <SearchList
       items={managers}
       placeholder='Поиск по имени менеджера, почте или телефону'
-      searchFields={['name', 'phone', 'email', 'inn', 'id']}
+      searchFields={['name', 'phone', 'email', 'inn']}
       render={(manager) => <ManagerCard manager={manager} />}
     />
   )

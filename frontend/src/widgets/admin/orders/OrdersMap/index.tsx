@@ -1,9 +1,9 @@
 'use client'
 
-import DynamicMap from './DynamicMap'
+import dynamic from 'next/dynamic'
 
-const Map = () => {
-  return <DynamicMap />
-}
+const OrdersMap = dynamic(() => import('./OrdersMap'), {
+  ssr: false
+})
 
-export default Map
+export default OrdersMap

@@ -7,7 +7,7 @@ const cms = extendApi('/cms')
 type CmsResponse = apiResponse['Cms']
 
 export const get = cache(async () => {
-  return await cms.get<CmsResponse['getLean']>('')
+  return await cms.get<CmsResponse['get']>('')
 })
 
 export const getByParam = cache(
@@ -16,27 +16,6 @@ export const getByParam = cache(
   }
 )
 
-export const changeStringField = (
-  content: validation.CmsSchema.Params['content'],
-  data: validation.CmsSchema.ChangeContent
-) => {
-  return cms.put<CmsResponse['changeStringField']>(`/${content}`, data)
-}
-
-export const appendArrayField = (
-  content: validation.CmsSchema.Params['content'],
-  data: validation.CmsSchema.ChangeContent
-) => {
-  return cms.put<CmsResponse['appendArrayField']>(`/append/${content}`, data)
-}
-
-export const removeArrayField = (
-  content: validation.CmsSchema.Params['content'],
-  data: validation.CmsSchema.ChangeContent
-) => {
-  return cms.put<CmsResponse['removeArrayField']>(`/remove/${content}`, data)
-}
-
-export const changeHeroImage = (data: validation.CmsSchema.ImageForm) => {
-  return cms.put<CmsResponse['setHeroImage']>('/hero-image', data)
+export const update = (data: FormData) => {
+  return cms.put<CmsResponse['update']>('', data)
 }
