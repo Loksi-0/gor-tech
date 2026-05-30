@@ -10,6 +10,7 @@ import { createApp } from './lib/hono.js'
 import ERROR_CODES from '../shared/constants/errorCodes.js'
 import rateLimit from './helpers/rateLimit.js'
 import { serveStatic } from '@hono/node-server/serve-static'
+import { compress } from 'hono/compress'
 
 const app = createApp()
 
@@ -20,7 +21,11 @@ app.use(
       'http://127.0.0.1:3000',
       'http://127.0.0.1:5000',
       'http://localhost:3000',
-      'http://localhost:5000'
+      'http://localhost:5000',
+      'http://gortech.vodkand.ru',
+      'https://gortech.vodkand.ru',
+      'http://gortech.ru',
+      'https://gortech.ru'
     ],
     credentials: true
   })
@@ -45,6 +50,7 @@ app.use(
 )
 app.use('/uploads/*', serveStatic({ root: './' }))
 app.use(rateLimit(1, 90))
+app.use('*', compress())
 
 app.route('/api', router)
 
