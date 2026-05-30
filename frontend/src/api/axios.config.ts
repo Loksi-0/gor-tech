@@ -9,7 +9,7 @@ import type { ApiError } from '@/types/apiError'
 import axios, { AxiosError } from 'axios'
 
 const api = axios.create({
-  baseURL: process.env.API_URL,
+  baseURL: '/api',
   timeout: 15000,
   withCredentials: true
 })
