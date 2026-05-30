@@ -3,7 +3,6 @@
 import { useMutation } from '@tanstack/react-query'
 import { AuthService } from '../../services'
 import type validation from '@/types/apiData'
-import { useQueryClient } from '@tanstack/react-query'
 import generateFingerprint from '../../generateFingerprint'
 import authStore from '@/stores/auth.store'
 import { QUERY_KEYS } from '@/constants'

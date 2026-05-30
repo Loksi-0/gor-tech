@@ -1,9 +1,9 @@
 'use client'
 
-import { useId } from 'react'
 import styles from './RadioInput.module.scss'
 import cx from 'clsx'
 import { Controller, useFormContext } from 'react-hook-form'
+import { randomCode } from '@/shared/functions/randomCode'
 
 type RadioInputProps = {
   name: string
@@ -25,7 +25,7 @@ const RadioInput = (props: RadioInputProps) => {
       render={({ field: { onChange, value, ref: controllerRef } }) => (
         <div className={styles.radio}>
           {options.map((e, index) => {
-            const id = useId()
+            const id = randomCode(10)
 
             return (
               <div

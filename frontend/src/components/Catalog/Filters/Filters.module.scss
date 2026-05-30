@@ -15,6 +15,12 @@
     border: var(--border);
     user-select: none;
 
+    &:not(.active) {
+      @include hover {
+        background-color: var(--color-gray-10);
+      }
+    }
+
     &.active {
       border: rem(1) solid var(--color-accent);
       background-color: var(--color-accent);

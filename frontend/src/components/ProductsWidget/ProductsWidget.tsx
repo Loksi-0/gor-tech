@@ -1,6 +1,5 @@
 import { formatPrice } from '@/shared/functions/formatPrice'
 import styles from './ProductsWidget.module.scss'
-import cx from 'clsx'
 import { capitalize } from '@/shared/functions/capitalize'
 import type { Product } from '@/types/entities'
 import List from '../List'

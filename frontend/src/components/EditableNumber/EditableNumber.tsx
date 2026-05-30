@@ -8,7 +8,7 @@ import Edit from '@/icons/Edit'
 import cx from 'clsx'
 
 type EditableNumberProps = {
-  onSubmit: (data: number) => void | Promise<void>
+  onSubmit: (d: number) => void | Promise<void>
   defaultValue: number
   className?: string
   min?: number
@@ -42,6 +42,7 @@ const EditableNumber = (props: EditableNumberProps) => {
         <input
           type='number'
           ref={inputRef}
+          inputMode={float ? 'decimal' : 'numeric'}
           className={cx(styles.text__input, className)}
           value={value}
           onChange={(e) => {

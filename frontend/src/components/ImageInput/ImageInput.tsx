@@ -13,6 +13,11 @@ type ImageInputProps = {
   error?: string
 }
 
+type ImageValue = {
+  image: File
+  imageName: string
+}
+
 const ImageInput = (props: ImageInputProps) => {
   const { error, label, name } = props
 
@@ -20,7 +25,7 @@ const ImageInput = (props: ImageInputProps) => {
   const containerRef = useAutoAnimate([error], { width: false })
 
   return (
-    <Controller
+    <Controller<Record<string, ImageValue | undefined>, string>
       control={control}
       name={name}
       render={({ field: { value, onChange } }) => (

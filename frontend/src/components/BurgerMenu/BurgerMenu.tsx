@@ -8,10 +8,12 @@ import { useRef, useState, type PropsWithChildren } from 'react'
 import cx from 'clsx'
 import Menu from '@/icons/Menu'
 import Cross from '@/icons/Cross'
+import { useCms } from '@/api/query/cms/useCms'
 
 const BurgerMenu = ({ children }: PropsWithChildren) => {
   const [isOpen, setIsOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement | null>(null)
+  const { data: cms } = useCms()
 
   const toggleOpen = () => {
     document.documentElement.classList.toggle('is-lock')
@@ -48,7 +50,7 @@ const BurgerMenu = ({ children }: PropsWithChildren) => {
           </Button>
         </header>
         <div className={styles.menu__body}>
-          <ContactPhone />
+          {cms && <ContactPhone phone={cms.phone} />}
           <Button
             color='outlined'
             small

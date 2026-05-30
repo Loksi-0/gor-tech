@@ -36,7 +36,7 @@ const ClientFilters = ({ categories }: { categories: Category[] }) => {
           className={cx(styles.filters__button, 'subtitle', [
             { [styles.active]: currentCategory === c.slug }
           ])}
-          color='icon'
+          color='none'
           onClick={() => {
             setSearchParams('category', c.slug)
           }}

@@ -90,7 +90,6 @@ const CategoryCard = (props: CategoryCardProps) => {
               <Button
                 color='filled'
                 navigate={`${PAGES.CATALOG}?category=${content.slug}`}
-                small
               >
                 Посмотреть каталог
               </Button>

@@ -1,9 +1,6 @@
 import z from 'zod'
 
-export const jsonParse = (
-  val: string,
-  ctx: z.z.core.$RefinementCtx<string>
-) => {
+export const jsonParse = (val: string, ctx: z.core.$RefinementCtx<string>) => {
   try {
     return JSON.parse(val) as unknown
   } catch {

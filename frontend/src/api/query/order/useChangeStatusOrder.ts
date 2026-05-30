@@ -20,7 +20,7 @@ export const useChangeStatusOrder = (orderId: string, active?: boolean) => {
       toast.success('Статус успешно сменен')
     },
     onError: async (e) => {
-      await invalidateQueries
+      await invalidateQueries()
       toast.error(e.message)
     }
   })

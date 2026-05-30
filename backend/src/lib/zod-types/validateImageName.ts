@@ -2,7 +2,7 @@ import type z from 'zod'
 
 const validateImageName = (
   data: Record<string, unknown>,
-  ctx: z.z.core.$RefinementCtx<typeof data>
+  ctx: z.core.$RefinementCtx<typeof data>
 ) => {
   if (data.image && !data.imageName) {
     ctx.addIssue({

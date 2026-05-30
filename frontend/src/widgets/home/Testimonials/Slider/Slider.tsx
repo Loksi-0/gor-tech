@@ -15,7 +15,9 @@ const Slider = ({ testimonials }: { testimonials: TestimonialType[] }) => {
     useMedia()
   const [index, setIndex] = useState(0)
 
-  const sortedTestimonials = testimonials.sort((a, b) => a.createdAt > b.createdAt ? -1 : 1)
+  const sortedTestimonials = testimonials.sort((a, b) =>
+    a.createdAt > b.createdAt ? -1 : 1
+  )
 
   const slidesPerView = isMounted
     ? isTabletAbove

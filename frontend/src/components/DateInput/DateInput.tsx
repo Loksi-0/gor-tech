@@ -1,7 +1,7 @@
 'use client'
 
 import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import cx from 'clsx'
 import styles from './DateInput.module.scss'
@@ -27,6 +27,15 @@ const DateInput = (props: DateInputProps) => {
   const inputRef = useAutoAnimate([error], { width: false })
   const { control } = useFormContext()
   const [isOpen, setIsOpen] = useState(false)
+  const [yesterday, setYesterday] = useState(new Date())
+
+  useEffect(() => {
+    const onMount = () => {
+      setYesterday(new Date(Date.now() - 86_400_000))
+    }
+
+    onMount()
+  }, [])
 
   return (
     <Controller<Record<string, string>, string>
@@ -85,7 +94,7 @@ const DateInput = (props: DateInputProps) => {
               <DayPicker
                 disabled={{
                   from: new Date(0),
-                  to: new Date(Date.now() - 86_400_000)
+                  to: yesterday
                 }}
                 className={styles.calendar}
                 animate

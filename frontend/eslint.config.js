@@ -96,7 +96,12 @@ export default defineConfig([
       curly: 'warn',
       'no-undef': 'off',
       'no-else-return': 'warn',
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }]
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[a-z_]' }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { varsIgnorePattern: '^[a-z_]' }
+      ],
+      '@typescript-eslint/no-misused-spread': 'off'
     }
   }
 ])

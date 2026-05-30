@@ -5,7 +5,7 @@ import styles from './SpecsListInput.module.scss'
 import Button from '../Button'
 import Bin from '@/icons/Bin'
 import Plus from '@/icons/Plus'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import cx from 'clsx'
 import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
 
@@ -26,8 +26,8 @@ const SpecsListInput = (props: SpecsListInputProps) => {
   const containerRef = useAutoAnimate([error, value], { width: false })
 
   const append = (
-    value: unknown | Value[],
-    onChange: (...args: unknown[]) => void
+    value: Value[] | undefined,
+    onChange: (...a: unknown[]) => void
   ) => {
     if (!firstValue.trim() || !secondValue.trim()) {
       return
@@ -47,7 +47,7 @@ const SpecsListInput = (props: SpecsListInputProps) => {
   }
 
   return (
-    <Controller<Record<string, Value[]>, string>
+    <Controller<Record<string, Value[] | undefined>, string>
       name={name}
       control={control}
       render={({ field: { onChange, value } }) => (
@@ -95,7 +95,9 @@ const SpecsListInput = (props: SpecsListInputProps) => {
               <Button
                 className={styles.list__button}
                 color='none'
-                onClick={() => append(value, onChange)}
+                onClick={() => {
+                  append(value, onChange)
+                }}
               >
                 <Plus />
               </Button>

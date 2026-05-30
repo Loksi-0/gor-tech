@@ -3,7 +3,7 @@
 import { CategoriesService } from '@/api/services'
 import { QUERY_KEYS } from '@/constants'
 import { useInvalidateQueries } from '@/shared/hooks/useInvalidateQueries'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 import { toast } from 'sonner'
 
 export const useRemoveCategory = () => {

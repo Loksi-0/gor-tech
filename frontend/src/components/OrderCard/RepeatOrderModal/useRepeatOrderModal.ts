@@ -3,15 +3,12 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { OrderSchema } from '@/validation'
 import { orderStore } from '@/stores/order.store'
-import { useRouter } from 'next/navigation'
 import { useCreateOrder } from '@/api/query/order/useCreateOrder'
 import { toast } from 'sonner'
-import { PAGES } from '@/constants'
 import { useForm, useWatch } from 'react-hook-form'
 import { useProducts } from '@/api/query/product/useProducts'
 
 const useRepeatOrderModal = (onClose: () => void) => {
-  const router = useRouter()
   const { data: products } = useProducts(
     `select=${orderStore.products.map((p) => p.id).join(',')}`
   )
@@ -52,7 +49,6 @@ const useRepeatOrderModal = (onClose: () => void) => {
     .filter((p) => !!p)
 
   const onSubmit = (data: OrderSchema.Create) => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars, no-unused-vars
     const { workTime, ...formattedData } = {
       ...data,
       workDate: data.workDate + data.workTime

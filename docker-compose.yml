@@ -1,0 +1,33 @@
+services:
+  gortech-backend:
+    build:
+      context: ./backend
+    container_name: gortech-backend
+    restart: unless-stopped
+    networks:
+      - gortech-network
+    env_file:
+      - ./backend/.env
+      - ./backend/.env.production
+    volumes:
+      - ./backend/uploads:/gortechApp/uploads
+    ports:
+      - "5003:5000"
+
+  gortech-frontend:
+    build:
+      context: ./frontend
+    container_name: gortech-frontend
+    restart: unless-stopped
+    env_file:
+      - ./frontend/.env
+    networks:
+      - gortech-network
+    ports:
+      - "3003:80"
+    depends_on:
+      - gortech-backend
+      
+networks:
+  gortech-network:
+    driver: bridge

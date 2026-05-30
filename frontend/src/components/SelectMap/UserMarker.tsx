@@ -6,7 +6,7 @@ import TariffMarker from './TariffMarker'
 
 type UserMarkerProps = {
   position: LatLng | null
-  setPosition: (...event: unknown[]) => void
+  setPosition: (...e: unknown[]) => void
 }
 
 const UserMarker = (props: UserMarkerProps) => {

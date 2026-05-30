@@ -20,7 +20,11 @@ const Testimonials = catchError(async () => {
           <h2 className={styles.testimonials__title}>Отзывы</h2>
           <TestimonalsModal />
         </header>
-        <Slider testimonials={testimonials} />
+        {testimonials[0] ? (
+          <Slider testimonials={testimonials} />
+        ) : (
+          <div className={styles.testimonials__empty}>Отзывов пока нет</div>
+        )}
       </div>
     </section>
   )

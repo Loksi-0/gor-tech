@@ -53,7 +53,6 @@ const useOrderForm = () => {
   )
 
   const onSubmit = (data: OrderSchema.Create) => {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars, no-unused-vars
     const { workTime, ...formattedData } = {
       ...data,
       workDate: data.workDate + data.workTime

@@ -1,4 +1,4 @@
-import Screens from '@/widgets/codeLogin/Screens'
+import Screens from '@/widgets/codeLogin'
 
 export const dynamic = 'force-dynamic'
 

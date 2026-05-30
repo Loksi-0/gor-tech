@@ -9,7 +9,7 @@ import cx from 'clsx'
 import { IMaskInput } from 'react-imask'
 
 type EditableTextProps = {
-  onSubmit: (data: string) => void | Promise<void>
+  onSubmit: (d: string) => void | Promise<void>
   defaultValue: string
   className?: string
   mask?: string
@@ -25,7 +25,7 @@ const EditableText = (props: EditableTextProps) => {
   const handleSubmit = () => {
     setIsEditing(false)
     if (value !== defaultValue) {
-      onSubmit(value)
+      void onSubmit(value)
     }
   }
 
@@ -44,7 +44,9 @@ const EditableText = (props: EditableTextProps) => {
             inputRef={inputRef}
             mask={mask}
             value={value}
-            onAccept={(val) => setValue(val)}
+            onAccept={(val) => {
+              setValue(val)
+            }}
             onBlur={handleSubmit}
             onKeyUp={(e) => {
               if (e.code === 'Enter') {
@@ -61,7 +63,9 @@ const EditableText = (props: EditableTextProps) => {
             ref={inputRef}
             className={cx(styles.text__input, className)}
             value={value}
-            onChange={(e) => setValue(e.target.value)}
+            onChange={(e) => {
+              setValue(e.target.value)
+            }}
             onBlur={handleSubmit}
             onKeyUp={(e) => {
               if (e.code === 'Enter') {
@@ -97,7 +101,9 @@ const EditableText = (props: EditableTextProps) => {
       </div>
       <Button
         color='none'
-        onClick={() => setIsEditing(true)}
+        onClick={() => {
+          setIsEditing(true)
+        }}
         className={styles.text__button}
       >
         <Edit />

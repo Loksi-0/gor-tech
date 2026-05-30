@@ -1,5 +1,5 @@
 import FormPageLayout from '@/layouts/FormPageLayout'
-import Form from '@/widgets/login/Form'
+import Form from '@/widgets/login'
 
 export const dynamic = 'force-dynamic'
 

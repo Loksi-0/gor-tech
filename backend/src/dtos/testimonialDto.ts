@@ -1,4 +1,5 @@
 import type { TestimonialDocument } from '../models/Testimonial.js'
+import type { Timestamp } from '../types/globals.js'
 
 class TestimonialDto {
   id: string

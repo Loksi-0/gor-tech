@@ -11,7 +11,7 @@ type SearchListProps<T> = {
   items: T[] | undefined
   placeholder: string
   // eslint-disable-next-line no-unused-vars
-  render: (el: T) => React.ReactNode
+  render: (e: T) => React.ReactNode
   searchFields: string[]
 }
 

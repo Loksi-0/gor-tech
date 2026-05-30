@@ -5,11 +5,8 @@ import {
   type InferSchemaType
 } from 'mongoose'
 
-const District = new Schema({
-  name: { type: String, required: true },
-  osmId: { type: String, required: true },
-
-  location: {
+const Location = new Schema(
+  {
     type: {
       type: String,
       enum: ['Polygon', 'MultiPolygon'],
@@ -17,11 +14,22 @@ const District = new Schema({
     },
     coordinates: {
       type: Schema.Types.Mixed,
-      requred: true
+      required: true
     }
   },
+  { _id: false }
+)
 
-  region: { type: String, default: 'Свердловская область' },
+const District = new Schema({
+  name: { type: String, required: true },
+  osmId: { type: String, required: true },
+
+  location: {
+    type: Location,
+    required: true
+  },
+
+  region: { type: String, default: 'Свердловская область', required: true },
   fiasCode: { type: String, required: true }
 })
 

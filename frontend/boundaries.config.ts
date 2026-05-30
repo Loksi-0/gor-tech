@@ -1,8 +1,8 @@
 const boundariesConfig = {
   settings: [
     { type: 'shared', pattern: 'src/shared/**', mode: 'file' },
-    { type: 'components', pattern: 'src/components/*', mode: 'folder' },
-    { type: 'widgets', pattern: 'src/widgets/*/*', mode: 'folder' },
+    { type: 'components', pattern: 'src/components/**', mode: 'folder' },
+    { type: 'widgets', pattern: 'src/widgets/**', mode: 'folder' },
     { type: 'api', pattern: 'src/api', mode: 'folder' },
     { type: 'services', pattern: 'src/api/services', mode: 'file' },
     { type: 'stores', pattern: 'src/api/stores', mode: 'file' },
@@ -19,7 +19,9 @@ const boundariesConfig = {
       rules: [
         {
           from: { type: 'routes' },
-          allow: { to: { type: 'widgets', path: '**/index.ts' } },
+          allow: {
+            to: { type: 'widgets', path: ['**/index.ts', '**/index.tsx'] }
+          },
           message:
             'Папку {{to.type}} можно использовать только через Public API'
         },
@@ -28,7 +30,7 @@ const boundariesConfig = {
           allow: {
             to: {
               type: ['components', 'layouts'],
-              path: '**/index.ts'
+              path: ['**/index.ts', '**/index.tsx']
             }
           },
           message:

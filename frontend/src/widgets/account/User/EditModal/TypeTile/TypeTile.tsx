@@ -6,7 +6,6 @@ import { useMe } from '@/api/query/auth/useMe'
 import cx from 'clsx'
 import { useUpdateUser } from '@/api/query/user/useUpdateUser'
 import { useState } from 'react'
-import Modal from '@/components/Modal'
 import { askFieldStore } from '@/stores/askField.store'
 import { stringSchema } from '@/validation/zod-types/stringSchema'
 
@@ -64,7 +63,9 @@ const TypeTile = () => {
         className={cx(styles.tile__button, [
           { [styles.active]: type === 'legal' }
         ])}
-        onClick={onLegal}
+        onClick={() => {
+          void onLegal()
+        }}
       >
         Юрлицо
       </Button>

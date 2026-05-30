@@ -8,7 +8,7 @@ type Options = {
   subtitle?: string
   options: {
     text: string
-    onClick: MouseEventHandler<HTMLButtonElement>,
+    onClick: MouseEventHandler<HTMLButtonElement>
     color: ComponentProps<typeof Button>['color']
   }[]
 }

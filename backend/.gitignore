@@ -25,6 +25,8 @@ lerna-debug.log*
 
 # data
 uploads
+dist
+dump
 
 # misc
 .DS_Store

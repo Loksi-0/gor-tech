@@ -25,11 +25,15 @@ const EditModal = () => {
     <div className={styles.modal}>
       <Modal
         isOpen={isPasswordModalOpen}
-        onClose={() => closeModal(setIsPasswordModalOpen)}
+        onClose={() => {
+          closeModal(setIsPasswordModalOpen)
+        }}
         title='Сменить пароль'
       >
         <ChangePasswordModal
-          onSuccess={() => closeModal(setIsPasswordModalOpen)}
+          onSuccess={() => {
+            closeModal(setIsPasswordModalOpen)
+          }}
         />
       </Modal>
       <EditableText
@@ -68,7 +72,9 @@ const EditModal = () => {
       <Button
         className={styles.modal__button}
         color='filled'
-        onClick={() => openModal(setIsPasswordModalOpen)}
+        onClick={() => {
+          openModal(setIsPasswordModalOpen)
+        }}
       >
         Сменить пароль
       </Button>

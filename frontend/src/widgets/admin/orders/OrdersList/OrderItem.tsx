@@ -49,10 +49,7 @@ const OrderItem = ({ order }: { order: PopulatedOrder }) => {
 
   const renderButton = (
     nextStatus: PlainOrder['status'],
-    callback: (
-      // eslint-disable-next-line no-unused-vars
-      data: ReturnType<typeof defineChangeStatusFunction>
-    ) => ReactNode
+    callback: (d: ReturnType<typeof defineChangeStatusFunction>) => ReactNode
   ) => {
     const data = defineChangeStatusFunction(nextStatus)
 

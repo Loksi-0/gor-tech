@@ -2,7 +2,7 @@
 
 import { useTariffByLocation } from '@/api/query/tariff/useTariffByLocation'
 import type { LatLng } from 'leaflet'
-import { Marker, Tooltip } from 'react-leaflet'
+import { Tooltip } from 'react-leaflet'
 import Preloader from '../Preloader'
 import { formatPrice } from '@/shared/functions/formatPrice'
 import styles from './SelectMap.module.scss'

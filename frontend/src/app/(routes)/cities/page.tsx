@@ -2,7 +2,7 @@ import PageLayout from '@/layouts/PageLayout'
 import List from '@/widgets/cities/List'
 import Search from '@/widgets/cities/Search'
 
-export const revalidate = 1800
+export const dynamic = 'force-dynamic'
 
 const Cities = () => {
   return (

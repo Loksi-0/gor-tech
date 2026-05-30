@@ -1,5 +1,6 @@
 import type { Types } from 'mongoose'
 import type { ITariff, TariffDocument } from '../models/Tariff.js'
+import type { Timestamp } from '../types/globals.js'
 
 class TariffDto {
   id: string

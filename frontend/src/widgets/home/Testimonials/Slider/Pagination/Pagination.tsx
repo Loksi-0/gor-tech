@@ -16,6 +16,11 @@ const Pagination = (props: PaginationProps) => {
   const swiper = useSwiper()
 
   const paginationLength = length - slidesPerView + 1
+
+  if (paginationLength < 1) {
+    return null
+  }
+
   const pagination = new Array(paginationLength).fill('')
 
   return (

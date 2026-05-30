@@ -80,7 +80,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
       {...rest}
       ref={combinedRef}
       type={type}
-      className={cx(styles.button, styles[color], className, {
+      className={cx(styles[color], className, {
+        [styles.button]: color !== 'none',
         [styles.disabled]: disabled,
         [styles.small]: small
       })}

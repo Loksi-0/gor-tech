@@ -10,7 +10,7 @@ import useAutoAnimate from '@/shared/hooks/useAutoAnimate'
 
 type EditableListProps = {
   error?: string
-  onChange: (data: string[]) => void
+  onChange: (d: string[]) => void
   defaultValue: string[]
   placeholder?: string
 }

@@ -13,7 +13,7 @@ type ImageData = { image?: File; imageName?: string }
 type EditableImageProps = {
   defaultSrc: string
   label: string
-  onChange: (data: ImageData) => void
+  onChange: (d: ImageData) => void
   error?: string
 }
 
@@ -58,9 +58,9 @@ const EditableImage = (props: EditableImageProps) => {
             }}
           />
           <div className={styles.input__icon}>
-            {data?.imageName ? <File /> : <ImportFile />}
+            {data.imageName ? <File /> : <ImportFile />}
           </div>
-          <span className={styles.input__text}>{data?.imageName || label}</span>
+          <span className={styles.input__text}>{data.imageName || label}</span>
         </div>
       </label>
       {error && <p className={styles.input__error}>{error}</p>}

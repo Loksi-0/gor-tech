@@ -1,5 +1,5 @@
 import PageLayout from '@/layouts/PageLayout'
-import Form from '@/widgets/order/Form'
+import Form from '@/widgets/order'
 
 export const dynamic = 'force-dynamic'
 

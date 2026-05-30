@@ -6,7 +6,7 @@ import cx from 'clsx'
 
 type EditableTileProps = {
   defaultValue: string | number
-  onChange: (data: string | number) => void
+  onChange: (d: string | number) => void
   options: {
     title: string
     value: string | number

@@ -13,7 +13,7 @@ type Options = {
 class AskFieldStore {
   isOpen = false
   options: Options | null = null
-  private resolve: (value: string) => void = () => {}
+  private resolve: (v: string) => void = () => {}
   private reject = () => {}
 
   constructor() {

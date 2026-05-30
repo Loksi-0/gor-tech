@@ -12,7 +12,7 @@ type Value = { name: string; value: string }
 
 type EditableSpecsListProps = {
   error?: string
-  onChange: (data: Value[]) => void
+  onChange: (d: Value[]) => void
   defaultValue: Value[]
 }
 

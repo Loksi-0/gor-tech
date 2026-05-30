@@ -1,4 +1,5 @@
 import type { UserDocument } from '../models/User.js'
+import type { Timestamp } from '../types/globals.js'
 
 class UserDto {
   id: string

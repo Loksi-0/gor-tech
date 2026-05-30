@@ -1,4 +1,4 @@
-import Screens from '@/widgets/registration/Screens'
+import Screens from '@/widgets/registration'
 
 export const dynamic = 'force-dynamic'
 
