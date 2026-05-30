@@ -28,10 +28,6 @@ export const ADMIN_PAGES = {
   CMS: '/admin/cms'
 }
 
-export const API = {
-  URL: 'http://localhost:5000/api'
-}
-
 export const QUERY_KEYS = {
   ME: ['me'],
   USERS: ['users'],

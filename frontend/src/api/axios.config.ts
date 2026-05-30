@@ -1,6 +1,5 @@
 import { getAccessToken, removeAccessToken } from '@/api/accessToken'
 import { refreshToken } from '@/api/refreshToken'
-import { API } from '@/constants'
 import {
   defineApiMessage,
   defineAxiosMessage
@@ -10,7 +9,7 @@ import type { ApiError } from '@/types/apiError'
 import axios, { AxiosError } from 'axios'
 
 const api = axios.create({
-  baseURL: API.URL,
+  baseURL: process.env.API_URL,
   timeout: 15000,
   withCredentials: true
 })

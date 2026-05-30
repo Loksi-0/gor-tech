@@ -19,5 +19,5 @@ jobs:
           port: ${{ secrets.SERVER_PORT }}
           script: |
             cd /home/gortechApp
-            git pull origin master
+            git pull origin main
             docker compose up -d --build
