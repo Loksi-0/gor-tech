@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/uploads/:path*',
-        destination: `${String(process.env.CLIENT_API_DOMAIN)}/uploads/:path*`
+        destination: `${String(process.env.NEXT_PUBLIC_API_DOMAIN)}/uploads/:path*`
       }
     ]
   },
