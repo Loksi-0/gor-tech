@@ -29,6 +29,20 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/uploads/**',
         search: ''
+      },
+      {
+        protocol: 'http',
+        hostname: 'gortech.ru',
+        port: '',
+        pathname: '/uploads/**',
+        search: ''
+      },
+      {
+        protocol: 'http',
+        hostname: 'gortech.vodkand.ru',
+        port: '',
+        pathname: '/uploads/**',
+        search: ''
       }
     ]
   }

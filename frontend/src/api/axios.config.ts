@@ -10,8 +10,8 @@ import axios, { AxiosError } from 'axios'
 
 const api = axios.create({
   baseURL: isClient
-    ? process.env.NEXT_PUBLIC_API_URL
-    : process.env.SERVER_API_URL,
+    ? `${String(process.env.NEXT_PUBLIC_API_DOMAIN)}/api`
+    : `${String(process.env.SERVER_API_DOMAIN)}/api`,
   timeout: 15000,
   withCredentials: true
 })
