@@ -9,9 +9,7 @@ import type { ApiError } from '@/types/apiError'
 import axios, { AxiosError } from 'axios'
 
 const api = axios.create({
-  baseURL: isClient
-    ? `${String(process.env.CLIENT_API_DOMAIN)}/api`
-    : `${String(process.env.SERVER_API_DOMAIN)}/api`,
+  baseURL: isClient ? process.env.CLIENT_API_URL : process.env.SERVER_API_URL,
   timeout: 15000,
   withCredentials: true
 })
