@@ -1,3 +1,4 @@
+import isClient from '@/shared/functions/isClient'
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
@@ -5,11 +6,11 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/api/:path*',
-        destination: 'http://127.0.0.1:5000/api/:path*'
+        destination: `http://${String(isClient ? process.env.CLIENT_API_DOMAIN : process.env.SERVER_API_DOMAIN)}/api/:path*`
       },
       {
         source: '/uploads/:path*',
-        destination: 'http://127.0.0.1:5000/uploads/:path*'
+        destination: `http://${String(process.env.CLIENT_API_DOMAIN)}/uploads/:path*`
       }
     ]
   },
