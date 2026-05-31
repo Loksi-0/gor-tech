@@ -5,7 +5,7 @@ import getEnv from './getEnv.js'
 export const setRefreshTokenCookie = (c: Context, token: string) => {
   setCookie(c, 'refreshToken', token, {
     httpOnly: true,
-    secure: getEnv('NODE_ENV') === 'production',
+    secure: getEnv('SECURE_COOKIE') === 'true',
     sameSite: 'Strict',
     maxAge: 60 * 60 * 24 * 30
   })

@@ -5,7 +5,7 @@ import getEnv from './getEnv.js'
 export const setAccessTokenCookie = (c: Context, token: string) => {
   setCookie(c, 'accessToken', token, {
     httpOnly: true,
-    secure: getEnv('NODE_ENV') === 'production',
+    secure: getEnv('SECURE_COOKIE') === 'true',
     sameSite: 'Strict',
     maxAge: 60 * 30
   })
