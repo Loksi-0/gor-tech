@@ -4,7 +4,7 @@ import path from 'path'
 
 const requiredFolders = [
   'uploads/cms',
-  'uploads/cateories',
+  'uploads/categories',
   'uploads/documents',
   'uploads/products'
 ]
