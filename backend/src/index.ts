@@ -1,6 +1,5 @@
 import './helpers/env.js'
 import { serve } from '@hono/node-server'
-import mongoose from 'mongoose'
 import getEnv from './helpers/getEnv.js'
 import router from './router.js'
 import { timeout } from 'hono/timeout'
@@ -11,6 +10,8 @@ import ERROR_CODES from '../shared/constants/errorCodes.js'
 import rateLimit from './helpers/rateLimit.js'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { compress } from 'hono/compress'
+import { connectToDB } from './scripts/connectToDB.js'
+import { createFolders } from './scripts/createFolders.js'
 
 const app = createApp()
 
@@ -32,7 +33,7 @@ app.use(
 )
 app.use(
   '/api/*',
-  timeout(10000, () => {
+  timeout(15000, () => {
     const body = JSON.stringify({
       code: ERROR_CODES.REQUEST.TIMEOUT,
       message: 'Не удалось дождаться ответа от сервера'
@@ -54,17 +55,8 @@ app.use('*', compress())
 
 app.route('/api', router)
 
-const connectToDB = async () => {
-  try {
-    await mongoose.connect(getEnv('DB_URL'))
-
-    console.log('Successfully connected to DB')
-  } catch (e) {
-    console.log(e)
-  }
-}
-
 await connectToDB()
+await createFolders()
 
 serve(
   {

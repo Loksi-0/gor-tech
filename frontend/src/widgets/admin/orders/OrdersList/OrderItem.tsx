@@ -72,7 +72,7 @@ const OrderItem = ({ order }: { order: PopulatedOrder }) => {
               key={i}
               color={status === 'canceled' ? 'redPale' : 'green'}
               onClick={() => {
-                mutate(...(needsStatus ? [status] : []), {
+                mutate(needsStatus ? status : undefined, {
                   onSuccess: () => {
                     scrollTo(order.id)
                   }

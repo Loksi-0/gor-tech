@@ -1,9 +1,11 @@
 # Гортех
+
 **Гортех** — удобный сайт для аренды спецтехники с возможностью выбора локации на карте, тарифа и времени работ с расчетом итоговой стоимости еще до оформления заявки.
 
 ---
 
 ### Стек технологий
+
 * **Frontend**
   * Next.js
   * Typescript
@@ -24,6 +26,7 @@
 ---
 
 ### Ключевые фичи
+
 * JWT авторизация с **серверной защитой роутов** через proxy next.js
 * **Роли** пользователей
 * Выбор локации и отображение заявок на **интерактивной карте**
@@ -31,7 +34,14 @@
 
 ---
 
+### Ссылка на проект
+
+**[http://gortech.vodkand.ru](http://gortech.vodkand.ru)**
+
+---
+
 ### Тестовые аккаунты
+
 * **Администратор:**
   * Почта: `admin@gmail.com`
   * Пароль: `123123`
@@ -48,17 +58,29 @@
 
 Проект полностью контейнеризирован и предполагает запускаться через Docker, так что для локального запуска вам понадобятся Docker и Docker Compose
 
-1. **Клонирование репозитория:**
+1. **Создание папки проекта:**
+
+  Создайте папку gortechApp в любом месте вашего компьютера и перейдите в нее
   ```bash
-   git clone https://github.com/Loksi-0/gor-tech.git
+  mkdir gortechApp
+  cd gortechApp
+  ```
+
+2. **Клонирование репозитория:**
+
+  Обратите внимание на точку в конце команды. С ней проект скопируется в текущую папку, а не создаст новую
+
+  ```bash
+   git clone https://github.com/Loksi-0/gor-tech.git .
    ```
 
-2. **Настройка переменных окружения:**
+3. **Настройка переменных окружения:**
   * Frontend:
     Создайте файл .env в папке frontend со следующими переменными и заполните их своими данными:
     ```ini
-    API_URL=/api
-    ACCESS_SECRET=YOUR_ACCESS_SECRET # должен совпадать с секретом бекенда
+    SERVER_API_DOMAIN=http://backend:5000 # домен бекенда в контейнере для серверных запросов (для локального запуска и продакшена одинаковый)
+    NEXT_PUBLIC_API_DOMAIN=http://gortech.vodkand.ru # домен бекенда для клиентских запросов (для локального теста http://localhost:5003)
+    ACCESS_SECRET=npq2kr41DFg2 # должен совпадать с секретом бекенда
     IGNORE_BUILD_TYPE_ERRORS=true
     UNOPTIMIZE_IMAGES=false
     ```
@@ -78,17 +100,20 @@
     SMTP_PORT=YOUR_SMTP_PORT
     SMTP_USER=YOUR_SMTP_USER
     SMTP_PASSWORD=YOUR_SMTP_PASSWORD
-    API_URL=https://gortex.ru # URL бекенда (для локального теста http://localhost:5003)
-    CLIENT_URL=https://gortex.ru # URL фронтенда (для локального теста http://localhost:3003)
+    API_URL=http://gortech.vodkand.ru # URL бекенда (для локального теста http://localhost:5003)
+    CLIENT_URL=http://gortech.vodkand.ru # URL фронтенда (для локального теста http://localhost:3003)
+    SECURE_COOKIE=false # параметр secure для cookie. Для продакшена на https - true, для http - false
     ```
 
-3. **Сборка и запуск контейнеров:**
+4. **Сборка и запуск контейнеров:**
+
   Запустите сборку контейнеров в фоновом режиме:
   ```bash
     docker compose up --build -d
   ```
   Команда автоматически скачает нужные образы, соберет фронтенд и бекенд, запустит контейнеры и настроит сеть между ними
 
-4. **Доступ к приложению:**
-  * **Frontend**: http://localhost:3003 (или http://<ip_вашего_сервера>:3003)
-  * **Backend API**: http://backend:5000
+5. **Доступ к приложению:**
+
+  * **Frontend**: [http://localhost:3003](http://localhost:3003) (или http://<ip_вашего_сервера>:3003)
+  * **Backend API**: [http://localhost:5003](http://localhost:5003) (или http://<ip_вашего_сервера>:5003. В Docker контейнере - http://gortech-backend:5000)

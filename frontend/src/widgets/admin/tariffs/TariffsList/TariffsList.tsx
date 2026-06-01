@@ -9,6 +9,7 @@ import { editTariffStore } from '@/stores/editTariff.store'
 import Modal from '@/components/Modal'
 import EditTariffModal from './EditTariffModal/EditTariffModal'
 import { observer } from 'mobx-react-lite'
+import { useMemo } from 'react'
 
 export type MergedTariff = Tariff & {
   district: {
@@ -21,30 +22,42 @@ const TariffsList = observer(() => {
   const { data: tariffs } = useTariffs()
   const { data: districts } = useDistricts()
 
-  const mergedTariffs =
-    tariffs && districts
-      ? tariffs
-          .map<MergedTariff | undefined>((t) => {
-            const district = districts.find((d) => d.id === t.districtId)
+  const mergedTariffs = useMemo(() => {
+    if (!tariffs || !districts) {
+      return
+    }
 
-            if (!district) {
-              return
-            }
+    const districtsMap = new Map(districts.map((d) => [d.id, d]))
 
-            return {
-              ...t,
-              district: {
-                name: district.name,
-                region: district.region
-              }
-            }
-          })
-          .filter((t) => !!t)
-      : undefined
+    return tariffs
+      .map<MergedTariff | undefined>((t) => {
+        const district = districtsMap.get(t.districtId)
 
-  const modalTariff = mergedTariffs?.find(
-    (t) => t.id === editTariffStore.tariffId
-  )
+        if (!district) {
+          return
+        }
+
+        return {
+          ...t,
+          district: {
+            name: district.name,
+            region: district.region
+          }
+        }
+      })
+      .filter((t) => !!t)
+  }, [tariffs, districts])
+
+  const modalTariff = useMemo(() => {
+    const mergedTariffsMap =
+      mergedTariffs && new Map(mergedTariffs.map((t) => [t.id, t]))
+
+    if (!mergedTariffsMap || !editTariffStore.tariffId) {
+      return
+    }
+
+    return mergedTariffsMap.get(editTariffStore.tariffId)
+  }, [mergedTariffs, editTariffStore])
 
   return (
     <>
