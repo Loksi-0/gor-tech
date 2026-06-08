@@ -39,7 +39,7 @@
 
 ### Ссылка на проект
 
-**[http://gortech.vodkand.ru](http://gortech.vodkand.ru)**
+**[https://gortech.vodkand.ru](https://gortech.vodkand.ru)**
 
 ---
 
@@ -81,8 +81,8 @@
   * Frontend:
     Создайте файл .env в папке frontend со следующими переменными и заполните их своими данными:
     ```ini
-    SERVER_API_DOMAIN=http://backend:5000 # домен бекенда в контейнере для серверных запросов (для локального запуска и продакшена одинаковый)
-    NEXT_PUBLIC_API_DOMAIN=http://gortech.vodkand.ru # домен бекенда для клиентских запросов (для локального теста http://localhost:5003)
+    SERVER_API_DOMAIN=http://gortech-backend:5000 # домен бекенда в контейнере для серверных запросов (для локального запуска и продакшена одинаковый)
+    NEXT_PUBLIC_API_DOMAIN=https://gortech.vodkand.ru # домен бекенда для клиентских запросов (для локального теста http://localhost:5003)
     ACCESS_SECRET=npq2kr41DFg2 # должен совпадать с секретом бекенда
     IGNORE_BUILD_TYPE_ERRORS=true
     UNOPTIMIZE_IMAGES=false
@@ -103,8 +103,8 @@
     SMTP_PORT=YOUR_SMTP_PORT
     SMTP_USER=YOUR_SMTP_USER
     SMTP_PASSWORD=YOUR_SMTP_PASSWORD
-    API_URL=http://gortech.vodkand.ru # URL бекенда (для локального теста http://localhost:5003)
-    CLIENT_URL=http://gortech.vodkand.ru # URL фронтенда (для локального теста http://localhost:3003)
+    API_URL=https://gortech.vodkand.ru # URL бекенда (для локального теста http://localhost:5003)
+    CLIENT_URL=https://gortech.vodkand.ru # URL фронтенда (для локального теста http://localhost:3003)
     SECURE_COOKIE=false # параметр secure для cookie. Для продакшена на https - true, для http - false
     ```
 
