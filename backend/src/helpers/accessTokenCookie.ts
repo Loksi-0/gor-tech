@@ -7,7 +7,7 @@ export const setAccessTokenCookie = (c: Context, token: string) => {
     httpOnly: true,
     secure: getEnv('SECURE_COOKIE') === 'true',
     sameSite: 'Strict',
-    maxAge: 60 * 30
+    maxAge: 60 * 15
   })
 }
 
