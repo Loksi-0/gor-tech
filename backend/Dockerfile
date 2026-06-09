@@ -16,7 +16,6 @@ RUN apk add --no-cache ffmpeg vips-dev
 COPY --from=builder /gortechApp/dist ./dist
 COPY --from=builder /gortechApp/package*.json ./
 COPY --from=builder /gortechApp/node_modules ./node_modules
-COPY --from=builder /gortechApp/uploads ./uploads
 
 EXPOSE 5000
 CMD ["node", "dist/src/index.js"]
