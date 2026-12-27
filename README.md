@@ -83,7 +83,7 @@
     ```ini
     SERVER_API_DOMAIN=http://gortech-backend:5000 # домен бекенда в контейнере для серверных запросов (для локального запуска и продакшена одинаковый)
     NEXT_PUBLIC_API_DOMAIN=https://gortech.vodkand.ru # домен бекенда для клиентских запросов (для локального теста http://localhost:5003)
-    ACCESS_SECRET=npq2kr41DFg2 # должен совпадать с секретом бекенда
+    ACCESS_SECRET=YOUR_ACCESS_SECRET # должен совпадать с секретом бекенда
     IGNORE_BUILD_TYPE_ERRORS=true
     UNOPTIMIZE_IMAGES=false
     ```
